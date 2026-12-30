@@ -1,5 +1,5 @@
 export const en = {
-  appName: 'The Reader',
+  appName: 'Lang Reader',
   addText: 'Add text',
   editText: 'Edit text',
   emptyHint:

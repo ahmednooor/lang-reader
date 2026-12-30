@@ -30,8 +30,8 @@ function apiKey(): string {
 
 type CachedReading = Omit<Reading, 'passage'>;
 
-// ponytail: every distinct passage is kept forever. Bump cacheVersion when the
-// prompt changes; add eviction if the file grows large.
+// ponytail: every distinct passage is kept until the user resets the cache.
+// Bump cacheVersion when the prompt changes.
 const cacheVersion = 1;
 const cacheName = 'passage-cache.json';
 const memory = new Map<string, CachedReading>();
@@ -104,6 +104,21 @@ function remember(passage: string, reading: CachedReading) {
     );
   } catch {
     // The in-memory entry still covers this session.
+  }
+}
+
+export function clearPassageCache() {
+  memory.clear();
+  loaded = true;
+  try {
+    if (Platform.OS === 'web') {
+      localStorage.removeItem(cacheName);
+      return;
+    }
+    const file = new File(Paths.document, cacheName);
+    if (file.exists) file.delete();
+  } catch {
+    // The in-memory cache is already empty.
   }
 }
 

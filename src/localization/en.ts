@@ -3,6 +3,9 @@ export const en = {
   addText: 'Add text',
   editText: 'Edit text',
   reset: 'Reset',
+  settings: 'Settings',
+  version: 'Version 0.1',
+  resetCache: 'Reset cache',
   resetConfirm: 'Reset this passage?',
   cancel: 'Cancel',
   emptyHint:

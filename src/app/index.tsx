@@ -1,9 +1,10 @@
-import { Pencil, Plus, RotateCcw } from 'lucide-react-native';
+import { Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Platform, ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
+import { SettingsSheet } from '@/components/settings-sheet';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Popover,
@@ -89,6 +90,7 @@ export default function ReaderScreen() {
       : null,
   );
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [selection, setSelection] = useState<TokenSelection | null>(null);
   const retainSelection = useRef(false);
   const hasPassage = Boolean(reading);
@@ -206,6 +208,7 @@ export default function ReaderScreen() {
                     onPress={() => {
                       setSelection(null);
                       setSheetOpen(false);
+                      setSettingsOpen(false);
                       setReading(null);
                     }}
                   >
@@ -219,9 +222,25 @@ export default function ReaderScreen() {
           ) : null}
           <Button
             size="icon"
+            variant="secondary"
+            accessibilityLabel={strings.settings}
+            onPress={() => {
+              setSelection(null);
+              setSheetOpen(false);
+              setSettingsOpen(true);
+            }}
+          >
+            <Settings
+              color={colors.secondaryForeground}
+              size={typography.icon}
+            />
+          </Button>
+          <Button
+            size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}
             onPress={() => {
               setSelection(null);
+              setSettingsOpen(false);
               setSheetOpen(true);
             }}
           >
@@ -244,14 +263,18 @@ export default function ReaderScreen() {
           setSheetOpen(false);
         }}
       />
+      <SettingsSheet
+        isPresented={settingsOpen}
+        onDismiss={() => setSettingsOpen(false)}
+      />
       {reading?.language ? (
         <View
           pointerEvents="none"
           style={{
             position: 'absolute',
             left: spacing.rem,
-            right: controls.icon * 2 + spacing.rem * 2.5,
-            bottom: Math.max(insets.bottom, spacing.rem),
+            right: 'auto',
+            bottom: spacing.rem * 1.6,
             zIndex: 1,
           }}
         >

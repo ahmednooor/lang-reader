@@ -3,7 +3,8 @@ import { vars } from 'nativewind';
 
 import { appConfig } from '@/config/app';
 
-const radius = '0.625rem';
+// Native borderRadius ignores rem. 0.625rem at 16px is 10px.
+const radius = '10px';
 
 const palette = {
   light: {

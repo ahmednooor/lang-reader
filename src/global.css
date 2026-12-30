@@ -23,7 +23,7 @@
     --input: 0 0% 89.8%;
     --ring: 0 0% 63%;
     --highlight: 48 70% 86%;
-    --radius: 0.625rem;
+    --radius: 10px;
   }
 
   .dark:root,

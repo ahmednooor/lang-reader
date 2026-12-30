@@ -1,6 +1,6 @@
 import { Pencil, Plus } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, useColorScheme, View } from 'react-native';
+import { Platform, ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
@@ -40,9 +40,26 @@ function PassageToken({
           : 'text-xl leading-loose tracking-wide'
       }
       onPressIn={onHold}
-      onPress={() => {
+      onPress={(event) => {
+        const { pageX, pageY } = event.nativeEvent;
+        // text-xl is 1.25rem and leading-loose is 2, so the line is 2.5rem.
+        // Center that line on the tap so the arrow sits just outside the word.
+        const lineHeight = spacing.rem * 2.5;
+        const tapped = {
+          x: pageX,
+          y: pageY - lineHeight / 2,
+          width: 0,
+          height: lineHeight,
+        };
+        // Nested Text is virtual on native, so measureInWindow is 0×0.
+        if (Platform.OS !== 'web') {
+          onPress(tapped);
+          return;
+        }
         ref.current?.measureInWindow((x, y, width, height) => {
-          onPress({ x, y, width, height });
+          onPress(
+            width === 0 && height === 0 ? tapped : { x, y, width, height },
+          );
         });
       }}
     >

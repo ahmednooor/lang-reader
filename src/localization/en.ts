@@ -2,6 +2,7 @@ export const en = {
   appName: 'Lang Reader',
   addText: 'Add text',
   editText: 'Edit text',
+  reset: 'Reset',
   emptyHint:
     'Click add icon to add a passage from your language. Tap any part of it to know its literal and contextual meanings along with an example.',
   passagePlaceholder: 'Type or paste a passage',

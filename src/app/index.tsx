@@ -1,4 +1,4 @@
-import { Pencil, Plus } from 'lucide-react-native';
+import { Pencil, Plus, RotateCcw } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Platform, ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -147,9 +147,29 @@ export default function ReaderScreen() {
             right: spacing.rem,
             bottom: spacing.rem,
             zIndex: 1,
-            alignItems: 'flex-end',
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: spacing.rem / 2,
           }}
         >
+          {hasPassage ? (
+            <Button
+              size="icon"
+              variant="secondary"
+              accessibilityLabel={strings.reset}
+              onPress={() => {
+                setSelection(null);
+                setSheetOpen(false);
+                setReading(null);
+              }}
+            >
+              <RotateCcw
+                color={colors.secondaryForeground}
+                size={typography.icon}
+              />
+            </Button>
+          ) : null}
           <Button
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}
@@ -183,7 +203,7 @@ export default function ReaderScreen() {
           style={{
             position: 'absolute',
             left: spacing.rem,
-            right: controls.icon + spacing.rem * 2,
+            right: controls.icon * 2 + spacing.rem * 2.5,
             bottom: Math.max(insets.bottom, spacing.rem),
             zIndex: 1,
           }}

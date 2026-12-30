@@ -84,6 +84,7 @@ export default function ReaderScreen() {
       ? {
           passage: appConfig.initialPassage,
           language: '',
+          direction: 'ltr',
           translation: '',
           tokens: [],
         }
@@ -133,7 +134,13 @@ export default function ReaderScreen() {
         >
           {hasPassage ? (
             <>
-              <Text className="text-xl leading-loose">
+              <Text
+                className="text-xl leading-loose"
+                style={{
+                  writingDirection: reading?.direction ?? 'ltr',
+                  textAlign: reading?.direction === 'rtl' ? 'right' : 'left',
+                }}
+              >
                 {reading?.tokens?.map((token, index) => (
                   <PassageToken
                     key={`${index}-${token.token}`}
@@ -279,7 +286,7 @@ export default function ReaderScreen() {
           }}
         >
           <Text variant="muted" numberOfLines={1}>
-            {reading.language}
+            {reading.language} · {reading.direction.toUpperCase()}
           </Text>
         </View>
       ) : null}

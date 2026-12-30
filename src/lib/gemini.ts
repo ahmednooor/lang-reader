@@ -13,12 +13,21 @@ export type ReadingToken = {
   targetExample: string;
 };
 
+export type TextDirection = 'ltr' | 'rtl';
+
 export type Reading = {
   passage: string;
   language: string;
+  direction: TextDirection;
   translation: string;
   tokens: ReadingToken[];
 };
+
+function textDirection(value: unknown): TextDirection | null {
+  if (typeof value !== 'string') return null;
+  const direction = value.trim().toLowerCase();
+  return direction === 'ltr' || direction === 'rtl' ? direction : null;
+}
 
 function apiKey(): string {
   const value = Constants.expoConfig?.extra?.geminiApiKey;
@@ -32,7 +41,7 @@ type CachedReading = Omit<Reading, 'passage'>;
 
 // ponytail: every distinct passage is kept until the user resets the cache.
 // Bump cacheVersion when the prompt changes.
-const cacheVersion = 1;
+const cacheVersion = 2;
 const cacheName = 'passage-cache.json';
 const memory = new Map<string, CachedReading>();
 const pending = new Map<string, Promise<Reading>>();
@@ -44,6 +53,7 @@ function isCached(value: unknown): value is CachedReading {
   return (
     typeof reading.language === 'string' &&
     reading.language.length > 0 &&
+    textDirection(reading.direction) !== null &&
     typeof reading.translation === 'string' &&
     reading.translation.length > 0 &&
     Array.isArray(reading.tokens)
@@ -156,11 +166,12 @@ async function requestPassage(passage: string): Promise<Reading> {
       'Keep every line break as its own token.',
       'Keep the tokens in order. Do not drop, merge, or invent characters. Joining the token texts must reproduce the passage exactly.',
       'Detect the language of the passage. Return its English name as language.',
+      'Detect the writing direction of the passage. Return direction as "ltr" or "rtl".',
       'Translate the complete passage into English as translation. Keep its paragraph breaks.',
       'For each token, give the literal meaning, the contextual meaning, one example sentence in English, and that same example in the language of the passage as targetExample.',
       '',
       'JSON Output Format:',
-      '{"language": "...", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
+      '{"language": "...", "direction": "ltr", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
       'Do not pretty-print the JSON. Whitespace that belongs to the passage stays inside token strings.',
     ].join('\n'),
     config: {
@@ -169,6 +180,11 @@ async function requestPassage(passage: string): Promise<Reading> {
         type: Type.OBJECT,
         properties: {
           language: { type: Type.STRING },
+          direction: {
+            type: Type.STRING,
+            format: 'enum',
+            enum: ['ltr', 'rtl'],
+          },
           translation: { type: Type.STRING },
           tokens: {
             type: Type.ARRAY,
@@ -191,7 +207,7 @@ async function requestPassage(passage: string): Promise<Reading> {
             },
           },
         },
-        required: ['language', 'translation', 'tokens'],
+        required: ['language', 'direction', 'translation', 'tokens'],
       },
     },
   });
@@ -203,18 +219,22 @@ async function requestPassage(passage: string): Promise<Reading> {
   let jsonResponse: Reading = {
     passage,
     language: '',
+    direction: 'ltr',
     translation: '',
     tokens: [],
   };
   try {
     const parsed = JSON.parse(response.text) as {
       language?: unknown;
+      direction?: unknown;
       translation?: unknown;
       tokens?: ReadingToken[];
     };
+    const direction = textDirection(parsed.direction);
     if (
       typeof parsed.language !== 'string' ||
       parsed.language.trim().length === 0 ||
+      direction === null ||
       typeof parsed.translation !== 'string' ||
       parsed.translation.trim().length === 0 ||
       !Array.isArray(parsed.tokens)
@@ -224,6 +244,7 @@ async function requestPassage(passage: string): Promise<Reading> {
     jsonResponse = {
       passage,
       language: parsed.language.trim(),
+      direction,
       translation: parsed.translation.trim(),
       tokens: parsed.tokens,
     };
@@ -233,6 +254,7 @@ async function requestPassage(passage: string): Promise<Reading> {
 
   remember(passage, {
     language: jsonResponse.language,
+    direction: jsonResponse.direction,
     translation: jsonResponse.translation,
     tokens: jsonResponse.tokens,
   });

@@ -21,10 +21,12 @@ type WordSelection = {
 function PassageWord({
   word,
   active,
+  onHold,
   onPress,
 }: {
   word: ReadingWord;
   active: boolean;
+  onHold: () => void;
   onPress: (anchor: WordAnchor) => void;
 }) {
   const ref = useRef<ComponentRef<typeof Text>>(null);
@@ -38,6 +40,7 @@ function PassageWord({
             ? 'bg-highlight text-xl leading-loose'
             : 'text-xl leading-loose'
         }
+        onPressIn={onHold}
         onPress={() => {
           ref.current?.measureInWindow((x, y, width, height) => {
             onPress({ x, y, width, height });
@@ -62,12 +65,27 @@ export default function ReaderScreen() {
   );
   const [sheetOpen, setSheetOpen] = useState(false);
   const [selection, setSelection] = useState<WordSelection | null>(null);
+  const retainSelection = useRef(false);
   const hasPassage = Boolean(reading);
+  const holdSelection = () => {
+    retainSelection.current = true;
+  };
+  const releaseSelection = () => {
+    if (retainSelection.current) {
+      retainSelection.current = false;
+      return;
+    }
+    setSelection(null);
+  };
 
   return (
     <View
       className="flex-1 bg-background"
       style={[themes[scheme], { paddingTop: insets.top }]}
+      onTouchCancel={() => {
+        retainSelection.current = false;
+      }}
+      onTouchEnd={releaseSelection}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
         <View className="items-center py-4">
@@ -93,10 +111,9 @@ export default function ReaderScreen() {
                   key={`${index}-${word.word}`}
                   word={word}
                   active={selection?.index === index}
+                  onHold={holdSelection}
                   onPress={(anchor) => {
-                    setSelection((current) =>
-                      current?.index === index ? null : { index, word, anchor },
-                    );
+                    setSelection({ index, word, anchor });
                   }}
                 />
               ))}
@@ -122,7 +139,10 @@ export default function ReaderScreen() {
           <Button
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}
-            onPress={() => setSheetOpen(true)}
+            onPress={() => {
+              setSelection(null);
+              setSheetOpen(true);
+            }}
           >
             {hasPassage ? (
               <Pencil color={colors.primaryForeground} size={typography.icon} />
@@ -147,7 +167,7 @@ export default function ReaderScreen() {
         <WordPopover
           word={selection.word}
           anchor={selection.anchor}
-          onDismiss={() => setSelection(null)}
+          onHold={holdSelection}
         />
       ) : null}
     </View>

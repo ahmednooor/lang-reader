@@ -1,10 +1,5 @@
 import { useState } from 'react';
-import {
-  Pressable,
-  useColorScheme,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { useColorScheme, useWindowDimensions, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { type ReadingWord } from '@/lib/gemini';
@@ -21,7 +16,7 @@ export type WordAnchor = {
 type WordPopoverProps = {
   word: ReadingWord;
   anchor: WordAnchor;
-  onDismiss: () => void;
+  onHold: () => void;
 };
 
 const arrowSize = spacing.rem / 2;
@@ -93,7 +88,7 @@ function PopoverArrow({
   );
 }
 
-export function WordPopover({ word, anchor, onDismiss }: WordPopoverProps) {
+export function WordPopover({ word, anchor, onHold }: WordPopoverProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = colorsFor(scheme);
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -117,10 +112,11 @@ export function WordPopover({ word, anchor, onDismiss }: WordPopoverProps) {
   );
 
   return (
-    <View className="absolute inset-0 z-10">
-      <Pressable className="absolute inset-0" onPress={onDismiss} />
+    <View className="absolute inset-0 z-10" pointerEvents="box-none">
       <View
         className="absolute gap-2 rounded-lg border border-border bg-popover p-3 shadow-md"
+        onStartShouldSetResponder={() => true}
+        onTouchStartCapture={onHold}
         onLayout={(event) => {
           const { width: nextWidth, height: nextHeight } =
             event.nativeEvent.layout;

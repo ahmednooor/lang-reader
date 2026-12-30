@@ -74,7 +74,7 @@ export default function ReaderScreen() {
   const colors = colorsFor(scheme);
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
-      ? { passage: appConfig.initialPassage, tokens: [] }
+      ? { passage: appConfig.initialPassage, language: '', tokens: [] }
       : null,
   );
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -177,6 +177,22 @@ export default function ReaderScreen() {
           setSheetOpen(false);
         }}
       />
+      {reading?.language ? (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            left: spacing.rem,
+            right: controls.icon + spacing.rem * 2,
+            bottom: Math.max(insets.bottom, spacing.rem),
+            zIndex: 1,
+          }}
+        >
+          <Text variant="muted" numberOfLines={1}>
+            {reading.language}
+          </Text>
+        </View>
+      ) : null}
       {selection ? (
         <WordPopover
           token={selection.token}

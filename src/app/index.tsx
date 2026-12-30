@@ -1,24 +1,67 @@
-import { useState } from 'react';
+import { Pencil, Plus } from 'lucide-react-native';
+import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { WordPopover, type WordAnchor } from '@/components/word-popover';
 import { appConfig } from '@/config/app';
-import { type Reading } from '@/lib/gemini';
-import { controls, spacing, themes } from '@/lib/theme';
+import { type Reading, type ReadingWord } from '@/lib/gemini';
+import { colorsFor, controls, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
+
+type WordSelection = {
+  index: number;
+  word: ReadingWord;
+  anchor: WordAnchor;
+};
+
+function PassageWord({
+  word,
+  active,
+  onPress,
+}: {
+  word: ReadingWord;
+  active: boolean;
+  onPress: (anchor: WordAnchor) => void;
+}) {
+  const ref = useRef<ComponentRef<typeof Text>>(null);
+
+  return (
+    <>
+      <Text
+        ref={ref}
+        className={
+          active
+            ? 'bg-highlight text-xl leading-loose'
+            : 'text-xl leading-loose'
+        }
+        onPress={() => {
+          ref.current?.measureInWindow((x, y, width, height) => {
+            onPress({ x, y, width, height });
+          });
+        }}
+      >
+        {word.word}
+      </Text>
+      <Text className="text-xl leading-loose"> </Text>
+    </>
+  );
+}
 
 export default function ReaderScreen() {
   const insets = useSafeAreaInsets();
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const colors = colorsFor(scheme);
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
       ? { passage: appConfig.initialPassage, words: [] }
       : null,
   );
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [selection, setSelection] = useState<WordSelection | null>(null);
   const hasPassage = Boolean(reading);
 
   return (
@@ -41,23 +84,23 @@ export default function ReaderScreen() {
           contentContainerStyle={{
             paddingBottom: controls.minHeight + spacing.rem * 2,
           }}
+          onScrollBeginDrag={() => setSelection(null)}
         >
           {hasPassage ? (
-            <Text className="text-xl leading-loose">
+            <View className="flex-row flex-wrap items-baseline">
               {reading?.words.map((word, index) => (
-                <Text
+                <PassageWord
                   key={`${index}-${word.word}`}
-                  className="text-xl leading-loose"
-                  onPress={() => {
-                    console.log(
-                      `${word.word} - ${word.literalMeaning} - ${word.contextualMeaning}`,
+                  word={word}
+                  active={selection?.index === index}
+                  onPress={(anchor) => {
+                    setSelection((current) =>
+                      current?.index === index ? null : { index, word, anchor },
                     );
                   }}
-                >
-                  {word.word}{' '}
-                </Text>
+                />
               ))}
-            </Text>
+            </View>
           ) : (
             <Text variant="muted" className="text-center">
               {strings.emptyHint}
@@ -70,14 +113,22 @@ export default function ReaderScreen() {
           style={{
             position: 'absolute',
             left: 0,
-            right: 0,
+            right: spacing.rem,
             bottom: spacing.rem,
             zIndex: 1,
-            alignItems: 'center',
+            alignItems: 'flex-end',
           }}
         >
-          <Button onPress={() => setSheetOpen(true)}>
-            <Text>{hasPassage ? strings.editText : strings.addText}</Text>
+          <Button
+            size="icon"
+            accessibilityLabel={hasPassage ? strings.editText : strings.addText}
+            onPress={() => setSheetOpen(true)}
+          >
+            {hasPassage ? (
+              <Pencil color={colors.primaryForeground} size={typography.icon} />
+            ) : (
+              <Plus color={colors.primaryForeground} size={typography.icon} />
+            )}
           </Button>
         </View>
       </View>
@@ -88,9 +139,17 @@ export default function ReaderScreen() {
         onDismiss={() => setSheetOpen(false)}
         onSave={(next) => {
           setReading(next);
+          setSelection(null);
           setSheetOpen(false);
         }}
       />
+      {selection ? (
+        <WordPopover
+          word={selection.word}
+          anchor={selection.anchor}
+          onDismiss={() => setSelection(null)}
+        />
+      ) : null}
     </View>
   );
 }

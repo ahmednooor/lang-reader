@@ -1,4 +1,4 @@
-import { BottomSheet } from '@expo/ui';
+import { BottomSheet, RNHostView } from '@expo/ui';
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import {
@@ -7,6 +7,7 @@ import {
   Platform,
   TextInput,
   useColorScheme,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { processPassage, type Reading } from '@/lib/gemini';
-import { colorsFor, NAV_THEME, themes, typography } from '@/lib/theme';
+import { colorsFor, NAV_THEME, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
 type PassageSheetProps = {
@@ -55,6 +56,7 @@ export function PassageSheet({
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = colorsFor(scheme);
   const insets = useSafeAreaInsets();
+  const { height: screenHeight } = useWindowDimensions();
   const keyboardOverlap = useKeyboardOverlap();
   const [draft, setDraft] = useState(passage);
   const [loading, setLoading] = useState(false);
@@ -81,8 +83,19 @@ export function PassageSheet({
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
     >
-      <View className="flex-1 gap-4 px-4 py-4" style={[themes[scheme]]}>
-        <View className="flex flex-row items-center justify-between gap-4">
+      <RNHostView style={{ width: '100%' }}>
+        <View
+          className="w-full flex-1 gap-4 px-4 py-4"
+          style={[
+            themes[scheme],
+            {
+              width: '100%',
+              flex: 1,
+              minHeight: screenHeight * 0.5 - spacing.rem,
+            },
+          ]}
+        >
+        <View className="w-full flex flex-row items-center justify-between gap-4">
           <Text className="flex-1 font-sans-medium">
             {strings.enterYourText}
           </Text>
@@ -100,7 +113,8 @@ export function PassageSheet({
         <TextInput
           autoFocus
           multiline
-          className="w-full flex-1 rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+          className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+          style={{ flexGrow: 1, height: 0, width: '100%' }}
           editable={!loading}
           value={draft}
           onChangeText={(next) => {
@@ -112,10 +126,10 @@ export function PassageSheet({
         />
 
         {error ? (
-          <Text className="text-sm text-destructive">{error}</Text>
+          <Text className="w-full text-sm text-destructive">{error}</Text>
         ) : null}
 
-        <View className="h-11 flex-row items-center justify-end">
+        <View className="w-full h-11 flex-row items-center justify-end">
           {loading ? (
             <ActivityIndicator color={colors.foreground} />
           ) : (
@@ -139,8 +153,9 @@ export function PassageSheet({
               <Check color={colors.primaryForeground} size={typography.icon} />
             </Button>
           )}
+          </View>
         </View>
-      </View>
+      </RNHostView>
     </BottomSheet>
   );
 }

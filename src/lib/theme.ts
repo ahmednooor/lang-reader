@@ -25,6 +25,7 @@ const palette = {
     border: '0 0% 89.8%',
     input: '0 0% 89.8%',
     ring: '0 0% 63%',
+    highlight: '48 70% 86%',
   },
   dark: {
     background: '0 0% 3.9%',
@@ -45,6 +46,7 @@ const palette = {
     border: '0 0% 14.9%',
     input: '0 0% 14.9%',
     ring: '0 0% 45%',
+    highlight: '46 28% 30%',
   },
 } as const;
 
@@ -73,6 +75,7 @@ function cssVars(scheme: keyof typeof palette) {
     '--border': tokens.border,
     '--input': tokens.input,
     '--ring': tokens.ring,
+    '--highlight': tokens.highlight,
     '--radius': radius,
   });
 }
@@ -103,6 +106,7 @@ export function colorsFor(scheme: keyof typeof palette) {
     secondary: hsl(tokens.secondary),
     secondaryForeground: hsl(tokens.secondaryForeground),
     border: hsl(tokens.border),
+    popover: hsl(tokens.popover),
     mutedForeground: hsl(tokens.mutedForeground),
   };
 }

@@ -43,21 +43,21 @@ const ARIA_LEVEL: Partial<Record<TextVariant, string>> = {
 
 const TextClassContext = React.createContext<string | undefined>(undefined);
 
-function Text({
-  className,
-  variant = 'default',
-  ...props
-}: React.ComponentProps<typeof RNText> & TextVariantProps) {
+const Text = React.forwardRef<
+  React.ComponentRef<typeof RNText>,
+  React.ComponentProps<typeof RNText> & TextVariantProps
+>(function Text({ className, variant = 'default', ...props }, ref) {
   const textClass = React.useContext(TextClassContext);
 
   return (
     <RNText
+      ref={ref}
       className={cn(textVariants({ variant }), textClass, className)}
       role={variant ? ROLE[variant] : undefined}
       aria-level={variant ? ARIA_LEVEL[variant] : undefined}
       {...props}
     />
   );
-}
+});
 
 export { Text, TextClassContext };

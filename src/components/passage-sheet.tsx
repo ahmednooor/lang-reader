@@ -78,14 +78,14 @@ export function PassageSheet({
         if (!loading) onDismiss();
       }}
       showDragIndicator
-      snapPoints={['half', { fraction: 0.8 }]}
+      snapPoints={[{ fraction: 0.6 }, { fraction: 0.8 }]}
       contentPadding={0}
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
     >
-      <RNHostView style={{ width: '100%' }}>
+      <RNHostView style={{ width: '100%', padding: spacing.rem }}>
         <View
-          className="w-full flex-1 gap-4 px-4 py-4"
+          className="w-full flex-1 gap-4"
           style={[
             themes[scheme],
             {
@@ -95,64 +95,67 @@ export function PassageSheet({
             },
           ]}
         >
-        <View className="w-full flex flex-row items-center justify-between gap-4">
-          <Text className="flex-1 font-sans-medium">
-            {strings.enterYourText}
-          </Text>
-          <Button
-            size="icon"
-            variant="outline"
-            accessibilityLabel={strings.discard}
-            disabled={loading}
-            onPress={onDismiss}
-          >
-            <X color={colors.foreground} size={typography.icon} />
-          </Button>
-        </View>
-
-        <TextInput
-          autoFocus
-          multiline
-          className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
-          style={{ flexGrow: 1, height: 0, width: '100%' }}
-          editable={!loading}
-          value={draft}
-          onChangeText={(next) => {
-            setDraft(next);
-            setError(null);
-          }}
-          placeholder={strings.passagePlaceholder}
-          textAlignVertical="top"
-        />
-
-        {error ? (
-          <Text className="w-full text-sm text-destructive">{error}</Text>
-        ) : null}
-
-        <View className="w-full h-11 flex-row items-center justify-end">
-          {loading ? (
-            <ActivityIndicator color={colors.foreground} />
-          ) : (
+          <View className="w-full flex flex-row items-center justify-between gap-4">
+            <Text className="flex-1 font-sans-medium">
+              {strings.enterYourText}
+            </Text>
             <Button
               size="icon"
-              accessibilityLabel={strings.save}
-              onPress={() => {
-                const next = draft.trim();
-                if (!next) {
-                  setError(strings.emptyPassage);
-                  return;
-                }
-                setError(null);
-                setLoading(true);
-                processPassage(next)
-                  .then(onSave)
-                  .catch(() => setError(strings.passageError))
-                  .finally(() => setLoading(false));
-              }}
+              variant="outline"
+              accessibilityLabel={strings.discard}
+              disabled={loading}
+              onPress={onDismiss}
             >
-              <Check color={colors.primaryForeground} size={typography.icon} />
+              <X color={colors.foreground} size={typography.icon} />
             </Button>
-          )}
+          </View>
+
+          <TextInput
+            autoFocus
+            multiline
+            className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+            style={{ flexGrow: 1, height: 0, width: '100%' }}
+            editable={!loading}
+            value={draft}
+            onChangeText={(next) => {
+              setDraft(next);
+              setError(null);
+            }}
+            placeholder={strings.passagePlaceholder}
+            textAlignVertical="top"
+          />
+
+          {error ? (
+            <Text className="w-full text-sm text-destructive">{error}</Text>
+          ) : null}
+
+          <View className="w-full h-11 flex-row items-center justify-end">
+            {loading ? (
+              <ActivityIndicator color={colors.foreground} />
+            ) : (
+              <Button
+                size="icon"
+                accessibilityLabel={strings.save}
+                onPress={() => {
+                  const next = draft.trim();
+                  if (!next) {
+                    setError(strings.emptyPassage);
+                    return;
+                  }
+                  setError(null);
+                  setLoading(true);
+                  processPassage(next)
+                    .then(onSave)
+                    .catch(() => setError(strings.passageError))
+                    .finally(() => setLoading(false));
+                }}
+              >
+                <Check
+                  color={colors.primaryForeground}
+                  size={typography.icon}
+                />
+              </Button>
+            )}
           </View>
         </View>
       </RNHostView>

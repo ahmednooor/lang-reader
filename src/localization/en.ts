@@ -3,6 +3,8 @@ export const en = {
   addText: 'Add text',
   editText: 'Edit text',
   reset: 'Reset',
+  resetConfirm: 'Reset this passage?',
+  cancel: 'Cancel',
   emptyHint:
     'Click add icon to add a passage from your language. Tap any part of it to know its literal and contextual meanings along with an example.',
   passagePlaceholder: 'Type or paste a passage',

@@ -4,7 +4,13 @@ import { Platform, ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { Text } from '@/components/ui/text';
 import { WordPopover, type WordAnchor } from '@/components/word-popover';
 import { appConfig } from '@/config/app';
@@ -169,21 +175,47 @@ export default function ReaderScreen() {
           }}
         >
           {hasPassage ? (
-            <Button
-              size="icon"
-              variant="secondary"
-              accessibilityLabel={strings.reset}
-              onPress={() => {
-                setSelection(null);
-                setSheetOpen(false);
-                setReading(null);
-              }}
-            >
-              <RotateCcw
-                color={colors.secondaryForeground}
-                size={typography.icon}
-              />
-            </Button>
+            <Popover>
+              <PopoverTrigger
+                className={buttonVariants({
+                  variant: 'secondary',
+                  size: 'icon',
+                })}
+                accessibilityLabel={strings.reset}
+              >
+                <RotateCcw
+                  color={colors.secondaryForeground}
+                  size={typography.icon}
+                />
+              </PopoverTrigger>
+              <PopoverContent side="top" align="end" className="w-56 gap-3">
+                <Text>{strings.resetConfirm}</Text>
+                <View className="flex-row justify-end gap-2">
+                  <PopoverClose
+                    className={buttonVariants({
+                      size: 'sm',
+                      variant: 'secondary',
+                    })}
+                  >
+                    <Text className="font-sans-medium text-sm text-secondary-foreground">
+                      {strings.cancel}
+                    </Text>
+                  </PopoverClose>
+                  <PopoverClose
+                    className={buttonVariants({ size: 'sm' })}
+                    onPress={() => {
+                      setSelection(null);
+                      setSheetOpen(false);
+                      setReading(null);
+                    }}
+                  >
+                    <Text className="font-sans-medium text-sm text-primary-foreground">
+                      {strings.reset}
+                    </Text>
+                  </PopoverClose>
+                </View>
+              </PopoverContent>
+            </Popover>
           ) : null}
           <Button
             size="icon"

@@ -1,5 +1,7 @@
 import { GoogleGenAI, Type } from '@google/genai/web';
 import Constants from 'expo-constants';
+import { File, Paths } from 'expo-file-system';
+import { Platform } from 'react-native';
 
 import { appConfig } from '@/config/app';
 
@@ -26,7 +28,105 @@ function apiKey(): string {
   return value;
 }
 
+type CachedReading = Omit<Reading, 'passage'>;
+
+// ponytail: every distinct passage is kept forever. Bump cacheVersion when the
+// prompt changes; add eviction if the file grows large.
+const cacheVersion = 1;
+const cacheName = 'passage-cache.json';
+const memory = new Map<string, CachedReading>();
+const pending = new Map<string, Promise<Reading>>();
+let loaded = false;
+
+function isCached(value: unknown): value is CachedReading {
+  if (!value || typeof value !== 'object') return false;
+  const reading = value as CachedReading;
+  return (
+    typeof reading.language === 'string' &&
+    reading.language.length > 0 &&
+    typeof reading.translation === 'string' &&
+    reading.translation.length > 0 &&
+    Array.isArray(reading.tokens)
+  );
+}
+
+function readStored(): string | null {
+  if (Platform.OS === 'web') {
+    return localStorage.getItem(cacheName);
+  }
+  const file = new File(Paths.document, cacheName);
+  return file.exists ? file.textSync() : null;
+}
+
+function writeStored(value: string) {
+  if (Platform.OS === 'web') {
+    localStorage.setItem(cacheName, value);
+    return;
+  }
+  const file = new File(Paths.document, cacheName);
+  if (!file.exists) file.create();
+  file.writeSync(value);
+}
+
+function loadCache() {
+  if (loaded) return;
+  loaded = true;
+  try {
+    const raw = readStored();
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as {
+      version?: unknown;
+      entries?: unknown;
+    };
+    if (
+      parsed.version !== cacheVersion ||
+      !parsed.entries ||
+      typeof parsed.entries !== 'object'
+    ) {
+      return;
+    }
+    for (const [passage, value] of Object.entries(parsed.entries)) {
+      if (isCached(value)) memory.set(passage, value);
+    }
+  } catch {
+    // A broken cache should miss and call Gemini, not fail the save.
+  }
+}
+
+function remember(passage: string, reading: CachedReading) {
+  memory.set(passage, reading);
+  try {
+    writeStored(
+      JSON.stringify({
+        version: cacheVersion,
+        entries: Object.fromEntries(memory),
+      }),
+    );
+  } catch {
+    // The in-memory entry still covers this session.
+  }
+}
+
+function recall(passage: string): Reading | null {
+  loadCache();
+  const hit = memory.get(passage);
+  return hit ? { passage, ...hit } : null;
+}
+
 export async function processPassage(passage: string): Promise<Reading> {
+  const hit = recall(passage);
+  if (hit) return hit;
+  const inflight = pending.get(passage);
+  if (inflight) return inflight;
+
+  const request = requestPassage(passage).finally(() => {
+    pending.delete(passage);
+  });
+  pending.set(passage, request);
+  return request;
+}
+
+async function requestPassage(passage: string): Promise<Reading> {
   const ai = new GoogleGenAI({ apiKey: apiKey() });
   const response = await ai.models.generateContent({
     model: appConfig.geminiModel,
@@ -116,7 +216,11 @@ export async function processPassage(passage: string): Promise<Reading> {
     throw new Error('Gemini returned an unexpected result');
   }
 
-  console.log(jsonResponse);
+  remember(passage, {
+    language: jsonResponse.language,
+    translation: jsonResponse.translation,
+    tokens: jsonResponse.tokens,
+  });
 
   return jsonResponse;
 }

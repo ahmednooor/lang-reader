@@ -1,33 +1,40 @@
-import { NotoSerif_400Regular } from '@expo-google-fonts/noto-serif/400Regular';
-import { NotoSerif_400Regular_Italic } from '@expo-google-fonts/noto-serif/400Regular_Italic';
-import { NotoSerif_500Medium } from '@expo-google-fonts/noto-serif/500Medium';
-import { NotoSerif_600SemiBold } from '@expo-google-fonts/noto-serif/600SemiBold';
-import { NotoSerif_700Bold } from '@expo-google-fonts/noto-serif/700Bold';
-import { NotoSerif_700Bold_Italic } from '@expo-google-fonts/noto-serif/700Bold_Italic';
+import '@/global.css';
+
+import { NotoSans_400Regular } from '@expo-google-fonts/noto-sans/400Regular';
+import { NotoSans_500Medium } from '@expo-google-fonts/noto-sans/500Medium';
+import { NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans/600SemiBold';
+import { NotoSans_700Bold } from '@expo-google-fonts/noto-sans/700Bold';
+import { PortalHost } from '@rn-primitives/portal';
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { ThemeProvider } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useColorScheme as useNativeWindColorScheme } from 'nativewind';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, View } from 'react-native';
+
+import { appConfig } from '@/config/app';
+import { NAV_THEME, themes } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded, error] = useFonts([
-    {
-      fontFamily: 'Noto Serif',
-      fontDefinitions: [
-        { path: NotoSerif_400Regular, weight: 400, style: 'normal' },
-        { path: NotoSerif_400Regular_Italic, weight: 400, style: 'italic' },
-        { path: NotoSerif_500Medium, weight: 500, style: 'normal' },
-        { path: NotoSerif_600SemiBold, weight: 600, style: 'normal' },
-        { path: NotoSerif_700Bold, weight: 700, style: 'normal' },
-        { path: NotoSerif_700Bold_Italic, weight: 700, style: 'italic' },
-      ],
-    },
-  ]);
+  const systemScheme = useColorScheme();
+  const { colorScheme, setColorScheme } = useNativeWindColorScheme();
+  const scheme = systemScheme === 'dark' ? 'dark' : 'light';
+  const [loaded, error] = useFonts({
+    [appConfig.fonts.sans]: NotoSans_400Regular,
+    [appConfig.fonts.medium]: NotoSans_500Medium,
+    [appConfig.fonts.semibold]: NotoSans_600SemiBold,
+    [appConfig.fonts.bold]: NotoSans_700Bold,
+  });
+
+  useEffect(() => {
+    if (colorScheme !== scheme) {
+      setColorScheme(scheme);
+    }
+  }, [colorScheme, scheme, setColorScheme]);
 
   useEffect(() => {
     if (loaded || error) {
@@ -40,8 +47,12 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack screenOptions={{ headerShown: false }} />
+    <ThemeProvider value={NAV_THEME[scheme]}>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <View className={scheme === 'dark' ? 'dark flex-1 bg-background' : 'flex-1 bg-background'} style={themes[scheme]}>
+        <Stack screenOptions={{ headerShown: false }} />
+        <PortalHost />
+      </View>
     </ThemeProvider>
   );
 }

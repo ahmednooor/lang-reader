@@ -1,0 +1,113 @@
+import { BottomSheet } from '@expo/ui';
+import { Check, X } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
+import {
+  Keyboard,
+  Platform,
+  TextInput,
+  useColorScheme,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+import { colorsFor, NAV_THEME, themes, typography } from '@/lib/theme';
+import { strings } from '@/localization';
+
+type PassageSheetProps = {
+  isPresented: boolean;
+  passage: string;
+  onDismiss: () => void;
+  onSave: (passage: string) => void;
+};
+
+function useKeyboardOverlap() {
+  const [overlap, setOverlap] = useState(0);
+
+  useEffect(() => {
+    const showEvent =
+      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent =
+      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const show = Keyboard.addListener(showEvent, (event) => {
+      setOverlap(event.endCoordinates.height);
+    });
+    const hide = Keyboard.addListener(hideEvent, () => setOverlap(0));
+
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+
+  return overlap;
+}
+
+export function PassageSheet({
+  isPresented,
+  passage,
+  onDismiss,
+  onSave,
+}: PassageSheetProps) {
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const colors = colorsFor(scheme);
+  const insets = useSafeAreaInsets();
+  const keyboardOverlap = useKeyboardOverlap();
+  const [draft, setDraft] = useState(passage);
+  const bottomInset = keyboardOverlap > 0 ? keyboardOverlap : insets.bottom;
+
+  useEffect(() => {
+    if (isPresented) {
+      setDraft(passage);
+    }
+  }, [isPresented, passage]);
+
+  return (
+    <BottomSheet
+      isPresented={isPresented}
+      onDismiss={onDismiss}
+      showDragIndicator
+      snapPoints={['half', { fraction: 0.8 }]}
+      contentPadding={0}
+      containerColor={NAV_THEME[scheme].colors.background}
+      contentColor={NAV_THEME[scheme].colors.text}
+    >
+      <View className="flex-1 gap-4 px-4 py-4" style={[themes[scheme]]}>
+        <View className="flex flex-row items-center justify-between gap-4">
+          <Text className="flex-1 font-sans-medium">
+            {strings.enterYourText}
+          </Text>
+          <Button
+            size="icon"
+            variant="outline"
+            accessibilityLabel={strings.discard}
+            onPress={onDismiss}
+          >
+            <X color={colors.foreground} size={typography.icon} />
+          </Button>
+        </View>
+
+        <TextInput
+          autoFocus
+          multiline
+          className="w-full flex-1 rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+          value={draft}
+          onChangeText={setDraft}
+          placeholder={strings.passagePlaceholder}
+          textAlignVertical="top"
+        />
+
+        <View className="flex-row justify-end">
+          <Button
+            size="icon"
+            accessibilityLabel={strings.save}
+            onPress={() => onSave(draft.trim())}
+          >
+            <Check color={colors.primaryForeground} size={typography.icon} />
+          </Button>
+        </View>
+      </View>
+    </BottomSheet>
+  );
+}

@@ -83,7 +83,7 @@ export function PassageSheet({
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
     >
-      <RNHostView style={{ width: '100%', padding: spacing.rem }}>
+      <RNHostView style={{ width: '100%' }}>
         <View
           className="w-full flex-1 gap-4"
           style={[
@@ -92,6 +92,7 @@ export function PassageSheet({
               width: '100%',
               flex: 1,
               minHeight: screenHeight * 0.5 - spacing.rem,
+              padding: spacing.rem,
             },
           ]}
         >

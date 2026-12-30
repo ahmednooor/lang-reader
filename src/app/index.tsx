@@ -114,7 +114,7 @@ export default function ReaderScreen() {
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
         <View className="items-center py-4">
-          <Text variant="h4" className="text-center">
+          <Text className="text-center text-lg font-bold">
             {strings.appName}
           </Text>
         </View>

@@ -15,4 +15,5 @@ export const en = {
   contextualMeaning: 'Contextual',
   example: 'Example in English',
   targetExample: 'Example in the passage language',
+  completeTranslation: 'Complete translation',
 } as const;

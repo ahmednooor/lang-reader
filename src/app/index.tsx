@@ -74,7 +74,12 @@ export default function ReaderScreen() {
   const colors = colorsFor(scheme);
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
-      ? { passage: appConfig.initialPassage, language: '', tokens: [] }
+      ? {
+          passage: appConfig.initialPassage,
+          language: '',
+          translation: '',
+          tokens: [],
+        }
       : null,
   );
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -119,19 +124,29 @@ export default function ReaderScreen() {
           onScrollBeginDrag={() => setSelection(null)}
         >
           {hasPassage ? (
-            <Text className="text-xl leading-loose">
-              {reading?.tokens?.map((token, index) => (
-                <PassageToken
-                  key={`${index}-${token.token}`}
-                  token={token}
-                  active={selection?.index === index}
-                  onHold={holdSelection}
-                  onPress={(anchor) => {
-                    setSelection({ index, token, anchor });
-                  }}
-                />
-              ))}
-            </Text>
+            <>
+              <Text className="text-xl leading-loose">
+                {reading?.tokens?.map((token, index) => (
+                  <PassageToken
+                    key={`${index}-${token.token}`}
+                    token={token}
+                    active={selection?.index === index}
+                    onHold={holdSelection}
+                    onPress={(anchor) => {
+                      setSelection({ index, token, anchor });
+                    }}
+                  />
+                ))}
+              </Text>
+              {reading?.translation ? (
+                <View className="mt-6 gap-2 border-t border-border pt-4">
+                  <Text variant="muted">{strings.completeTranslation}</Text>
+                  <Text className="text-base leading-7">
+                    {reading.translation}
+                  </Text>
+                </View>
+              ) : null}
+            </>
           ) : (
             <Text variant="muted" className="text-center">
               {strings.emptyHint}

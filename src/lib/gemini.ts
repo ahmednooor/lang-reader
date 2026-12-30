@@ -14,6 +14,7 @@ export type ReadingToken = {
 export type Reading = {
   passage: string;
   language: string;
+  translation: string;
   tokens: ReadingToken[];
 };
 
@@ -40,10 +41,11 @@ export async function processPassage(passage: string): Promise<Reading> {
       'Keep every line break as its own token.',
       'Keep the tokens in order. Do not drop, merge, or invent characters. Joining the token texts must reproduce the passage exactly.',
       'Detect the language of the passage. Return its English name as language.',
+      'Translate the complete passage into English as translation. Keep its paragraph breaks.',
       'For each token, give the literal meaning, the contextual meaning, one example sentence in English, and that same example in the language of the passage as targetExample.',
       '',
       'JSON Output Format:',
-      '{"language": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
+      '{"language": "...", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
       'Do not pretty-print the JSON. Whitespace that belongs to the passage stays inside token strings.',
     ].join('\n'),
     config: {
@@ -52,6 +54,7 @@ export async function processPassage(passage: string): Promise<Reading> {
         type: Type.OBJECT,
         properties: {
           language: { type: Type.STRING },
+          translation: { type: Type.STRING },
           tokens: {
             type: Type.ARRAY,
             items: {
@@ -73,7 +76,7 @@ export async function processPassage(passage: string): Promise<Reading> {
             },
           },
         },
-        required: ['language', 'tokens'],
+        required: ['language', 'translation', 'tokens'],
       },
     },
   });
@@ -82,15 +85,23 @@ export async function processPassage(passage: string): Promise<Reading> {
     throw new Error('Gemini returned an unexpected result');
   }
 
-  let jsonResponse: Reading = { passage, language: '', tokens: [] };
+  let jsonResponse: Reading = {
+    passage,
+    language: '',
+    translation: '',
+    tokens: [],
+  };
   try {
     const parsed = JSON.parse(response.text) as {
       language?: unknown;
+      translation?: unknown;
       tokens?: ReadingToken[];
     };
     if (
       typeof parsed.language !== 'string' ||
       parsed.language.trim().length === 0 ||
+      typeof parsed.translation !== 'string' ||
+      parsed.translation.trim().length === 0 ||
       !Array.isArray(parsed.tokens)
     ) {
       throw new Error('Gemini returned an unexpected result');
@@ -98,6 +109,7 @@ export async function processPassage(passage: string): Promise<Reading> {
     jsonResponse = {
       passage,
       language: parsed.language.trim(),
+      translation: parsed.translation.trim(),
       tokens: parsed.tokens,
     };
   } catch {

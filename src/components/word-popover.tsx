@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useColorScheme, useWindowDimensions, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
-import { type ReadingWord } from '@/lib/gemini';
+import { type ReadingToken } from '@/lib/gemini';
 import { colorsFor, spacing } from '@/lib/theme';
 import { strings } from '@/localization';
 
@@ -14,7 +14,7 @@ export type WordAnchor = {
 };
 
 type WordPopoverProps = {
-  word: ReadingWord;
+  token: ReadingToken;
   anchor: WordAnchor;
   onHold: () => void;
 };
@@ -88,7 +88,7 @@ function PopoverArrow({
   );
 }
 
-export function WordPopover({ word, anchor, onHold }: WordPopoverProps) {
+export function WordPopover({ token, anchor, onHold }: WordPopoverProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = colorsFor(scheme);
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -126,22 +126,22 @@ export function WordPopover({ word, anchor, onHold }: WordPopoverProps) {
         }}
         style={{ left, top, width, opacity: size.height === 0 ? 0 : 1 }}
       >
-        <Text className="font-sans-medium">{word.word}</Text>
+        <Text className="font-sans-medium">{token.token}</Text>
         <View className="">
           <Text variant="muted">{strings.literalMeaning}</Text>
-          <Text>{word.literalMeaning}</Text>
+          <Text>{token.literalMeaning}</Text>
         </View>
         <View className="">
           <Text variant="muted">{strings.contextualMeaning}</Text>
-          <Text>{word.contextualMeaning}</Text>
+          <Text>{token.contextualMeaning}</Text>
         </View>
         <View className="">
           <Text variant="muted">{strings.example}</Text>
-          <Text>{word.example}</Text>
+          <Text>{token.example}</Text>
         </View>
         <View className="">
           <Text variant="muted">{strings.targetExample}</Text>
-          <Text>{word.targetExample}</Text>
+          <Text>{token.targetExample}</Text>
         </View>
         <PopoverArrow
           left={arrowLeft}

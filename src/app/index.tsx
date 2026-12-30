@@ -8,23 +8,23 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { WordPopover, type WordAnchor } from '@/components/word-popover';
 import { appConfig } from '@/config/app';
-import { type Reading, type ReadingWord } from '@/lib/gemini';
+import { type Reading, type ReadingToken } from '@/lib/gemini';
 import { colorsFor, controls, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
-type WordSelection = {
+type TokenSelection = {
   index: number;
-  word: ReadingWord;
+  token: ReadingToken;
   anchor: WordAnchor;
 };
 
-function PassageWord({
-  word,
+function PassageToken({
+  token,
   active,
   onHold,
   onPress,
 }: {
-  word: ReadingWord;
+  token: ReadingToken;
   active: boolean;
   onHold: () => void;
   onPress: (anchor: WordAnchor) => void;
@@ -32,25 +32,22 @@ function PassageWord({
   const ref = useRef<ComponentRef<typeof Text>>(null);
 
   return (
-    <>
-      <Text
-        ref={ref}
-        className={
-          active
-            ? 'bg-highlight text-xl leading-loose'
-            : 'text-xl leading-loose'
-        }
-        onPressIn={onHold}
-        onPress={() => {
-          ref.current?.measureInWindow((x, y, width, height) => {
-            onPress({ x, y, width, height });
-          });
-        }}
-      >
-        {word.word}
-      </Text>
-      <Text className="text-xl leading-loose"> </Text>
-    </>
+    <Text
+      ref={ref}
+      className={
+        active
+          ? 'bg-highlight text-xl leading-loose tracking-wide'
+          : 'text-xl leading-loose tracking-wide'
+      }
+      onPressIn={onHold}
+      onPress={() => {
+        ref.current?.measureInWindow((x, y, width, height) => {
+          onPress({ x, y, width, height });
+        });
+      }}
+    >
+      {token.token}
+    </Text>
   );
 }
 
@@ -60,11 +57,11 @@ export default function ReaderScreen() {
   const colors = colorsFor(scheme);
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
-      ? { passage: appConfig.initialPassage, words: [] }
+      ? { passage: appConfig.initialPassage, tokens: [] }
       : null,
   );
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [selection, setSelection] = useState<WordSelection | null>(null);
+  const [selection, setSelection] = useState<TokenSelection | null>(null);
   const retainSelection = useRef(false);
   const hasPassage = Boolean(reading);
   const holdSelection = () => {
@@ -97,7 +94,7 @@ export default function ReaderScreen() {
         <ScrollView
           className="bg-card"
           contentContainerClassName={
-            hasPassage ? 'p-4' : 'grow items-center justify-center p-4'
+            hasPassage ? '' : 'grow items-center justify-center'
           }
           contentContainerStyle={{
             paddingBottom: controls.minHeight + spacing.rem * 2,
@@ -105,19 +102,19 @@ export default function ReaderScreen() {
           onScrollBeginDrag={() => setSelection(null)}
         >
           {hasPassage ? (
-            <View className="flex-row flex-wrap items-baseline">
-              {reading?.words.map((word, index) => (
-                <PassageWord
-                  key={`${index}-${word.word}`}
-                  word={word}
+            <Text className="text-xl leading-loose">
+              {reading?.tokens?.map((token, index) => (
+                <PassageToken
+                  key={`${index}-${token.token}`}
+                  token={token}
                   active={selection?.index === index}
                   onHold={holdSelection}
                   onPress={(anchor) => {
-                    setSelection({ index, word, anchor });
+                    setSelection({ index, token, anchor });
                   }}
                 />
               ))}
-            </View>
+            </Text>
           ) : (
             <Text variant="muted" className="text-center">
               {strings.emptyHint}
@@ -165,7 +162,7 @@ export default function ReaderScreen() {
       />
       {selection ? (
         <WordPopover
-          word={selection.word}
+          token={selection.token}
           anchor={selection.anchor}
           onHold={holdSelection}
         />

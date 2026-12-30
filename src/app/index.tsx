@@ -6,15 +6,20 @@ import { PassageSheet } from '@/components/passage-sheet';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { appConfig } from '@/config/app';
+import { type Reading } from '@/lib/gemini';
 import { controls, spacing, themes } from '@/lib/theme';
 import { strings } from '@/localization';
 
 export default function ReaderScreen() {
   const insets = useSafeAreaInsets();
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const [passage, setPassage] = useState<string>(appConfig.initialPassage);
+  const [reading, setReading] = useState<Reading | null>(
+    appConfig.initialPassage
+      ? { passage: appConfig.initialPassage, words: [] }
+      : null,
+  );
   const [sheetOpen, setSheetOpen] = useState(false);
-  const hasPassage = passage.length > 0;
+  const hasPassage = Boolean(reading);
 
   return (
     <View
@@ -29,7 +34,7 @@ export default function ReaderScreen() {
         </View>
 
         <ScrollView
-          className="flex-1 rounded-lg border-hairline border-border bg-card"
+          className="bg-card"
           contentContainerClassName={
             hasPassage ? 'p-4' : 'grow items-center justify-center p-4'
           }
@@ -38,7 +43,21 @@ export default function ReaderScreen() {
           }}
         >
           {hasPassage ? (
-            <Text className="text-passage">{passage}</Text>
+            <Text className="text-xl leading-loose">
+              {reading?.words.map((word, index) => (
+                <Text
+                  key={`${index}-${word.word}`}
+                  className="text-xl leading-loose"
+                  onPress={() => {
+                    console.log(
+                      `${word.word} - ${word.literalMeaning} - ${word.contextualMeaning}`,
+                    );
+                  }}
+                >
+                  {word.word}{' '}
+                </Text>
+              ))}
+            </Text>
           ) : (
             <Text variant="muted" className="text-center">
               {strings.emptyHint}
@@ -65,10 +84,10 @@ export default function ReaderScreen() {
 
       <PassageSheet
         isPresented={sheetOpen}
-        passage={passage}
+        passage={reading?.passage ?? ''}
         onDismiss={() => setSheetOpen(false)}
         onSave={(next) => {
-          setPassage(next);
+          setReading(next);
           setSheetOpen(false);
         }}
       />

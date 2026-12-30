@@ -2,6 +2,7 @@ import { BottomSheet } from '@expo/ui';
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Keyboard,
   Platform,
   TextInput,
@@ -12,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { processPassage, type Reading } from '@/lib/gemini';
 import { colorsFor, NAV_THEME, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
@@ -19,7 +21,7 @@ type PassageSheetProps = {
   isPresented: boolean;
   passage: string;
   onDismiss: () => void;
-  onSave: (passage: string) => void;
+  onSave: (reading: Reading) => void;
 };
 
 function useKeyboardOverlap() {
@@ -55,18 +57,24 @@ export function PassageSheet({
   const insets = useSafeAreaInsets();
   const keyboardOverlap = useKeyboardOverlap();
   const [draft, setDraft] = useState(passage);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const bottomInset = keyboardOverlap > 0 ? keyboardOverlap : insets.bottom;
 
   useEffect(() => {
     if (isPresented) {
       setDraft(passage);
+      setError(null);
+      setLoading(false);
     }
   }, [isPresented, passage]);
 
   return (
     <BottomSheet
       isPresented={isPresented}
-      onDismiss={onDismiss}
+      onDismiss={() => {
+        if (!loading) onDismiss();
+      }}
       showDragIndicator
       snapPoints={['half', { fraction: 0.8 }]}
       contentPadding={0}
@@ -82,6 +90,7 @@ export function PassageSheet({
             size="icon"
             variant="outline"
             accessibilityLabel={strings.discard}
+            disabled={loading}
             onPress={onDismiss}
           >
             <X color={colors.foreground} size={typography.icon} />
@@ -92,20 +101,44 @@ export function PassageSheet({
           autoFocus
           multiline
           className="w-full flex-1 rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+          editable={!loading}
           value={draft}
-          onChangeText={setDraft}
+          onChangeText={(next) => {
+            setDraft(next);
+            setError(null);
+          }}
           placeholder={strings.passagePlaceholder}
           textAlignVertical="top"
         />
 
-        <View className="flex-row justify-end">
-          <Button
-            size="icon"
-            accessibilityLabel={strings.save}
-            onPress={() => onSave(draft.trim())}
-          >
-            <Check color={colors.primaryForeground} size={typography.icon} />
-          </Button>
+        {error ? (
+          <Text className="text-sm text-destructive">{error}</Text>
+        ) : null}
+
+        <View className="h-11 flex-row items-center justify-end">
+          {loading ? (
+            <ActivityIndicator color={colors.foreground} />
+          ) : (
+            <Button
+              size="icon"
+              accessibilityLabel={strings.save}
+              onPress={() => {
+                const next = draft.trim();
+                if (!next) {
+                  setError(strings.emptyPassage);
+                  return;
+                }
+                setError(null);
+                setLoading(true);
+                processPassage(next)
+                  .then(onSave)
+                  .catch(() => setError(strings.passageError))
+                  .finally(() => setLoading(false));
+              }}
+            >
+              <Check color={colors.primaryForeground} size={typography.icon} />
+            </Button>
+          )}
         </View>
       </View>
     </BottomSheet>

@@ -1,5 +1,8 @@
 import { BottomSheet, Host, RNHostView } from '@expo/ui';
-import { ignoreSafeArea } from '@expo/ui/swift-ui/modifiers';
+import {
+  ignoreSafeArea,
+  interactiveDismissDisabled,
+} from '@expo/ui/swift-ui/modifiers';
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import {
@@ -83,9 +86,14 @@ export function PassageSheet({
       contentPadding={0}
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
+      shouldDismissOnBackPress={!loading}
+      shouldDismissOnClickOutside={!loading}
       modifiers={
         Platform.OS === 'ios'
-          ? [ignoreSafeArea({ edges: 'bottom' })]
+          ? [
+              ignoreSafeArea({ edges: 'bottom' }),
+              interactiveDismissDisabled(loading),
+            ]
           : undefined
       }
     >
@@ -115,7 +123,9 @@ export function PassageSheet({
               variant="outline"
               accessibilityLabel={strings.discard}
               disabled={loading}
-              onPress={onDismiss}
+              onPress={() => {
+                if (!loading) onDismiss();
+              }}
             >
               <X color={colors.foreground} size={typography.icon} />
             </Button>

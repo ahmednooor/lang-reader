@@ -8,7 +8,6 @@ import { Text } from '@/components/ui/text';
 import { clearPassageCache } from '@/lib/gemini';
 import { NAV_THEME, spacing, themes } from '@/lib/theme';
 import { strings } from '@/localization';
-import { Space } from 'lucide-react-native';
 
 type SettingsSheetProps = {
   isPresented: boolean;
@@ -49,7 +48,10 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
           ]}
         >
           <Text className="font-sans-semibold text-xl">{strings.settings}</Text>
-          <Space />
+          <Text className="text-[0.5rem]">{'\n'}</Text>
+          <Text variant="muted" className="mt-2">
+            {strings.appName}
+          </Text>
           <Text variant="muted" className="mt-2">
             {strings.version}
           </Text>

@@ -95,7 +95,7 @@ export function PassageSheet({
       }
       footer={
         <View
-          className="w-full max-w-2xl mx-auto h-11 flex-row items-center justify-end px-4 pt-8"
+          className="w-full max-w-2xl mx-auto h-11 flex-row items-center justify-end px-4 py-10"
           style={[themes[scheme], { backgroundColor: colors.background }]}
         >
           {loading ? (

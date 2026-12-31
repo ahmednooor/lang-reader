@@ -1,11 +1,11 @@
 import { BottomSheet, Host, RNHostView } from '@expo/ui';
-import { ignoreSafeArea } from '@expo/ui/swift-ui/modifiers';
 import { Platform, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { clearPassageCache } from '@/lib/gemini';
+import { settingsModifiers } from '@/lib/ios-sheet';
 import { NAV_THEME, spacing, themes } from '@/lib/theme';
 import { strings } from '@/localization';
 
@@ -28,14 +28,11 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
       contentPadding={0}
       containerColor={background}
       contentColor={NAV_THEME[scheme].colors.text}
-      modifiers={
-        Platform.OS === 'ios'
-          ? [ignoreSafeArea({ edges: 'bottom' })]
-          : undefined
-      }
+      modifiers={settingsModifiers()}
     >
       <RNHostView style={{ width: '100%', backgroundColor: background }}>
         <View
+          className="w-full max-w-2xl mx-auto flex-1 gap-4"
           style={[
             themes[scheme],
             {

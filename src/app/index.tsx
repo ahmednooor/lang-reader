@@ -1,6 +1,6 @@
 import { Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, useColorScheme, View } from 'react-native';
+import { Platform, ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
@@ -14,7 +14,11 @@ import {
 } from '@/components/ui/popover';
 import { Text } from '@/components/ui/text';
 import { appConfig } from '@/config/app';
-import { type Reading, type ReadingToken, type TextDirection } from '@/lib/gemini';
+import {
+  type Reading,
+  type ReadingToken,
+  type TextDirection,
+} from '@/lib/gemini';
 import { colorsFor, controls, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
@@ -123,7 +127,9 @@ function PassageToken({
         </View>
         <View>
           <Text variant="muted">{strings.targetExample}</Text>
-          <Text style={{ writingDirection: direction }}>{token.targetExample}</Text>
+          <Text style={{ writingDirection: direction }}>
+            {token.targetExample}
+          </Text>
         </View>
       </PopoverContent>
     </Popover>
@@ -158,15 +164,19 @@ export default function ReaderScreen() {
     });
   };
   const openWord = (index: number) => {
-    closers.current.forEach((close, other) => {
-      if (other !== index) close();
-    });
+    // On web the open card already closes when the next word is clicked.
+    // Closing it here moves focus back to the old word and dismisses the new card.
+    if (Platform.OS !== 'web') {
+      closers.current.forEach((close, other) => {
+        if (other !== index) close();
+      });
+    }
     setSelection(index);
   };
 
   return (
     <View
-      className="flex-1 bg-background"
+      className={`flex-1 bg-background w-full max-w-2xl mx-auto`}
       style={[themes[scheme], { paddingTop: insets.top }]}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">

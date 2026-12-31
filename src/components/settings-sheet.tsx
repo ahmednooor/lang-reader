@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { clearPassageCache, geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
 import { colorsFor, spacing, themes, useScheme } from '@/lib/theme';
-import { strings } from '@/localization';
+import { useStrings } from '@/localization';
 
 type SettingsSheetProps = {
   isPresented: boolean;
@@ -22,6 +22,7 @@ type SettingsSheetProps = {
 export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
   const scheme = useScheme();
   const colors = colorsFor(scheme);
+  const strings = useStrings();
   const sheetRef = useRef<TrueSheet>(null);
   const open = useRef(false);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);

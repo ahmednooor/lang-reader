@@ -3,6 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 import { appConfig } from '@/config/app';
+import { getHostLocale, hostLanguageName, type HostLocale } from '@/localization';
 
 export type ReadingToken = {
   token: string;
@@ -70,7 +71,7 @@ type CachedReading = Omit<Reading, 'passage'>;
 
 // ponytail: every distinct passage is kept until the user resets the cache.
 // Bump cacheVersion when the prompt changes.
-const cacheVersion = 2;
+const cacheVersion = 3;
 const cacheName = 'passage-cache.json';
 const memory = new Map<string, CachedReading>();
 const pending = new Map<string, Promise<Reading>>();
@@ -169,26 +170,32 @@ export function clearPassageCache() {
   }
 }
 
-function recall(passage: string): Reading | null {
+function cacheKey(passage: string, locale: HostLocale) {
+  return `${locale}\n${passage}`;
+}
+
+function recall(passage: string, locale: HostLocale): Reading | null {
   loadCache();
-  const hit = memory.get(passage);
+  const hit = memory.get(cacheKey(passage, locale));
   return hit ? { passage, ...hit } : null;
 }
 
 export async function processPassage(passage: string): Promise<Reading> {
-  const hit = recall(passage);
+  const locale = getHostLocale();
+  const key = cacheKey(passage, locale);
+  const hit = recall(passage, locale);
   if (hit) return hit;
-  const inflight = pending.get(passage);
+  const inflight = pending.get(key);
   if (inflight) return inflight;
 
-  const request = requestPassage(passage).finally(() => {
-    pending.delete(passage);
+  const request = requestPassage(passage, locale).finally(() => {
+    pending.delete(key);
   });
-  pending.set(passage, request);
+  pending.set(key, request);
   return request;
 }
 
-async function requestPassage(passage: string): Promise<Reading> {
+async function requestPassage(passage: string, locale: HostLocale): Promise<Reading> {
   const ai = new GoogleGenAI({ apiKey: apiKey() });
   const response = await ai.models.generateContent({
     model: appConfig.geminiModel,
@@ -204,8 +211,8 @@ async function requestPassage(passage: string): Promise<Reading> {
       'Keep the tokens in order. Do not drop, merge, or invent characters. Joining the token texts must reproduce the passage exactly.',
       'Detect the language of the passage. Return its English name as language.',
       'Detect the writing direction of the passage. Return direction as "ltr" or "rtl".',
-      'Translate the complete passage into English as translation. Keep its paragraph breaks.',
-      'For each token, give the literal meaning, the contextual meaning, one example sentence in English, and that same example in the language of the passage as targetExample.',
+      `Translate the complete passage into ${hostLanguageName(locale)} as translation. Keep its paragraph breaks.`,
+      `For each token, give the literal meaning in ${hostLanguageName(locale)}, the contextual meaning in ${hostLanguageName(locale)}, one example sentence in ${hostLanguageName(locale)}, and that same example in the language of the passage as targetExample.`,
       '',
       'JSON Output Format:',
       '{"language": "...", "direction": "ltr", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
@@ -289,7 +296,7 @@ async function requestPassage(passage: string): Promise<Reading> {
     throw new Error('Gemini returned an unexpected result');
   }
 
-  remember(passage, {
+  remember(cacheKey(passage, locale), {
     language: jsonResponse.language,
     direction: jsonResponse.direction,
     translation: jsonResponse.translation,

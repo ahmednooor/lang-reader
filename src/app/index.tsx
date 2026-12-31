@@ -1,4 +1,10 @@
-import { Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
+import {
+  ChevronDown,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Settings,
+} from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,16 +21,73 @@ import {
 import { Text } from '@/components/ui/text';
 import { appConfig } from '@/config/app';
 import {
+  processPassage,
   type Reading,
   type ReadingToken,
   type TextDirection,
 } from '@/lib/gemini';
-import { colorsFor, controls, spacing, themes, typography, useScheme } from '@/lib/theme';
-import { strings } from '@/localization';
+import {
+  colorsFor,
+  controls,
+  spacing,
+  themes,
+  typography,
+  useScheme,
+} from '@/lib/theme';
+import {
+  hostLocales,
+  setHostLocale,
+  useHostLocale,
+  useStrings,
+} from '@/localization';
 
 type TokenTrigger = ComponentRef<typeof Text> & { close: () => void };
 
 const popoverGap = spacing.rem / 2;
+
+function HostLanguagePicker() {
+  const locale = useHostLocale();
+  const scheme = useScheme();
+  const colors = colorsFor(scheme);
+  const current =
+    hostLocales.find((item) => item.id === locale) ?? hostLocales[0];
+
+  return (
+    <Popover style={{ alignSelf: 'flex-start', flexShrink: 0 }}>
+      <PopoverTrigger
+        className={buttonVariants({ variant: 'secondary' })}
+        accessibilityLabel={current.label}
+      >
+        <Text
+          numberOfLines={1}
+          variant="muted"
+          style={{ writingDirection: locale === 'ur' ? 'rtl' : 'ltr' }}
+        >
+          {current.label}
+        </Text>
+        <ChevronDown color={colors.secondaryForeground} size={16} />
+      </PopoverTrigger>
+      <PopoverContent side="top" align="start" className="w-auto gap-1 p-2">
+        {hostLocales.map((item) => (
+          <PopoverClose
+            key={item.id}
+            className={buttonVariants({
+              variant: item.id === locale ? 'secondary' : 'ghost',
+            })}
+            onPress={() => setHostLocale(item.id)}
+          >
+            <Text
+              className="font-sans-medium text-base"
+              style={{ writingDirection: item.id === 'ur' ? 'rtl' : 'ltr' }}
+            >
+              {item.label}
+            </Text>
+          </PopoverClose>
+        ))}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 function PassageToken({
   token,
@@ -45,6 +108,7 @@ function PassageToken({
   onOpen: (index: number) => void;
   onClose: (index: number) => void;
 }) {
+  const strings = useStrings();
   const ref = useRef<TokenTrigger>(null);
   const anchorY = useRef<number | null>(null);
   const contentHeight = useRef(0);
@@ -140,6 +204,8 @@ export default function ReaderScreen() {
   const insets = useSafeAreaInsets();
   const scheme = useScheme();
   const colors = colorsFor(scheme);
+  const strings = useStrings();
+  const locale = useHostLocale();
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
       ? {
@@ -155,6 +221,7 @@ export default function ReaderScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [selection, setSelection] = useState<number | null>(null);
   const closers = useRef(new Map<number, () => void>());
+  const appliedLocale = useRef(locale);
   const hasPassage = Boolean(reading);
   const direction = reading?.direction ?? 'ltr';
   const closeWord = () => {
@@ -173,6 +240,23 @@ export default function ReaderScreen() {
     }
     setSelection(index);
   };
+
+  useEffect(() => {
+    if (appliedLocale.current === locale) return;
+    appliedLocale.current = locale;
+    closeWord();
+    const passage = reading?.tokens.length ? reading.passage : '';
+    if (!passage) return;
+    let cancelled = false;
+    processPassage(passage)
+      .then((next) => {
+        if (!cancelled) setReading(next);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, reading]);
 
   return (
     <View
@@ -246,90 +330,105 @@ export default function ReaderScreen() {
           pointerEvents="box-none"
           style={{
             position: 'absolute',
-            left: 0,
+            left: spacing.rem,
             right: spacing.rem,
             bottom: spacing.rem,
             zIndex: 1,
             flexDirection: 'row',
-            justifyContent: 'flex-end',
+            justifyContent: 'space-between',
             alignItems: 'center',
             gap: spacing.rem / 2,
           }}
         >
-          {hasPassage ? (
-            <Popover>
-              <PopoverTrigger
-                className={buttonVariants({
-                  variant: 'secondary',
-                  size: 'icon',
-                })}
-                accessibilityLabel={strings.reset}
-              >
-                <RotateCcw
-                  color={colors.secondaryForeground}
-                  size={typography.icon}
-                />
-              </PopoverTrigger>
-              <PopoverContent side="top" align="end" className="w-56 gap-3">
-                <Text>{strings.resetConfirm}</Text>
-                <View className="flex-row justify-end gap-2">
-                  <PopoverClose
-                    className={buttonVariants({
-                      size: 'sm',
-                      variant: 'secondary',
-                    })}
-                  >
-                    <Text className="font-sans-medium text-sm text-secondary-foreground">
-                      {strings.cancel}
-                    </Text>
-                  </PopoverClose>
-                  <PopoverClose
-                    className={buttonVariants({ size: 'sm' })}
-                    onPress={() => {
-                      closeWord();
-                      setSheetOpen(false);
-                      setSettingsOpen(false);
-                      setReading(null);
-                    }}
-                  >
-                    <Text className="font-sans-medium text-sm text-primary-foreground">
-                      {strings.reset}
-                    </Text>
-                  </PopoverClose>
-                </View>
-              </PopoverContent>
-            </Popover>
-          ) : null}
-          <Button
-            size="icon"
-            variant="secondary"
-            accessibilityLabel={strings.settings}
-            onPress={() => {
-              closeWord();
-              setSheetOpen(false);
-              setSettingsOpen(true);
-            }}
-          >
-            <Settings
-              color={colors.secondaryForeground}
-              size={typography.icon}
-            />
-          </Button>
-          <Button
-            size="icon"
-            accessibilityLabel={hasPassage ? strings.editText : strings.addText}
-            onPress={() => {
-              closeWord();
-              setSettingsOpen(false);
-              setSheetOpen(true);
+          <HostLanguagePicker />
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              flexShrink: 0,
+              gap: spacing.rem / 2,
             }}
           >
             {hasPassage ? (
-              <Pencil color={colors.primaryForeground} size={typography.icon} />
-            ) : (
-              <Plus color={colors.primaryForeground} size={typography.icon} />
-            )}
-          </Button>
+              <Popover>
+                <PopoverTrigger
+                  className={buttonVariants({
+                    variant: 'secondary',
+                    size: 'icon',
+                  })}
+                  accessibilityLabel={strings.reset}
+                >
+                  <RotateCcw
+                    color={colors.secondaryForeground}
+                    size={typography.icon}
+                  />
+                </PopoverTrigger>
+                <PopoverContent side="top" align="end" className="w-56 gap-3">
+                  <Text>{strings.resetConfirm}</Text>
+                  <View className="flex-row justify-end gap-2">
+                    <PopoverClose
+                      className={buttonVariants({
+                        size: 'sm',
+                        variant: 'secondary',
+                      })}
+                    >
+                      <Text className="font-sans-medium text-sm text-secondary-foreground">
+                        {strings.cancel}
+                      </Text>
+                    </PopoverClose>
+                    <PopoverClose
+                      className={buttonVariants({ size: 'sm' })}
+                      onPress={() => {
+                        closeWord();
+                        setSheetOpen(false);
+                        setSettingsOpen(false);
+                        setReading(null);
+                      }}
+                    >
+                      <Text className="font-sans-medium text-sm text-primary-foreground">
+                        {strings.reset}
+                      </Text>
+                    </PopoverClose>
+                  </View>
+                </PopoverContent>
+              </Popover>
+            ) : null}
+            <Button
+              size="icon"
+              variant="secondary"
+              accessibilityLabel={strings.settings}
+              onPress={() => {
+                closeWord();
+                setSheetOpen(false);
+                setSettingsOpen(true);
+              }}
+            >
+              <Settings
+                color={colors.secondaryForeground}
+                size={typography.icon}
+              />
+            </Button>
+            <Button
+              size="icon"
+              accessibilityLabel={
+                hasPassage ? strings.editText : strings.addText
+              }
+              onPress={() => {
+                closeWord();
+                setSettingsOpen(false);
+                setSheetOpen(true);
+              }}
+            >
+              {hasPassage ? (
+                <Pencil
+                  color={colors.primaryForeground}
+                  size={typography.icon}
+                />
+              ) : (
+                <Plus color={colors.primaryForeground} size={typography.icon} />
+              )}
+            </Button>
+          </View>
         </View>
       </View>
 
@@ -347,22 +446,6 @@ export default function ReaderScreen() {
         isPresented={settingsOpen}
         onDismiss={() => setSettingsOpen(false)}
       />
-      {reading?.language ? (
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            left: spacing.rem,
-            right: 'auto',
-            bottom: spacing.rem * 1.6,
-            zIndex: 1,
-          }}
-        >
-          <Text variant="muted" numberOfLines={1}>
-            {reading.language}
-          </Text>
-        </View>
-      ) : null}
     </View>
   );
 }

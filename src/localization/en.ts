@@ -26,3 +26,5 @@ export const en = {
   targetExample: 'Example in the passage language',
   completeTranslation: 'Complete translation',
 } as const;
+
+export type Strings = { [K in keyof typeof en]: string };

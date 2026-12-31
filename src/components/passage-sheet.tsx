@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { MissingApiKeyError, processPassage, type Reading } from '@/lib/gemini';
 import { colorsFor, spacing, themes, typography, useScheme } from '@/lib/theme';
-import { strings } from '@/localization';
+import { useStrings } from '@/localization';
 
 type PassageSheetProps = {
   isPresented: boolean;
@@ -31,6 +31,7 @@ export function PassageSheet({
 }: PassageSheetProps) {
   const scheme = useScheme();
   const colors = colorsFor(scheme);
+  const strings = useStrings();
   const sheetRef = useRef<TrueSheet>(null);
   const open = useRef(false);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);

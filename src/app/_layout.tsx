@@ -4,6 +4,7 @@ import { NotoSans_400Regular } from '@expo-google-fonts/noto-sans/400Regular';
 import { NotoSans_500Medium } from '@expo-google-fonts/noto-sans/500Medium';
 import { NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans/600SemiBold';
 import { NotoSans_700Bold } from '@expo-google-fonts/noto-sans/700Bold';
+import { TrueSheetProvider } from '@lodev09/react-native-true-sheet';
 import { PortalHost } from '@rn-primitives/portal';
 import { useFonts } from 'expo-font';
 import { ThemeProvider } from 'expo-router';
@@ -49,10 +50,12 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={NAV_THEME[scheme]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <View className={scheme === 'dark' ? 'dark flex-1 bg-background' : 'flex-1 bg-background'} style={themes[scheme]}>
-        <Stack screenOptions={{ headerShown: false }} />
-        <PortalHost />
-      </View>
+      <TrueSheetProvider>
+        <View className={scheme === 'dark' ? 'dark flex-1 bg-background' : 'flex-1 bg-background'} style={themes[scheme]}>
+          <Stack screenOptions={{ headerShown: false }} />
+          <PortalHost />
+        </View>
+      </TrueSheetProvider>
     </ThemeProvider>
   );
 }

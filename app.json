@@ -8,7 +8,6 @@
     "scheme": "langreader",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.ahmednooor.langreader",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false

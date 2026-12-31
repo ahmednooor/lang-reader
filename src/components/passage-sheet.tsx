@@ -1,4 +1,4 @@
-import { BottomSheet, Host, RNHostView } from '@expo/ui';
+import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import { Check } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
@@ -8,16 +8,13 @@ import {
   TextInput,
   TouchableWithoutFeedback,
   useColorScheme,
-  useWindowDimensions,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { MissingApiKeyError, processPassage, type Reading } from '@/lib/gemini';
-import { passageModifiers } from '@/lib/ios-sheet';
-import { colorsFor, NAV_THEME, spacing, themes, typography } from '@/lib/theme';
+import { colorsFor, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
 type PassageSheetProps = {
@@ -27,28 +24,6 @@ type PassageSheetProps = {
   onSave: (reading: Reading) => void;
 };
 
-function useKeyboardOverlap() {
-  const [overlap, setOverlap] = useState(0);
-
-  useEffect(() => {
-    const showEvent =
-      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
-    const hideEvent =
-      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
-    const show = Keyboard.addListener(showEvent, (event) => {
-      setOverlap(event.endCoordinates.height);
-    });
-    const hide = Keyboard.addListener(hideEvent, () => setOverlap(0));
-
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
-
-  return overlap;
-}
-
 export function PassageSheet({
   isPresented,
   passage,
@@ -57,15 +32,12 @@ export function PassageSheet({
 }: PassageSheetProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = colorsFor(scheme);
-  const insets = useSafeAreaInsets();
-  const { height: screenHeight } = useWindowDimensions();
-  const keyboardOverlap = useKeyboardOverlap();
+  const sheetRef = useRef<TrueSheet>(null);
+  const open = useRef(false);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [draft, setDraft] = useState(passage);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const keyboardOpen = keyboardOverlap > 0;
-  const bottomInset = keyboardOpen ? keyboardOverlap : insets.bottom;
   const dismissKeyboard = (event?: {
     nativeEvent?: { target?: unknown };
     target?: unknown;
@@ -87,124 +59,114 @@ export function PassageSheet({
     }
   }, [isPresented, passage]);
 
-  const sheet = (
-    <BottomSheet
-      isPresented={isPresented}
-      onDismiss={() => {
-        if (!loading) onDismiss();
-      }}
-      showDragIndicator
-      snapPoints={
-        keyboardOpen ? ['full'] : [{ fraction: 0.6 }, { fraction: 0.8 }]
-      }
-      contentPadding={0}
-      containerColor={NAV_THEME[scheme].colors.background}
-      contentColor={NAV_THEME[scheme].colors.text}
-      shouldDismissOnBackPress={!loading}
-      shouldDismissOnClickOutside={!loading}
-      modifiers={passageModifiers(loading, keyboardOpen)}
-    >
-      <RNHostView
-        style={{
-          width: '100%',
-          backgroundColor: colors.background,
-        }}
-      >
-        <TouchableWithoutFeedback
-          accessible={false}
-          focusable={false}
-          onPress={dismissKeyboard}
-        >
-          <View
-            className="w-full max-w-2xl mx-auto flex-1 gap-4"
-            style={[
-              themes[scheme],
-              {
-                width: '100%',
-                flex: 1,
-                height: keyboardOpen ? screenHeight - insets.top : undefined,
-                minHeight: keyboardOpen
-                  ? undefined
-                  : screenHeight * 0.5 - spacing.rem,
-                padding: spacing.rem,
-                backgroundColor: colors.background,
-              },
-              { paddingBottom: bottomInset + spacing.rem },
-            ]}
-          >
-            <Text className="w-full font-sans-medium">
-              {strings.enterYourText}
-            </Text>
-
-            <TextInput
-              ref={inputRef}
-              autoFocus
-              multiline
-              className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
-              style={{ flexGrow: 1, height: 0, width: '100%' }}
-              editable={!loading}
-              value={draft}
-              onChangeText={(next) => {
-                setDraft(next);
-                setError(null);
-              }}
-              placeholder={strings.passagePlaceholder}
-              textAlignVertical="top"
-            />
-
-            {error ? (
-              <Text className="w-full text-sm text-destructive">{error}</Text>
-            ) : null}
-
-            <View className="w-full h-11 flex-row items-center justify-end">
-              {loading ? (
-                <ActivityIndicator color={colors.foreground} />
-              ) : (
-                <Button
-                  size="icon"
-                  accessibilityLabel={strings.save}
-                  onPress={() => {
-                    const next = draft.trim();
-                    if (!next) {
-                      setError(strings.emptyPassage);
-                      return;
-                    }
-                    setError(null);
-                    setLoading(true);
-                    processPassage(next)
-                      .then(onSave)
-                      .catch((error) =>
-                        setError(
-                          error instanceof MissingApiKeyError
-                            ? strings.missingApiKey
-                            : strings.passageError,
-                        ),
-                      )
-                      .finally(() => setLoading(false));
-                  }}
-                >
-                  <Check
-                    color={colors.primaryForeground}
-                    size={typography.icon}
-                  />
-                </Button>
-              )}
-            </View>
-          </View>
-        </TouchableWithoutFeedback>
-      </RNHostView>
-    </BottomSheet>
-  );
-
-  if (Platform.OS !== 'ios') return sheet;
+  useEffect(() => {
+    if (isPresented) {
+      open.current = true;
+      void sheetRef.current?.present();
+      return;
+    }
+    if (!open.current) return;
+    open.current = false;
+    void sheetRef.current?.dismiss();
+  }, [isPresented]);
 
   return (
-    <Host
-      ignoreSafeArea="all"
-      pointerEvents="none"
-      style={{ position: 'absolute' }}
+    <TrueSheet
+      ref={sheetRef}
+      detents={[0.6, 0.8]}
+      grabber
+      dismissible={!loading}
+      cornerRadius={16}
+      backgroundStyle={{ backgroundColor: colors.background }}
+      style={{ flex: 1 }}
+      onDidDismiss={() => {
+        open.current = false;
+        if (!loading) onDismiss();
+      }}
+      header={
+        <View
+          className="w-full max-w-2xl mx-auto px-4 pt-4"
+          style={themes[scheme]}
+        >
+          <Text className="font-sans-semibold text-lg">
+            {strings.enterYourText}
+          </Text>
+        </View>
+      }
+      footer={
+        <View
+          className="w-full max-w-2xl mx-auto h-11 flex-row items-center justify-end px-4 pt-8"
+          style={[themes[scheme], { backgroundColor: colors.background }]}
+        >
+          {loading ? (
+            <ActivityIndicator color={colors.foreground} />
+          ) : (
+            <Button
+              size="icon"
+              accessibilityLabel={strings.save}
+              onPress={() => {
+                const next = draft.trim();
+                if (!next) {
+                  setError(strings.emptyPassage);
+                  return;
+                }
+                setError(null);
+                setLoading(true);
+                processPassage(next)
+                  .then(onSave)
+                  .catch((error) =>
+                    setError(
+                      error instanceof MissingApiKeyError
+                        ? strings.missingApiKey
+                        : strings.passageError,
+                    ),
+                  )
+                  .finally(() => setLoading(false));
+              }}
+            >
+              <Check color={colors.primaryForeground} size={typography.icon} />
+            </Button>
+          )}
+        </View>
+      }
+      footerStyle={{ backgroundColor: colors.background }}
     >
-      {sheet}
-    </Host>
+      <TouchableWithoutFeedback
+        accessible={false}
+        focusable={false}
+        onPress={dismissKeyboard}
+      >
+        <View
+          className="w-full max-w-2xl mx-auto flex-1 gap-4 px-4"
+          style={[
+            themes[scheme],
+            {
+              flex: 1,
+              paddingTop: spacing.rem,
+              backgroundColor: colors.background,
+            },
+          ]}
+        >
+          <TextInput
+            ref={inputRef}
+            autoFocus
+            multiline
+            className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
+            style={{ flexGrow: 1, height: 0, width: '100%' }}
+            editable={!loading}
+            value={draft}
+            onChangeText={(next) => {
+              setDraft(next);
+              setError(null);
+            }}
+            placeholder={strings.passagePlaceholder}
+            textAlignVertical="top"
+          />
+          {error ? (
+            <Text className="w-full text-sm text-destructive">{error}</Text>
+          ) : null}
+        </View>
+      </TouchableWithoutFeedback>
+    </TrueSheet>
   );
 }

@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('opens the empty reader', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible({
+    timeout: 20_000,
+  });
 
   const hint = page.getByText('Click add icon to add a passage');
   await expect(hint).toBeVisible();

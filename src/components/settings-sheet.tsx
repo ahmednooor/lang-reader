@@ -1,10 +1,11 @@
 import { BottomSheet, Host, RNHostView } from '@expo/ui';
-import { Platform, useColorScheme, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, TextInput, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { clearPassageCache } from '@/lib/gemini';
+import { clearPassageCache, geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
 import { settingsModifiers } from '@/lib/ios-sheet';
 import { NAV_THEME, spacing, themes } from '@/lib/theme';
 import { strings } from '@/localization';
@@ -17,6 +18,11 @@ type SettingsSheetProps = {
 export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const insets = useSafeAreaInsets();
+  const [apiKey, setApiKey] = useState('');
+
+  useEffect(() => {
+    setApiKey(geminiApiKey());
+  }, []);
 
   const background = NAV_THEME[scheme].colors.background;
   const sheet = (
@@ -52,6 +58,22 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
           <Text variant="muted" className="mt-2">
             {strings.version}
           </Text>
+          <View className="mt-2 gap-2">
+            <Text variant="muted">{strings.apiKey}</Text>
+            <TextInput
+              value={apiKey}
+              onChangeText={(next) => {
+                setApiKey(next);
+                setGeminiApiKey(next);
+              }}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="off"
+              secureTextEntry
+              placeholder={strings.apiKeyPlaceholder}
+              className="w-full rounded-lg border border-border bg-background px-4 py-3 font-sans text-base text-foreground placeholder:text-muted-foreground"
+            />
+          </View>
           <Button
             variant="secondary"
             className="mt-6 self-start"

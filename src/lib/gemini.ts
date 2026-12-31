@@ -1,5 +1,4 @@
 import { GoogleGenAI, Type } from '@google/genai/web';
-import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
@@ -29,11 +28,41 @@ function textDirection(value: unknown): TextDirection | null {
   return direction === 'ltr' || direction === 'rtl' ? direction : null;
 }
 
-function apiKey(): string {
-  const value = Constants.expoConfig?.extra?.geminiApiKey;
-  if (typeof value !== 'string' || value.length === 0) {
-    throw new Error('Gemini is not configured');
+export class MissingApiKeyError extends Error {
+  constructor() {
+    super('Missing Gemini API key');
+    this.name = 'MissingApiKeyError';
   }
+}
+
+const keyName = 'gemini-api-key';
+let storedKey: string | null = null;
+let keyLoaded = false;
+
+export function geminiApiKey(): string {
+  if (!keyLoaded) {
+    keyLoaded = true;
+    const value = readStored(keyName)?.trim() ?? '';
+    storedKey = value.length > 0 ? value : null;
+  }
+  return storedKey ?? '';
+}
+
+export function setGeminiApiKey(value: string) {
+  const next = value.trim();
+  storedKey = next.length > 0 ? next : null;
+  keyLoaded = true;
+  try {
+    if (storedKey) writeStored(keyName, storedKey);
+    else removeStored(keyName);
+  } catch {
+    // The in-memory key still covers this session.
+  }
+}
+
+function apiKey(): string {
+  const value = geminiApiKey();
+  if (!value) throw new MissingApiKeyError();
   return value;
 }
 
@@ -60,29 +89,41 @@ function isCached(value: unknown): value is CachedReading {
   );
 }
 
-function readStored(): string | null {
+function readStored(name: string): string | null {
   if (Platform.OS === 'web') {
-    return localStorage.getItem(cacheName);
+    if (typeof localStorage === 'undefined') return null;
+    return localStorage.getItem(name);
   }
-  const file = new File(Paths.document, cacheName);
+  const file = new File(Paths.document, name);
   return file.exists ? file.textSync() : null;
 }
 
-function writeStored(value: string) {
+function writeStored(name: string, value: string) {
   if (Platform.OS === 'web') {
-    localStorage.setItem(cacheName, value);
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(name, value);
     return;
   }
-  const file = new File(Paths.document, cacheName);
+  const file = new File(Paths.document, name);
   if (!file.exists) file.create();
   file.writeSync(value);
+}
+
+function removeStored(name: string) {
+  if (Platform.OS === 'web') {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.removeItem(name);
+    return;
+  }
+  const file = new File(Paths.document, name);
+  if (file.exists) file.delete();
 }
 
 function loadCache() {
   if (loaded) return;
   loaded = true;
   try {
-    const raw = readStored();
+    const raw = readStored(cacheName);
     if (!raw) return;
     const parsed = JSON.parse(raw) as {
       version?: unknown;
@@ -107,6 +148,7 @@ function remember(passage: string, reading: CachedReading) {
   memory.set(passage, reading);
   try {
     writeStored(
+      cacheName,
       JSON.stringify({
         version: cacheVersion,
         entries: Object.fromEntries(memory),
@@ -121,12 +163,7 @@ export function clearPassageCache() {
   memory.clear();
   loaded = true;
   try {
-    if (Platform.OS === 'web') {
-      localStorage.removeItem(cacheName);
-      return;
-    }
-    const file = new File(Paths.document, cacheName);
-    if (file.exists) file.delete();
+    removeStored(cacheName);
   } catch {
     // The in-memory cache is already empty.
   }

@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { processPassage, type Reading } from '@/lib/gemini';
+import { MissingApiKeyError, processPassage, type Reading } from '@/lib/gemini';
 import { passageModifiers } from '@/lib/ios-sheet';
 import { colorsFor, NAV_THEME, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
@@ -186,7 +186,13 @@ export function PassageSheet({
                     setLoading(true);
                     processPassage(next)
                       .then(onSave)
-                      .catch(() => setError(strings.passageError))
+                      .catch((error) =>
+                        setError(
+                          error instanceof MissingApiKeyError
+                            ? strings.missingApiKey
+                            : strings.passageError,
+                        ),
+                      )
                       .finally(() => setLoading(false));
                   }}
                 >

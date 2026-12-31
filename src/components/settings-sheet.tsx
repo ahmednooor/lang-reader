@@ -5,14 +5,13 @@ import {
   Platform,
   TextInput,
   TouchableWithoutFeedback,
-  useColorScheme,
   View,
 } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { clearPassageCache, geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
-import { colorsFor, spacing, themes } from '@/lib/theme';
+import { colorsFor, spacing, themes, useScheme } from '@/lib/theme';
 import { strings } from '@/localization';
 
 type SettingsSheetProps = {
@@ -21,7 +20,7 @@ type SettingsSheetProps = {
 };
 
 export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useScheme();
   const colors = colorsFor(scheme);
   const sheetRef = useRef<TrueSheet>(null);
   const open = useRef(false);

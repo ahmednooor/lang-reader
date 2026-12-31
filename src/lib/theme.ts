@@ -1,5 +1,7 @@
 import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
 import { vars } from 'nativewind';
+import { useSyncExternalStore } from 'react';
+import { Appearance, Platform } from 'react-native';
 
 import { appConfig } from '@/config/app';
 
@@ -96,6 +98,33 @@ export const controls = {
   paddingX: 20,
   paddingY: 20,
 } as const;
+
+function subscribeToScheme(onChange: () => void) {
+  if (Platform.OS === 'web' && typeof window.matchMedia === 'function') {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }
+  const subscription = Appearance.addChangeListener(onChange);
+  return () => subscription.remove();
+}
+
+function schemeSnapshot(): keyof typeof palette {
+  if (Platform.OS === 'web' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+}
+
+function serverScheme(): keyof typeof palette {
+  return 'light';
+}
+
+export function useScheme(): keyof typeof palette {
+  return useSyncExternalStore(subscribeToScheme, schemeSnapshot, serverScheme);
+}
 
 export function colorsFor(scheme: keyof typeof palette) {
   const tokens = palette[scheme];

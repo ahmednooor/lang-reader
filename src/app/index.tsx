@@ -1,6 +1,6 @@
 import { Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Platform, ScrollView, useColorScheme, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
@@ -19,7 +19,7 @@ import {
   type ReadingToken,
   type TextDirection,
 } from '@/lib/gemini';
-import { colorsFor, controls, spacing, themes, typography } from '@/lib/theme';
+import { colorsFor, controls, spacing, themes, typography, useScheme } from '@/lib/theme';
 import { strings } from '@/localization';
 
 type TokenTrigger = ComponentRef<typeof Text> & { close: () => void };
@@ -138,7 +138,7 @@ function PassageToken({
 
 export default function ReaderScreen() {
   const insets = useSafeAreaInsets();
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useScheme();
   const colors = colorsFor(scheme);
   const [reading, setReading] = useState<Reading | null>(
     appConfig.initialPassage
@@ -176,8 +176,11 @@ export default function ReaderScreen() {
 
   return (
     <View
-      className={`flex-1 bg-background w-full max-w-2xl mx-auto`}
-      style={[themes[scheme], { paddingTop: insets.top }]}
+      className={`flex-1 w-full max-w-2xl mx-auto`}
+      style={[
+        themes[scheme],
+        { paddingTop: insets.top, backgroundColor: colors.background },
+      ]}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
         <View className="items-center py-4">
@@ -187,7 +190,6 @@ export default function ReaderScreen() {
         </View>
 
         <ScrollView
-          className="bg-card"
           contentContainerClassName={
             hasPassage ? '' : 'grow items-center justify-center'
           }

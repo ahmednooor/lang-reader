@@ -7,14 +7,13 @@ import {
   Platform,
   TextInput,
   TouchableWithoutFeedback,
-  useColorScheme,
   View,
 } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { MissingApiKeyError, processPassage, type Reading } from '@/lib/gemini';
-import { colorsFor, spacing, themes, typography } from '@/lib/theme';
+import { colorsFor, spacing, themes, typography, useScheme } from '@/lib/theme';
 import { strings } from '@/localization';
 
 type PassageSheetProps = {
@@ -30,7 +29,7 @@ export function PassageSheet({
   onDismiss,
   onSave,
 }: PassageSheetProps) {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useScheme();
   const colors = colorsFor(scheme);
   const sheetRef = useRef<TrueSheet>(null);
   const open = useRef(false);

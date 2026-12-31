@@ -12,18 +12,18 @@ import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme as useNativeWindColorScheme } from 'nativewind';
-import { useEffect } from 'react';
-import { useColorScheme, View } from 'react-native';
+import { useEffect, useLayoutEffect } from 'react';
+import { Platform, View } from 'react-native';
 
 import { appConfig } from '@/config/app';
-import { NAV_THEME, themes } from '@/lib/theme';
+import { colorsFor, NAV_THEME, themes, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const systemScheme = useColorScheme();
   const { colorScheme, setColorScheme } = useNativeWindColorScheme();
-  const scheme = systemScheme === 'dark' ? 'dark' : 'light';
+  const scheme = useScheme();
+  const colors = colorsFor(scheme);
   const [loaded, error] = useFonts({
     [appConfig.fonts.sans]: NotoSans_400Regular,
     [appConfig.fonts.medium]: NotoSans_500Medium,
@@ -36,6 +36,18 @@ export default function RootLayout() {
       setColorScheme(scheme);
     }
   }, [colorScheme, scheme, setColorScheme]);
+
+  useLayoutEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const root = document.documentElement;
+    root.classList.toggle('dark', scheme === 'dark');
+    root.style.colorScheme = scheme;
+    for (const [name, value] of Object.entries(themes[scheme])) {
+      if (name.startsWith('--') && typeof value === 'string') {
+        root.style.setProperty(name, value);
+      }
+    }
+  }, [scheme]);
 
   useEffect(() => {
     if (loaded || error) {
@@ -51,8 +63,16 @@ export default function RootLayout() {
     <ThemeProvider value={NAV_THEME[scheme]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <TrueSheetProvider>
-        <View className={scheme === 'dark' ? 'dark flex-1 bg-background' : 'flex-1 bg-background'} style={themes[scheme]}>
-          <Stack screenOptions={{ headerShown: false }} />
+        <View
+          className={scheme === 'dark' ? 'dark flex-1 bg-background' : 'flex-1 bg-background'}
+          style={[themes[scheme], { backgroundColor: colors.background }]}
+        >
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          />
           <PortalHost />
         </View>
       </TrueSheetProvider>

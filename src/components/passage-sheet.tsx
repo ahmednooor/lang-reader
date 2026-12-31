@@ -2,14 +2,16 @@ import { BottomSheet, Host, RNHostView } from '@expo/ui';
 import {
   ignoreSafeArea,
   interactiveDismissDisabled,
+  presentationDetents,
 } from '@expo/ui/swift-ui/modifiers';
 import { Check, X } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   Keyboard,
   Platform,
   TextInput,
+  TouchableWithoutFeedback,
   useColorScheme,
   useWindowDimensions,
   View,
@@ -62,10 +64,16 @@ export function PassageSheet({
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
   const keyboardOverlap = useKeyboardOverlap();
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [draft, setDraft] = useState(passage);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const bottomInset = keyboardOverlap > 0 ? keyboardOverlap : insets.bottom;
+  const keyboardOpen = keyboardOverlap > 0;
+  const bottomInset = keyboardOpen ? keyboardOverlap : insets.bottom;
+  const dismissKeyboard = () => {
+    inputRef.current?.blur();
+    Keyboard.dismiss();
+  };
 
   useEffect(() => {
     if (isPresented) {
@@ -82,7 +90,9 @@ export function PassageSheet({
         if (!loading) onDismiss();
       }}
       showDragIndicator
-      snapPoints={[{ fraction: 0.6 }, { fraction: 0.8 }]}
+      snapPoints={
+        keyboardOpen ? ['full'] : [{ fraction: 0.6 }, { fraction: 0.8 }]
+      }
       contentPadding={0}
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
@@ -93,6 +103,14 @@ export function PassageSheet({
           ? [
               ignoreSafeArea({ edges: 'bottom' }),
               interactiveDismissDisabled(loading),
+              presentationDetents(
+                keyboardOpen
+                  ? ['large']
+                  : [{ fraction: 0.6 }, { fraction: 0.8 }],
+                {
+                  selection: keyboardOpen ? 'large' : { fraction: 0.6 },
+                },
+              ),
             ]
           : undefined
       }
@@ -100,6 +118,10 @@ export function PassageSheet({
       <RNHostView
         style={{ width: '100%', backgroundColor: colors.background }}
       >
+        <TouchableWithoutFeedback
+          accessible={false}
+          onPress={dismissKeyboard}
+        >
         <View
           className="w-full flex-1 gap-4"
           style={[
@@ -107,11 +129,14 @@ export function PassageSheet({
             {
               width: '100%',
               flex: 1,
-              minHeight: screenHeight * 0.5 - spacing.rem,
+              height: keyboardOpen ? screenHeight - insets.top : undefined,
+              minHeight: keyboardOpen
+                ? undefined
+                : screenHeight * 0.5 - spacing.rem,
               padding: spacing.rem,
               backgroundColor: colors.background,
             },
-            { paddingBottom: insets.bottom + spacing.rem },
+            { paddingBottom: bottomInset + spacing.rem },
           ]}
         >
           <View className="w-full flex flex-row items-center justify-between gap-4">
@@ -132,6 +157,7 @@ export function PassageSheet({
           </View>
 
           <TextInput
+            ref={inputRef}
             autoFocus
             multiline
             className="w-full flex-1 self-stretch rounded-lg border border-border bg-background p-4 font-sans text-base text-foreground placeholder:text-muted-foreground"
@@ -179,6 +205,7 @@ export function PassageSheet({
             )}
           </View>
         </View>
+        </TouchableWithoutFeedback>
       </RNHostView>
     </BottomSheet>
   );

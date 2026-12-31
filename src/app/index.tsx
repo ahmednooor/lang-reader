@@ -1,6 +1,6 @@
 import { Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
-import { useRef, useState, type ComponentRef } from 'react';
-import { Platform, ScrollView, useColorScheme, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { ScrollView, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
@@ -13,65 +13,120 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Text } from '@/components/ui/text';
-import { WordPopover, type WordAnchor } from '@/components/word-popover';
 import { appConfig } from '@/config/app';
-import { type Reading, type ReadingToken } from '@/lib/gemini';
+import { type Reading, type ReadingToken, type TextDirection } from '@/lib/gemini';
 import { colorsFor, controls, spacing, themes, typography } from '@/lib/theme';
 import { strings } from '@/localization';
 
-type TokenSelection = {
-  index: number;
-  token: ReadingToken;
-  anchor: WordAnchor;
-};
+type TokenTrigger = ComponentRef<typeof Text> & { close: () => void };
+
+const popoverGap = spacing.rem / 2;
 
 function PassageToken({
   token,
+  index,
   active,
-  onHold,
-  onPress,
+  direction,
+  topInset,
+  closers,
+  onOpen,
+  onClose,
 }: {
   token: ReadingToken;
+  index: number;
   active: boolean;
-  onHold: () => void;
-  onPress: (anchor: WordAnchor) => void;
+  direction: TextDirection;
+  topInset: number;
+  closers: Map<number, () => void>;
+  onOpen: (index: number) => void;
+  onClose: (index: number) => void;
 }) {
-  const ref = useRef<ComponentRef<typeof Text>>(null);
+  const ref = useRef<TokenTrigger>(null);
+  const anchorY = useRef<number | null>(null);
+  const contentHeight = useRef(0);
+  const [below, setBelow] = useState(false);
+
+  function placePopover() {
+    const y = anchorY.current;
+    const height = contentHeight.current;
+    if (y === null || height === 0) return;
+    const next = y - topInset < height + popoverGap;
+    setBelow((current) => (current === next ? current : next));
+  }
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    closers.set(index, () => node.close());
+    return () => {
+      closers.delete(index);
+    };
+  }, [closers, index]);
+
+  if (token.token.includes('\n')) {
+    return <View style={{ width: '100%' }} />;
+  }
 
   return (
-    <Text
-      ref={ref}
-      className={
-        active
-          ? 'bg-highlight text-xl leading-loose tracking-wide'
-          : 'text-xl leading-loose tracking-wide'
-      }
-      onPressIn={onHold}
-      onPress={(event) => {
-        const { pageX, pageY } = event.nativeEvent;
-        // text-xl is 1.25rem and leading-loose is 2, so the line is 2.5rem.
-        // Center that line on the tap so the arrow sits just outside the word.
-        const lineHeight = spacing.rem * 2.5;
-        const tapped = {
-          x: pageX,
-          y: pageY - lineHeight / 2,
-          width: 0,
-          height: lineHeight,
-        };
-        // Nested Text is virtual on native, so measureInWindow is 0×0.
-        if (Platform.OS !== 'web') {
-          onPress(tapped);
+    <Popover
+      style={{ alignSelf: 'flex-start' }}
+      onOpenChange={(open) => {
+        if (!open) {
+          anchorY.current = null;
+          setBelow(false);
+          onClose(index);
           return;
         }
-        ref.current?.measureInWindow((x, y, width, height) => {
-          onPress(
-            width === 0 && height === 0 ? tapped : { x, y, width, height },
-          );
+        ref.current?.measure((_x, _y, _width, _height, _pageX, pageY) => {
+          anchorY.current = pageY;
+          placePopover();
         });
+        onOpen(index);
       }}
     >
-      {token.token}
-    </Text>
+      <PopoverTrigger asChild>
+        <Text
+          ref={ref}
+          className={
+            active
+              ? 'bg-highlight text-xl leading-loose tracking-wide'
+              : 'text-xl leading-loose tracking-wide'
+          }
+          style={{ writingDirection: direction }}
+        >
+          {token.token}
+        </Text>
+      </PopoverTrigger>
+      <PopoverContent
+        overlay={false}
+        side={below ? 'bottom' : 'top'}
+        sideOffset={popoverGap}
+        align="center"
+        className="w-64 gap-2"
+        onLayout={(event) => {
+          contentHeight.current = event.nativeEvent.layout.height;
+          placePopover();
+        }}
+      >
+        <Text className="font-sans-medium">{token.token}</Text>
+        <View>
+          <Text variant="muted">{strings.literalMeaning}</Text>
+          <Text>{token.literalMeaning}</Text>
+        </View>
+        <View>
+          <Text variant="muted">{strings.contextualMeaning}</Text>
+          <Text>{token.contextualMeaning}</Text>
+        </View>
+        <View>
+          <Text variant="muted">{strings.example}</Text>
+          <Text>{token.example}</Text>
+        </View>
+        <View>
+          <Text variant="muted">{strings.targetExample}</Text>
+          <Text style={{ writingDirection: direction }}>{token.targetExample}</Text>
+        </View>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -92,28 +147,27 @@ export default function ReaderScreen() {
   );
   const [sheetOpen, setSheetOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [selection, setSelection] = useState<TokenSelection | null>(null);
-  const retainSelection = useRef(false);
+  const [selection, setSelection] = useState<number | null>(null);
+  const closers = useRef(new Map<number, () => void>());
   const hasPassage = Boolean(reading);
-  const holdSelection = () => {
-    retainSelection.current = true;
+  const direction = reading?.direction ?? 'ltr';
+  const closeWord = () => {
+    setSelection((current) => {
+      if (current !== null) closers.current.get(current)?.();
+      return null;
+    });
   };
-  const releaseSelection = () => {
-    if (retainSelection.current) {
-      retainSelection.current = false;
-      return;
-    }
-    setSelection(null);
+  const openWord = (index: number) => {
+    closers.current.forEach((close, other) => {
+      if (other !== index) close();
+    });
+    setSelection(index);
   };
 
   return (
     <View
       className="flex-1 bg-background"
       style={[themes[scheme], { paddingTop: insets.top }]}
-      onTouchCancel={() => {
-        retainSelection.current = false;
-      }}
-      onTouchEnd={releaseSelection}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
         <View className="items-center py-4">
@@ -130,29 +184,36 @@ export default function ReaderScreen() {
           contentContainerStyle={{
             paddingBottom: controls.minHeight + spacing.rem * 2,
           }}
-          onScrollBeginDrag={() => setSelection(null)}
+          onScrollBeginDrag={closeWord}
         >
           {hasPassage ? (
             <>
-              <Text
-                className="text-xl leading-loose"
+              <View
                 style={{
-                  writingDirection: reading?.direction ?? 'ltr',
-                  textAlign: reading?.direction === 'rtl' ? 'right' : 'left',
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  alignItems: 'flex-end',
+                  direction,
                 }}
               >
                 {reading?.tokens?.map((token, index) => (
                   <PassageToken
                     key={`${index}-${token.token}`}
                     token={token}
-                    active={selection?.index === index}
-                    onHold={holdSelection}
-                    onPress={(anchor) => {
-                      setSelection({ index, token, anchor });
+                    index={index}
+                    active={selection === index}
+                    direction={direction}
+                    topInset={insets.top}
+                    closers={closers.current}
+                    onOpen={openWord}
+                    onClose={(closed) => {
+                      setSelection((current) =>
+                        current === closed ? null : current,
+                      );
                     }}
                   />
                 ))}
-              </Text>
+              </View>
               {reading?.translation ? (
                 <View className="mt-6 gap-2 border-t border-border pt-4">
                   <Text variant="muted">{strings.completeTranslation}</Text>
@@ -213,7 +274,7 @@ export default function ReaderScreen() {
                   <PopoverClose
                     className={buttonVariants({ size: 'sm' })}
                     onPress={() => {
-                      setSelection(null);
+                      closeWord();
                       setSheetOpen(false);
                       setSettingsOpen(false);
                       setReading(null);
@@ -232,7 +293,7 @@ export default function ReaderScreen() {
             variant="secondary"
             accessibilityLabel={strings.settings}
             onPress={() => {
-              setSelection(null);
+              closeWord();
               setSheetOpen(false);
               setSettingsOpen(true);
             }}
@@ -246,7 +307,7 @@ export default function ReaderScreen() {
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}
             onPress={() => {
-              setSelection(null);
+              closeWord();
               setSettingsOpen(false);
               setSheetOpen(true);
             }}
@@ -266,7 +327,7 @@ export default function ReaderScreen() {
         onDismiss={() => setSheetOpen(false)}
         onSave={(next) => {
           setReading(next);
-          setSelection(null);
+          closeWord();
           setSheetOpen(false);
         }}
       />
@@ -286,16 +347,9 @@ export default function ReaderScreen() {
           }}
         >
           <Text variant="muted" numberOfLines={1}>
-            {reading.language} · {reading.direction.toUpperCase()}
+            {reading.language}
           </Text>
         </View>
-      ) : null}
-      {selection ? (
-        <WordPopover
-          token={selection.token}
-          anchor={selection.anchor}
-          onHold={holdSelection}
-        />
       ) : null}
     </View>
   );

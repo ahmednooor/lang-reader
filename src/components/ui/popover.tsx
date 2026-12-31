@@ -28,41 +28,51 @@ function PopoverContent({
   align = 'center',
   sideOffset = 4,
   portalHost,
+  overlay = true,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
   portalHost?: string;
+  overlay?: boolean;
 }) {
+  const content = (
+    <TextClassContext.Provider value="text-popover-foreground">
+      <PopoverPrimitive.Content
+        align={align}
+        sideOffset={sideOffset}
+        className={cn(
+          'z-50 w-72 rounded-lg border border-border bg-popover p-4 shadow-md shadow-black/5',
+          Platform.select({
+            web: cn(
+              'origin-[var(--radix-popover-content-transform-origin)] cursor-auto outline-none animate-in fade-in-0 zoom-in-95',
+              props.side === 'bottom' && 'slide-in-from-top-2',
+              props.side === 'top' && 'slide-in-from-bottom-2',
+            ),
+          }),
+          className,
+        )}
+        {...props}
+      />
+    </TextClassContext.Provider>
+  );
+
   return (
     <PopoverPrimitive.Portal hostName={portalHost}>
       <FullWindowOverlay>
-        <PopoverPrimitive.Overlay
-          style={Platform.select({ native: StyleSheet.absoluteFill })}
-          asChild={Platform.OS !== 'web'}
-        >
-          <NativeOnlyAnimatedView
-            entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
-            exiting={FadeOut.reduceMotion(ReduceMotion.System)}
+        {overlay ? (
+          <PopoverPrimitive.Overlay
+            style={Platform.select({ native: StyleSheet.absoluteFill })}
+            asChild={Platform.OS !== 'web'}
           >
-            <TextClassContext.Provider value="text-popover-foreground">
-              <PopoverPrimitive.Content
-                align={align}
-                sideOffset={sideOffset}
-                className={cn(
-                  'z-50 w-72 rounded-lg border border-border bg-popover p-4 shadow-md shadow-black/5',
-                  Platform.select({
-                    web: cn(
-                      'origin-[var(--radix-popover-content-transform-origin)] cursor-auto outline-none animate-in fade-in-0 zoom-in-95',
-                      props.side === 'bottom' && 'slide-in-from-top-2',
-                      props.side === 'top' && 'slide-in-from-bottom-2',
-                    ),
-                  }),
-                  className,
-                )}
-                {...props}
-              />
-            </TextClassContext.Provider>
-          </NativeOnlyAnimatedView>
-        </PopoverPrimitive.Overlay>
+            <NativeOnlyAnimatedView
+              entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
+              exiting={FadeOut.reduceMotion(ReduceMotion.System)}
+            >
+              {content}
+            </NativeOnlyAnimatedView>
+          </PopoverPrimitive.Overlay>
+        ) : (
+          content
+        )}
       </FullWindowOverlay>
     </PopoverPrimitive.Portal>
   );

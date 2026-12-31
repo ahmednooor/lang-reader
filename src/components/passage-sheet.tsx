@@ -1,4 +1,5 @@
-import { BottomSheet, RNHostView } from '@expo/ui';
+import { BottomSheet, Host, RNHostView } from '@expo/ui';
+import { ignoreSafeArea } from '@expo/ui/swift-ui/modifiers';
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import {
@@ -71,7 +72,7 @@ export function PassageSheet({
     }
   }, [isPresented, passage]);
 
-  return (
+  const sheet = (
     <BottomSheet
       isPresented={isPresented}
       onDismiss={() => {
@@ -82,8 +83,15 @@ export function PassageSheet({
       contentPadding={0}
       containerColor={NAV_THEME[scheme].colors.background}
       contentColor={NAV_THEME[scheme].colors.text}
+      modifiers={
+        Platform.OS === 'ios'
+          ? [ignoreSafeArea({ edges: 'bottom' })]
+          : undefined
+      }
     >
-      <RNHostView style={{ width: '100%' }}>
+      <RNHostView
+        style={{ width: '100%', backgroundColor: colors.background }}
+      >
         <View
           className="w-full flex-1 gap-4"
           style={[
@@ -93,7 +101,9 @@ export function PassageSheet({
               flex: 1,
               minHeight: screenHeight * 0.5 - spacing.rem,
               padding: spacing.rem,
+              backgroundColor: colors.background,
             },
+            { paddingBottom: insets.bottom + spacing.rem },
           ]}
         >
           <View className="w-full flex flex-row items-center justify-between gap-4">
@@ -161,5 +171,17 @@ export function PassageSheet({
         </View>
       </RNHostView>
     </BottomSheet>
+  );
+
+  if (Platform.OS !== 'ios') return sheet;
+
+  return (
+    <Host
+      ignoreSafeArea="all"
+      pointerEvents="none"
+      style={{ position: 'absolute' }}
+    >
+      {sheet}
+    </Host>
   );
 }

@@ -7,5 +7,5 @@ export const appConfig = {
     bold: 'NotoSans_700Bold',
   },
   initialPassage: '',
-  geminiModel: 'gemini-helium',
+  geminiModel: 'gemini-3.5-flash-lite',
 } as const;

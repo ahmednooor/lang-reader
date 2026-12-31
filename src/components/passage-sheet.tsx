@@ -1,5 +1,5 @@
 import { BottomSheet, Host, RNHostView } from '@expo/ui';
-import { Check, X } from 'lucide-react-native';
+import { Check } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
@@ -132,22 +132,9 @@ export function PassageSheet({
               { paddingBottom: bottomInset + spacing.rem },
             ]}
           >
-            <View className="w-full flex flex-row items-center justify-between gap-4">
-              <Text className="flex-1 font-sans-medium">
-                {strings.enterYourText}
-              </Text>
-              <Button
-                size="icon"
-                variant="outline"
-                accessibilityLabel={strings.discard}
-                disabled={loading}
-                onPress={() => {
-                  if (!loading) onDismiss();
-                }}
-              >
-                <X color={colors.foreground} size={typography.icon} />
-              </Button>
-            </View>
+            <Text className="w-full font-sans-medium">
+              {strings.enterYourText}
+            </Text>
 
             <TextInput
               ref={inputRef}

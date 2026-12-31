@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "925602950658",
+    "project_id": "lang-reader-a8823",
+    "storage_bucket": "lang-reader-a8823.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925602950658:android:d62ac3cb1d1422a8b7811b",
+        "android_client_info": {
+          "package_name": "com.ahmednooor.langreader"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtVDWQs2rj_AtLaHGEXInhH-FD2gm4vnM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,9 +1,7 @@
-import { GoogleGenAI, Type } from '@google/genai/web';
-import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
-import { appConfig } from '@/config/app';
+import { completePassage } from '@/lib/passage-client';
 
 export type ReadingToken = {
   token: string;
@@ -27,14 +25,6 @@ function textDirection(value: unknown): TextDirection | null {
   if (typeof value !== 'string') return null;
   const direction = value.trim().toLowerCase();
   return direction === 'ltr' || direction === 'rtl' ? direction : null;
-}
-
-function apiKey(): string {
-  const value = Constants.expoConfig?.extra?.geminiApiKey;
-  if (typeof value !== 'string' || value.length === 0) {
-    throw new Error('Gemini is not configured');
-  }
-  return value;
 }
 
 type CachedReading = Omit<Reading, 'passage'>;
@@ -151,70 +141,30 @@ export async function processPassage(passage: string): Promise<Reading> {
   return request;
 }
 
-async function requestPassage(passage: string): Promise<Reading> {
-  const ai = new GoogleGenAI({ apiKey: apiKey() });
-  const response = await ai.models.generateContent({
-    model: appConfig.geminiModel,
-    contents: [
-      'Passage:',
-      passage,
-      '',
-      'Task:',
-      "Split the passage into the grammatical tokens of its language, using that language's own word boundaries.",
-      'Keep every punctuation mark as its own token, separate from words.',
-      'Keep every space character as its own token. The token text is the space itself, not the word "space".',
-      'Keep every line break as its own token.',
-      'Keep the tokens in order. Do not drop, merge, or invent characters. Joining the token texts must reproduce the passage exactly.',
-      'Detect the language of the passage. Return its English name as language.',
-      'Detect the writing direction of the passage. Return direction as "ltr" or "rtl".',
-      'Translate the complete passage into English as translation. Keep its paragraph breaks.',
-      'For each token, give the literal meaning, the contextual meaning, one example sentence in English, and that same example in the language of the passage as targetExample.',
-      '',
-      'JSON Output Format:',
-      '{"language": "...", "direction": "ltr", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
-      'Do not pretty-print the JSON. Whitespace that belongs to the passage stays inside token strings.',
-    ].join('\n'),
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: Type.OBJECT,
-        properties: {
-          language: { type: Type.STRING },
-          direction: {
-            type: Type.STRING,
-            format: 'enum',
-            enum: ['ltr', 'rtl'],
-          },
-          translation: { type: Type.STRING },
-          tokens: {
-            type: Type.ARRAY,
-            items: {
-              type: Type.OBJECT,
-              properties: {
-                token: { type: Type.STRING },
-                literalMeaning: { type: Type.STRING },
-                contextualMeaning: { type: Type.STRING },
-                example: { type: Type.STRING },
-                targetExample: { type: Type.STRING },
-              },
-              required: [
-                'token',
-                'literalMeaning',
-                'contextualMeaning',
-                'example',
-                'targetExample',
-              ],
-            },
-          },
-        },
-        required: ['language', 'direction', 'translation', 'tokens'],
-      },
-    },
-  });
+function passagePrompt(passage: string): string {
+  return [
+    'Passage:',
+    passage,
+    '',
+    'Task:',
+    "Split the passage into the grammatical tokens of its language, using that language's own word boundaries.",
+    'Keep every punctuation mark as its own token, separate from words.',
+    'Keep every space character as its own token. The token text is the space itself, not the word "space".',
+    'Keep every line break as its own token.',
+    'Keep the tokens in order. Do not drop, merge, or invent characters. Joining the token texts must reproduce the passage exactly.',
+    'Detect the language of the passage. Return its English name as language.',
+    'Detect the writing direction of the passage. Return direction as "ltr" or "rtl".',
+    'Translate the complete passage into English as translation. Keep its paragraph breaks.',
+    'For each token, give the literal meaning, the contextual meaning, one example sentence in English, and that same example in the language of the passage as targetExample.',
+    '',
+    'JSON Output Format:',
+    '{"language": "...", "direction": "ltr", "translation": "...", "tokens": [{"token": "...", "literalMeaning": "...", "contextualMeaning": "...", "example": "...", "targetExample": "..."}, ...]}',
+    'Do not pretty-print the JSON. Whitespace that belongs to the passage stays inside token strings.',
+  ].join('\n');
+}
 
-  if (!response.text) {
-    throw new Error('Gemini returned an unexpected result');
-  }
+async function requestPassage(passage: string): Promise<Reading> {
+  const responseText = await completePassage(passagePrompt(passage));
 
   let jsonResponse: Reading = {
     passage,
@@ -224,7 +174,7 @@ async function requestPassage(passage: string): Promise<Reading> {
     tokens: [],
   };
   try {
-    const parsed = JSON.parse(response.text) as {
+    const parsed = JSON.parse(responseText) as {
       language?: unknown;
       direction?: unknown;
       translation?: unknown;

@@ -1,56 +1,51 @@
-# Welcome to your Expo app 👋
+# Lang Reader
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Read a passage in a language you want to learn. The app splits it into that language's words, and a tap on any word shows its literal meaning, its meaning in the passage, and an example. A full translation sits under the passage.
 
-## Get started
+The site is [langreader.site](https://langreader.site).
 
-1. Install dependencies
+The interface, the meanings, and the translation follow the language you pick at the bottom of the screen. There are 25 choices. The passage itself keeps its own writing direction, so an Arabic passage stays right to left even when the interface is English.
 
-   ```bash
-   npm install
-   ```
+Readings come from Gemini. Add your own API key in Settings. It stays on the device, along with your language, theme, and saved passages. Deleting saved passages leaves the key, the language, and the theme in place.
 
-2. Start the app
+## What you can do
 
-   ```bash
-   npx expo start
-   ```
+- Add or edit a passage from the buttons at the bottom.
+- Tap a word for its literal meaning, its contextual meaning, an example in your interface language, and that same example in the passage language.
+- Reset clears the passage on screen. It does not delete saved passages.
+- Open the list at the top left to return to a saved passage, delete one, or delete all of them. Deleting all asks first.
+- In Settings, choose System, Light, or Dark. System is the default. The choice is remembered.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Develop
 
 ```bash
-npm run reset-project
+npm install
+npm run web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`npm start` opens the Expo dev server. `npm run ios` and `npm run android` build and run a development client. The passage and settings sheets use a native module that Expo Go does not include, so the phone and simulator builds need that development client. The browser build does not.
 
-### Other setup steps
+```bash
+npm run test:e2e
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Playwright runs the web app in Chromium. `npm run test:e2e:watch` opens the Playwright UI.
 
-## Learn more
+Publishing the site exports a static web build and pushes it to GitHub Pages:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run deploy
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Layout
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/app/           routes
+src/screens/       home and saved passages
+src/sheets/        passage and settings sheets
+src/components/    language picker, word card, and shared controls
+src/lib/           Gemini, the passage cache, theme, and storage
+src/localization/  the 25 interface languages
+src/config/        app config
+e2e/               Playwright tests
+```

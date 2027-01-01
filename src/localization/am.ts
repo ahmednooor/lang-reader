@@ -34,4 +34,5 @@ export const am = {
   themeSystem: 'ስርዓት',
   themeLight: 'ብርሃን',
   themeDark: 'ጨለማ',
+  source: 'ምንጭ',
 } satisfies Strings;

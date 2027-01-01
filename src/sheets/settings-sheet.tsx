@@ -2,6 +2,7 @@ import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
   Keyboard,
+  Linking,
   Platform,
   TextInput,
   TouchableWithoutFeedback,
@@ -11,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
+import { useReader } from '@/lib/reader';
 import {
   colorsFor,
   setThemePreference,
@@ -20,8 +22,9 @@ import {
   useThemePreference,
   type ThemePreference,
 } from '@/lib/theme';
-import { useReader } from '@/lib/reader';
 import { useStrings } from '@/localization';
+
+const sourceUrl = 'https://github.com/ahmednooor/lang-reader';
 
 export function SettingsSheet() {
   const isPresented = useReader((state) => state.settingsOpen);
@@ -86,7 +89,7 @@ export function SettingsSheet() {
         onPress={dismissKeyboard}
       >
         <View
-          className="w-full max-w-2xl mx-auto flex-1 gap-2"
+          className="w-full max-w-2xl mx-auto flex-1 gap-6"
           style={[
             themes[scheme],
             {
@@ -96,28 +99,8 @@ export function SettingsSheet() {
             },
           ]}
         >
-          <Text className="font-sans-semibold text-lg mb-2">
-            {strings.settings}
-          </Text>
-          <Text>{strings.appName}</Text>
-          <Text>{strings.version}</Text>
-          <View className="mt-4 gap-2">
-            <Text>{strings.theme}</Text>
-            <View className="flex-row gap-2">
-              {themeOptions.map((option) => (
-                <Button
-                  key={option.id}
-                  variant={theme === option.id ? 'secondary' : 'outline'}
-                  accessibilityState={{ selected: theme === option.id }}
-                  className="min-w-0 flex-1 shrink"
-                  onPress={() => setThemePreference(option.id)}
-                >
-                  <Text numberOfLines={1}>{option.label}</Text>
-                </Button>
-              ))}
-            </View>
-          </View>
-          <View className="mt-4 gap-2">
+          <Text className="font-sans-semibold text-lg">{strings.settings}</Text>
+          <View className="gap-2">
             <Text>{strings.apiKey}</Text>
             <TextInput
               ref={inputRef}
@@ -136,6 +119,36 @@ export function SettingsSheet() {
               placeholder={strings.apiKeyPlaceholder}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 font-sans text-base text-foreground placeholder:text-muted-foreground"
             />
+          </View>
+          <View className="gap-2">
+            <Text>{strings.theme}</Text>
+            <View className="flex-row gap-2">
+              {themeOptions.map((option) => (
+                <Button
+                  key={option.id}
+                  variant={theme === option.id ? 'secondary' : 'outline'}
+                  accessibilityState={{ selected: theme === option.id }}
+                  className="min-w-0 flex-1 shrink"
+                  onPress={() => setThemePreference(option.id)}
+                >
+                  <Text numberOfLines={1}>{option.label}</Text>
+                </Button>
+              ))}
+            </View>
+          </View>
+          <View className="gap-2">
+            <Text>{strings.appName}</Text>
+            <Text>{strings.version}</Text>
+            <Text>{strings.source}</Text>
+            <Text
+              accessibilityRole="link"
+              className="text-muted-foreground"
+              onPress={() => {
+                void Linking.openURL(sourceUrl);
+              }}
+            >
+              {sourceUrl}
+            </Text>
           </View>
         </View>
       </TouchableWithoutFeedback>

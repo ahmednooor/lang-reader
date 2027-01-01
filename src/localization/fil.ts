@@ -34,4 +34,5 @@ export const fil = {
   themeSystem: 'Sistema',
   themeLight: 'Maliwanag',
   themeDark: 'Madilim',
+  source: 'Pinagmulan',
 } satisfies Strings;

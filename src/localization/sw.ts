@@ -34,4 +34,5 @@ export const sw = {
   themeSystem: 'Mfumo',
   themeLight: 'Mwanga',
   themeDark: 'Giza',
+  source: 'Chanzo',
 } satisfies Strings;

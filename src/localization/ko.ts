@@ -34,4 +34,5 @@ export const ko = {
   themeSystem: '시스템',
   themeLight: '라이트',
   themeDark: '다크',
+  source: '소스',
 } satisfies Strings;

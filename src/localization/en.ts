@@ -32,6 +32,7 @@ export const en = {
   themeSystem: 'System',
   themeLight: 'Light',
   themeDark: 'Dark',
+  source: 'Source',
 } as const;
 
 export type Strings = { [K in keyof typeof en]: string };

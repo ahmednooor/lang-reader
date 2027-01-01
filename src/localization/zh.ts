@@ -34,4 +34,5 @@ export const zh = {
   themeSystem: '系统',
   themeLight: '浅色',
   themeDark: '深色',
+  source: '源代码',
 } satisfies Strings;

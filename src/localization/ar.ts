@@ -34,4 +34,5 @@ export const ar = {
   themeSystem: 'النظام',
   themeLight: 'فاتح',
   themeDark: 'داكن',
+  source: 'المصدر',
 } satisfies Strings;

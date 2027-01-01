@@ -13,6 +13,12 @@ test('saves a Gemini API key', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(field).toHaveValue(apiKey);
+  await expect(page.getByText('Source', { exact: true })).toBeVisible();
+  const source = page.getByText('https://github.com/ahmednooor/lang-reader');
+  await expect(source).toBeVisible();
+  const popup = page.waitForEvent('popup');
+  await source.click();
+  expect((await popup).url()).toBe('https://github.com/ahmednooor/lang-reader');
 });
 
 test('keeps the key across a reload', async ({ page }) => {

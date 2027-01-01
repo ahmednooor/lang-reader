@@ -34,4 +34,5 @@ export const ru = {
   themeSystem: 'Система',
   themeLight: 'Светлая',
   themeDark: 'Тёмная',
+  source: 'Исходный код',
 } satisfies Strings;

@@ -34,4 +34,5 @@ export const ur = {
   themeSystem: 'نظام',
   themeLight: 'روشن',
   themeDark: 'تاریک',
+  source: 'سورس',
 } satisfies Strings;

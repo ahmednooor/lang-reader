@@ -34,4 +34,5 @@ export const nb = {
   themeSystem: 'System',
   themeLight: 'Lys',
   themeDark: 'Mørk',
+  source: 'Kildekode',
 } satisfies Strings;

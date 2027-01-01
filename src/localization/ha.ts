@@ -34,4 +34,5 @@ export const ha = {
   themeSystem: 'Tsarin',
   themeLight: 'Haske',
   themeDark: 'Duhu',
+  source: 'Tushe',
 } satisfies Strings;

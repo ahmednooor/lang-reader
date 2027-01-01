@@ -34,4 +34,5 @@ export const fa = {
   themeSystem: 'سیستم',
   themeLight: 'روشن',
   themeDark: 'تیره',
+  source: 'منبع',
 } satisfies Strings;

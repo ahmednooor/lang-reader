@@ -34,4 +34,5 @@ export const vi = {
   themeSystem: 'Hệ thống',
   themeLight: 'Sáng',
   themeDark: 'Tối',
+  source: 'Mã nguồn',
 } satisfies Strings;

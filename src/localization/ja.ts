@@ -34,4 +34,5 @@ export const ja = {
   themeSystem: 'システム',
   themeLight: 'ライト',
   themeDark: 'ダーク',
+  source: 'ソース',
 } satisfies Strings;

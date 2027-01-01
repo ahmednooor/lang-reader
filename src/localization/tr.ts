@@ -34,4 +34,5 @@ export const tr = {
   themeSystem: 'Sistem',
   themeLight: 'Açık',
   themeDark: 'Koyu',
+  source: 'Kaynak',
 } satisfies Strings;

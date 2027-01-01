@@ -34,4 +34,5 @@ export const de = {
   themeSystem: 'System',
   themeLight: 'Hell',
   themeDark: 'Dunkel',
+  source: 'Quellcode',
 } satisfies Strings;

@@ -34,4 +34,5 @@ export const bn = {
   themeSystem: 'সিস্টেম',
   themeLight: 'হালকা',
   themeDark: 'গাঢ়',
+  source: 'সোর্স',
 } satisfies Strings;

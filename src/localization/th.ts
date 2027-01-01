@@ -34,4 +34,5 @@ export const th = {
   themeSystem: 'ระบบ',
   themeLight: 'สว่าง',
   themeDark: 'มืด',
+  source: 'ซอร์ส',
 } satisfies Strings;

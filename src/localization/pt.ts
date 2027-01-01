@@ -34,4 +34,5 @@ export const pt = {
   themeSystem: 'Sistema',
   themeLight: 'Claro',
   themeDark: 'Escuro',
+  source: 'Código-fonte',
 } satisfies Strings;

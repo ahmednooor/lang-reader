@@ -34,4 +34,5 @@ export const ta = {
   themeSystem: 'அமைப்பு',
   themeLight: 'வெளிச்சம்',
   themeDark: 'இருட்டு',
+  source: 'மூலம்',
 } satisfies Strings;

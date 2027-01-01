@@ -30,4 +30,8 @@ export const hi = {
   deleteAll: 'सभी हटाएँ',
   deleteAllConfirm: 'सभी सहेजे अनुच्छेद हटाएँ?',
   emptyCache: 'कोई सहेजा अनुच्छेद नहीं।',
+  theme: 'थीम',
+  themeSystem: 'सिस्टम',
+  themeLight: 'हल्का',
+  themeDark: 'गहरा',
 } satisfies Strings;

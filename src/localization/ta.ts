@@ -30,4 +30,8 @@ export const ta = {
   deleteAll: 'அனைத்தையும் நீக்கு',
   deleteAllConfirm: 'சேமித்த உரைகள் அனைத்தையும் நீக்கவா?',
   emptyCache: 'சேமித்த உரைகள் இல்லை.',
+  theme: 'தோற்றம்',
+  themeSystem: 'அமைப்பு',
+  themeLight: 'வெளிச்சம்',
+  themeDark: 'இருட்டு',
 } satisfies Strings;

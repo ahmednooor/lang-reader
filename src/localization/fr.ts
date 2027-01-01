@@ -30,4 +30,8 @@ export const fr = {
   deleteAll: 'Tout supprimer',
   deleteAllConfirm: 'Supprimer tous les textes enregistrés ?',
   emptyCache: 'Aucun texte enregistré.',
+  theme: 'Thème',
+  themeSystem: 'Système',
+  themeLight: 'Clair',
+  themeDark: 'Sombre',
 } satisfies Strings;

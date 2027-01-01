@@ -30,4 +30,8 @@ export const id = {
   deleteAll: 'Hapus semua',
   deleteAllConfirm: 'Hapus semua teks tersimpan?',
   emptyCache: 'Tidak ada teks tersimpan.',
+  theme: 'Tema',
+  themeSystem: 'Sistem',
+  themeLight: 'Terang',
+  themeDark: 'Gelap',
 } satisfies Strings;

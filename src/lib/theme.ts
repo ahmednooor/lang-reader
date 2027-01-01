@@ -1,4 +1,5 @@
 import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
+import { File, Paths } from 'expo-file-system';
 import { vars } from 'nativewind';
 import { useSyncExternalStore } from 'react';
 import { Appearance, Platform } from 'react-native';
@@ -122,8 +123,106 @@ function serverScheme(): keyof typeof palette {
   return 'light';
 }
 
+export type ThemePreference = 'system' | 'light' | 'dark';
+
+const themeName = 'color-scheme';
+let preference: ThemePreference = 'system';
+let themeHydrated = false;
+const themeListeners = new Set<() => void>();
+
+function isThemePreference(value: string | null): value is ThemePreference {
+  return value === 'system' || value === 'light' || value === 'dark';
+}
+
+function readPreference(): ThemePreference | null {
+  try {
+    const raw =
+      Platform.OS === 'web'
+        ? typeof localStorage === 'undefined'
+          ? null
+          : localStorage.getItem(themeName)
+        : (() => {
+            const file = new File(Paths.document, themeName);
+            return file.exists ? file.textSync() : null;
+          })();
+    return isThemePreference(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function writePreference(value: ThemePreference) {
+  if (Platform.OS === 'web') {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(themeName, value);
+    return;
+  }
+  const file = new File(Paths.document, themeName);
+  if (!file.exists) file.create();
+  file.writeSync(value);
+}
+
+export function getThemePreference(): ThemePreference {
+  return preference;
+}
+
+export function hydrateThemePreference() {
+  if (themeHydrated) return;
+  themeHydrated = true;
+  const stored = readPreference();
+  if (!stored || stored === preference) return;
+  preference = stored;
+  themeListeners.forEach((listener) => listener());
+}
+
+function serverThemePreference(): ThemePreference {
+  return 'system';
+}
+
+function subscribeTheme(onChange: () => void) {
+  themeListeners.add(onChange);
+  return () => {
+    themeListeners.delete(onChange);
+  };
+}
+
+export function setThemePreference(next: ThemePreference) {
+  themeHydrated = true;
+  if (preference === next) return;
+  preference = next;
+  try {
+    writePreference(next);
+  } catch {
+    // The choice still applies for this session.
+  }
+  themeListeners.forEach((listener) => listener());
+}
+
+export function useThemePreference(): ThemePreference {
+  return useSyncExternalStore(
+    subscribeTheme,
+    getThemePreference,
+    serverThemePreference,
+  );
+}
+
+function resolvedScheme(): keyof typeof palette {
+  const choice = getThemePreference();
+  if (choice === 'light' || choice === 'dark') return choice;
+  return schemeSnapshot();
+}
+
+function subscribeResolved(onChange: () => void) {
+  const unsubscribeTheme = subscribeTheme(onChange);
+  const unsubscribeSystem = subscribeToScheme(onChange);
+  return () => {
+    unsubscribeTheme();
+    unsubscribeSystem();
+  };
+}
+
 export function useScheme(): keyof typeof palette {
-  return useSyncExternalStore(subscribeToScheme, schemeSnapshot, serverScheme);
+  return useSyncExternalStore(subscribeResolved, resolvedScheme, serverScheme);
 }
 
 export function colorsFor(scheme: keyof typeof palette) {

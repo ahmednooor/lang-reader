@@ -30,4 +30,8 @@ export const ha = {
   deleteAll: 'Share duka',
   deleteAllConfirm: 'A share duk rubuce-rubucen da aka ajiye?',
   emptyCache: 'Babu rubutu da aka ajiye.',
+  theme: 'Jigo',
+  themeSystem: 'Tsarin',
+  themeLight: 'Haske',
+  themeDark: 'Duhu',
 } satisfies Strings;

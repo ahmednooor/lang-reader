@@ -30,4 +30,8 @@ export const fil = {
   deleteAll: 'Burahin lahat',
   deleteAllConfirm: 'Burahin ang lahat ng naka-save na teksto?',
   emptyCache: 'Walang naka-save na teksto.',
+  theme: 'Tema',
+  themeSystem: 'Sistema',
+  themeLight: 'Maliwanag',
+  themeDark: 'Madilim',
 } satisfies Strings;

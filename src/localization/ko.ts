@@ -30,4 +30,8 @@ export const ko = {
   deleteAll: '모두 삭제',
   deleteAllConfirm: '저장한 글을 모두 삭제할까요?',
   emptyCache: '저장한 글이 없습니다.',
+  theme: '테마',
+  themeSystem: '시스템',
+  themeLight: '라이트',
+  themeDark: '다크',
 } satisfies Strings;

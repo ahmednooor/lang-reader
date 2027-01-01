@@ -30,4 +30,8 @@ export const zh = {
   deleteAll: '全部删除',
   deleteAllConfirm: '删除全部已保存的文本？',
   emptyCache: '没有已保存的文本。',
+  theme: '主题',
+  themeSystem: '系统',
+  themeLight: '浅色',
+  themeDark: '深色',
 } satisfies Strings;

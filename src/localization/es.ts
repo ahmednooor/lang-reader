@@ -30,4 +30,8 @@ export const es = {
   deleteAll: 'Eliminar todo',
   deleteAllConfirm: '¿Eliminar todos los textos guardados?',
   emptyCache: 'No hay textos guardados.',
+  theme: 'Tema',
+  themeSystem: 'Sistema',
+  themeLight: 'Claro',
+  themeDark: 'Oscuro',
 } satisfies Strings;

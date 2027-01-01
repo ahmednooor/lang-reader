@@ -30,4 +30,8 @@ export const bn = {
   deleteAll: 'সব মুছুন',
   deleteAllConfirm: 'সব সংরক্ষিত লেখা মুছবেন?',
   emptyCache: 'কোনো সংরক্ষিত লেখা নেই।',
+  theme: 'থিম',
+  themeSystem: 'সিস্টেম',
+  themeLight: 'হালকা',
+  themeDark: 'গাঢ়',
 } satisfies Strings;

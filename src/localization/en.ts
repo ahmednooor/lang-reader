@@ -28,6 +28,10 @@ export const en = {
   deleteAll: 'Delete all',
   deleteAllConfirm: 'Delete all saved passages?',
   emptyCache: 'No saved passages.',
+  theme: 'Theme',
+  themeSystem: 'System',
+  themeLight: 'Light',
+  themeDark: 'Dark',
 } as const;
 
 export type Strings = { [K in keyof typeof en]: string };

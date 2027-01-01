@@ -30,4 +30,8 @@ export const am = {
   deleteAll: 'ሁሉንም ሰርዝ',
   deleteAllConfirm: 'የተቀመጡ ጽሑፎች በሙሉ ይሰረዙ?',
   emptyCache: 'የተቀመጠ ጽሑፍ የለም።',
+  theme: 'ገጽታ',
+  themeSystem: 'ስርዓት',
+  themeLight: 'ብርሃን',
+  themeDark: 'ጨለማ',
 } satisfies Strings;

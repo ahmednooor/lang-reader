@@ -30,4 +30,8 @@ export const ur = {
   deleteAll: 'سب حذف کریں',
   deleteAllConfirm: 'کیا تمام محفوظ عبارتیں حذف کریں؟',
   emptyCache: 'کوئی محفوظ عبارت نہیں۔',
+  theme: 'تھیم',
+  themeSystem: 'نظام',
+  themeLight: 'روشن',
+  themeDark: 'تاریک',
 } satisfies Strings;

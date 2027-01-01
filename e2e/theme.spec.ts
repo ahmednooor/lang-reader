@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-import { luma, mockGemini, openReader, savePassage, seedKey, surfaceColors } from './support';
+import {
+  dismissSheet,
+  luma,
+  mockGemini,
+  openReader,
+  savePassage,
+  seedKey,
+  surfaceColors,
+} from './support';
 
 test.describe('dark theme', () => {
   test.use({ colorScheme: 'dark' });
@@ -49,4 +57,32 @@ test('follows a light system theme', async ({ page }) => {
   await expect
     .poll(async () => luma((await surfaceColors(page, 'Lang Reader')).color))
     .toBeLessThan(40);
+});
+
+test('overrides the system theme and keeps the choice', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openReader(page);
+
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
+  await dismissSheet(page);
+  await expect
+    .poll(async () => luma((await surfaceColors(page, 'Lang Reader')).background))
+    .toBeLessThan(40);
+
+  await page.reload();
+  await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible({
+    timeout: 20_000,
+  });
+  await expect
+    .poll(async () => luma((await surfaceColors(page, 'Lang Reader')).background))
+    .toBeLessThan(40);
+
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveClass(/bg-secondary/);
+  await page.getByRole('button', { name: 'System', exact: true }).click();
+  await dismissSheet(page);
+  await expect
+    .poll(async () => luma((await surfaceColors(page, 'Lang Reader')).background))
+    .toBeGreaterThan(240);
 });

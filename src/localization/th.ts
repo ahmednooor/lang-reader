@@ -30,4 +30,8 @@ export const th = {
   deleteAll: 'ลบทั้งหมด',
   deleteAllConfirm: 'ลบข้อความที่บันทึกไว้ทั้งหมดหรือไม่',
   emptyCache: 'ไม่มีข้อความที่บันทึกไว้',
+  theme: 'ธีม',
+  themeSystem: 'ระบบ',
+  themeLight: 'สว่าง',
+  themeDark: 'มืด',
 } satisfies Strings;

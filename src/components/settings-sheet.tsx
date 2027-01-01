@@ -8,9 +8,18 @@ import {
   View,
 } from 'react-native';
 
+import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
-import { colorsFor, spacing, themes, useScheme } from '@/lib/theme';
+import {
+  colorsFor,
+  setThemePreference,
+  spacing,
+  themes,
+  useScheme,
+  useThemePreference,
+  type ThemePreference,
+} from '@/lib/theme';
 import { useStrings } from '@/localization';
 
 type SettingsSheetProps = {
@@ -22,6 +31,12 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const strings = useStrings();
+  const theme = useThemePreference();
+  const themeOptions: { id: ThemePreference; label: string }[] = [
+    { id: 'system', label: strings.themeSystem },
+    { id: 'light', label: strings.themeLight },
+    { id: 'dark', label: strings.themeDark },
+  ];
   const sheetRef = useRef<TrueSheet>(null);
   const open = useRef(false);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -89,6 +104,22 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
           </Text>
           <Text>{strings.appName}</Text>
           <Text>{strings.version}</Text>
+          <View className="mt-4 gap-2">
+            <Text>{strings.theme}</Text>
+            <View className="flex-row gap-2">
+              {themeOptions.map((option) => (
+                <Button
+                  key={option.id}
+                  variant={theme === option.id ? 'secondary' : 'outline'}
+                  accessibilityState={{ selected: theme === option.id }}
+                  className="min-w-0 flex-1 shrink"
+                  onPress={() => setThemePreference(option.id)}
+                >
+                  <Text numberOfLines={1}>{option.label}</Text>
+                </Button>
+              ))}
+            </View>
+          </View>
           <View className="mt-4 gap-2">
             <Text>{strings.apiKey}</Text>
             <TextInput

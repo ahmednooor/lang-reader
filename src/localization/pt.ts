@@ -30,4 +30,8 @@ export const pt = {
   deleteAll: 'Excluir tudo',
   deleteAllConfirm: 'Excluir todos os textos salvos?',
   emptyCache: 'Nenhum texto salvo.',
+  theme: 'Tema',
+  themeSystem: 'Sistema',
+  themeLight: 'Claro',
+  themeDark: 'Escuro',
 } satisfies Strings;

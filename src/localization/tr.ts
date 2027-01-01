@@ -30,4 +30,8 @@ export const tr = {
   deleteAll: 'Tümünü sil',
   deleteAllConfirm: 'Kayıtlı metinlerin tümü silinsin mi?',
   emptyCache: 'Kayıtlı metin yok.',
+  theme: 'Tema',
+  themeSystem: 'Sistem',
+  themeLight: 'Açık',
+  themeDark: 'Koyu',
 } satisfies Strings;

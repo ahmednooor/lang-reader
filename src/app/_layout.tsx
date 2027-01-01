@@ -16,7 +16,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { Platform, View } from 'react-native';
 
 import { appConfig } from '@/config/app';
-import { colorsFor, NAV_THEME, themes, useScheme } from '@/lib/theme';
+import { colorsFor, hydrateThemePreference, NAV_THEME, themes, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,9 +32,12 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (colorScheme !== scheme) {
-      setColorScheme(scheme);
-    }
+    hydrateThemePreference();
+  }, []);
+
+  useEffect(() => {
+    if (Platform.OS === 'web' || colorScheme === scheme) return;
+    setColorScheme(scheme);
   }, [colorScheme, scheme, setColorScheme]);
 
   useLayoutEffect(() => {

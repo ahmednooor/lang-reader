@@ -49,7 +49,7 @@ test('keeps the host language across a reload', async ({ page }) => {
   await page.reload();
 
   await expect(page.getByText('Trykk på pluss')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Nullstill' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Tøm' })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Innstillinger' }).click();
   await expect(

@@ -1,4 +1,4 @@
-import { List, Pencil, Plus, RotateCcw, Settings } from 'lucide-react-native';
+import { Eraser, List, Pencil, Plus, Settings } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 
 import { HostLanguagePicker } from '@/components/host-language-picker';
@@ -11,41 +11,17 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Text } from '@/components/ui/text';
-import type { Reading } from '@/lib/gemini';
-import {
-  colorsFor,
-  controls,
-  spacing,
-  typography,
-  useScheme,
-} from '@/lib/theme';
+import { useReader } from '@/lib/reader';
+import { colorsFor, spacing, typography, useScheme } from '@/lib/theme';
 import { useStrings } from '@/localization';
 
-export function Home({
-  reading,
-  topInset,
-  selection,
-  closers,
-  onOpenWord,
-  onCloseWord,
-  onCloseToken,
-  onReset,
-  onOpenSaved,
-  onOpenPassage,
-  onOpenSettings,
-}: {
-  reading: Reading | null;
-  topInset: number;
-  selection: number | null;
-  closers: Map<number, () => void>;
-  onOpenWord: (index: number) => void;
-  onCloseWord: () => void;
-  onCloseToken: (index: number) => void;
-  onReset: () => void;
-  onOpenSaved: () => void;
-  onOpenPassage: () => void;
-  onOpenSettings: () => void;
-}) {
+export function Home() {
+  const reading = useReader((state) => state.reading);
+  const closeWord = useReader((state) => state.closeWord);
+  const resetReading = useReader((state) => state.resetReading);
+  const showSaved = useReader((state) => state.showSaved);
+  const openPassage = useReader((state) => state.openPassage);
+  const openSettings = useReader((state) => state.openSettings);
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const strings = useStrings();
@@ -54,18 +30,29 @@ export function Home({
 
   return (
     <>
-      <View className="items-center py-4">
-        <Text className="text-center text-lg font-bold">{strings.appName}</Text>
-      </View>
+      <Text
+        className="bg-transparent text-center text-lg font-bold"
+        style={{
+          position: 'absolute',
+          left: spacing.rem,
+          right: spacing.rem,
+          top: spacing.rem * 1.5,
+          bottom: 'auto',
+          height: 'auto',
+        }}
+      >
+        {strings.appName}
+      </Text>
 
       <ScrollView
         contentContainerClassName={
           hasPassage ? '' : 'grow items-center justify-center'
         }
         contentContainerStyle={{
-          paddingBottom: controls.minHeight + spacing.rem * 2,
+          paddingTop: spacing.rem * 3,
+          paddingBottom: spacing.rem * 4,
         }}
-        onScrollBeginDrag={onCloseWord}
+        onScrollBeginDrag={closeWord}
         className="py-4"
       >
         {hasPassage ? (
@@ -74,24 +61,22 @@ export function Home({
               style={{
                 writingDirection: direction,
               }}
+              className="bg-transparent"
             >
               {reading?.tokens?.map((token, index) => (
                 <PassageToken
                   key={`${index}-${token.token}`}
                   token={token}
                   index={index}
-                  active={selection === index}
                   direction={direction}
-                  topInset={topInset}
-                  closers={closers}
-                  onOpen={onOpenWord}
-                  onClose={onCloseToken}
                 />
               ))}
             </Text>
             {reading?.translation ? (
               <View className="mt-6 gap-2 border-t border-border pt-4">
-                <Text variant="muted">{strings.completeTranslation}</Text>
+                <Text variant="muted" className="text-muted-foreground">
+                  {strings.completeTranslation}
+                </Text>
                 <Text className="text-base leading-7">
                   {reading.translation}
                 </Text>
@@ -115,7 +100,7 @@ export function Home({
           left: spacing.rem,
           zIndex: 1,
         }}
-        onPress={onOpenSaved}
+        onPress={showSaved}
       >
         <List color={colors.secondaryForeground} size={typography.icon} />
       </Button>
@@ -151,7 +136,7 @@ export function Home({
                 })}
                 accessibilityLabel={strings.reset}
               >
-                <RotateCcw
+                <Eraser
                   color={colors.secondaryForeground}
                   size={typography.icon}
                 />
@@ -171,7 +156,7 @@ export function Home({
                   </PopoverClose>
                   <PopoverClose
                     className={buttonVariants({ size: 'sm' })}
-                    onPress={onReset}
+                    onPress={resetReading}
                   >
                     <Text className="font-sans-medium text-sm text-primary-foreground">
                       {strings.reset}
@@ -185,7 +170,7 @@ export function Home({
             size="icon"
             variant="secondary"
             accessibilityLabel={strings.settings}
-            onPress={onOpenSettings}
+            onPress={openSettings}
           >
             <Settings
               color={colors.secondaryForeground}
@@ -195,7 +180,7 @@ export function Home({
           <Button
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}
-            onPress={onOpenPassage}
+            onPress={openPassage}
           >
             {hasPassage ? (
               <Pencil color={colors.primaryForeground} size={typography.icon} />

@@ -17,15 +17,12 @@ import {
   type CachedPassage,
 } from '@/lib/gemini';
 import { colorsFor, controls, spacing, typography, useScheme } from '@/lib/theme';
+import { useReader } from '@/lib/reader';
 import { hostLocales, useStrings } from '@/localization';
 
-export function SavedPassages({
-  onBack,
-  onOpen,
-}: {
-  onBack: () => void;
-  onOpen: (entry: CachedPassage) => void;
-}) {
+export function SavedPassages() {
+  const showHome = useReader((state) => state.showHome);
+  const openSaved = useReader((state) => state.openSaved);
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const strings = useStrings();
@@ -54,7 +51,7 @@ export function SavedPassages({
           size="icon"
           variant="secondary"
           accessibilityLabel={strings.back}
-          onPress={onBack}
+          onPress={showHome}
         >
           <ArrowLeft
             color={colors.secondaryForeground}
@@ -129,7 +126,7 @@ export function SavedPassages({
                   role="button"
                   accessibilityLabel={entry.passage}
                   className="min-w-0 flex-1 py-3"
-                  onPress={() => onOpen(entry)}
+                  onPress={() => openSaved(entry)}
                 >
                   <Text
                     variant="muted"

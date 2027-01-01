@@ -12,7 +12,7 @@ Readings come from Gemini. Add your own API key in Settings. It stays on the dev
 
 - Add or edit a passage from the buttons at the bottom.
 - Tap a word for its literal meaning, its contextual meaning, an example in your interface language, and that same example in the passage language.
-- Reset clears the passage on screen. It does not delete saved passages.
+- Clear empties the screen. It does not delete saved passages.
 - Open the list at the top left to return to a saved passage, delete one, or delete all of them. Deleting all asks first.
 - In Settings, choose System, Light, or Dark. System is the default. The choice is remembered.
 

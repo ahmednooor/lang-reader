@@ -37,8 +37,8 @@ test('keeps an English passage left to right when the interface is Urdu', async 
   await expect(page.getByText('Ejemplo.')).toHaveCSS('direction', 'rtl');
 
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await page.getByRole('button', { name: 'Reset' }).nth(1).click();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.getByRole('button', { name: 'Clear' }).nth(1).click();
   await chooseLanguage(page, 'English', 'اردو');
   await savePassage(page, 'Hello world');
 
@@ -129,15 +129,15 @@ test('resets the passage and can cancel', async ({ page }) => {
   await openReader(page);
   await savePassage(page, 'Hello world');
 
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await expect(page.getByText('Reset this passage?')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(page.getByText('Clear screen?')).toBeVisible();
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.getByText('English reading of Hello world')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await page.getByRole('button', { name: 'Reset' }).nth(1).click();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.getByRole('button', { name: 'Clear' }).nth(1).click();
   await expect(page.getByText('Click add icon to add a passage')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Reset' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Clear' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'English' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Settings' }).click();

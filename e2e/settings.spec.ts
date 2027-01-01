@@ -23,7 +23,7 @@ test('keeps the key across a reload', async ({ page }) => {
 
   await page.reload();
   await expect(page.getByText('Click add icon to add a passage')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Reset' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Clear' })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByPlaceholder('Paste your Gemini API key')).toHaveValue(apiKey);

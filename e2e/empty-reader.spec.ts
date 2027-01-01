@@ -17,7 +17,7 @@ test('opens the empty reader', async ({ page }) => {
   await expect(english).toBeVisible();
   await expect(settings).toBeVisible();
   await expect(add).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Reset' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Clear' })).toHaveCount(0);
 
   const englishBox = await english.boundingBox();
   const addBox = await add.boundingBox();

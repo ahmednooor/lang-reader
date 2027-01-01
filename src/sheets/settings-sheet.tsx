@@ -20,14 +20,11 @@ import {
   useThemePreference,
   type ThemePreference,
 } from '@/lib/theme';
+import { useReader } from '@/lib/reader';
 import { useStrings } from '@/localization';
 
-type SettingsSheetProps = {
-  isPresented: boolean;
-  onDismiss: () => void;
-};
-
-export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
+export function SettingsSheet() {
+  const isPresented = useReader((state) => state.settingsOpen);
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const strings = useStrings();
@@ -80,7 +77,7 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
       style={{ flex: 1 }}
       onDidDismiss={() => {
         open.current = false;
-        onDismiss();
+        useReader.getState().closeSettings();
       }}
     >
       <TouchableWithoutFeedback

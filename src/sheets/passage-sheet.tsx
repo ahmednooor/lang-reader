@@ -12,23 +12,14 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { MissingApiKeyError, processPassage, type Reading } from '@/lib/gemini';
+import { MissingApiKeyError, processPassage } from '@/lib/gemini';
+import { useReader } from '@/lib/reader';
 import { colorsFor, spacing, themes, typography, useScheme } from '@/lib/theme';
 import { useStrings } from '@/localization';
 
-type PassageSheetProps = {
-  isPresented: boolean;
-  passage: string;
-  onDismiss: () => void;
-  onSave: (reading: Reading) => void;
-};
-
-export function PassageSheet({
-  isPresented,
-  passage,
-  onDismiss,
-  onSave,
-}: PassageSheetProps) {
+export function PassageSheet() {
+  const isPresented = useReader((state) => state.passageOpen);
+  const passage = useReader((state) => state.reading?.passage ?? '');
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const strings = useStrings();
@@ -81,7 +72,7 @@ export function PassageSheet({
       style={{ flex: 1 }}
       onDidDismiss={() => {
         open.current = false;
-        if (!loading) onDismiss();
+        if (!loading) useReader.getState().closePassage();
       }}
       header={
         <View
@@ -113,7 +104,7 @@ export function PassageSheet({
                 setError(null);
                 setLoading(true);
                 processPassage(next)
-                  .then(onSave)
+                  .then((reading) => useReader.getState().saveReading(reading))
                   .catch((error) =>
                     setError(
                       error instanceof MissingApiKeyError

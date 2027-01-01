@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   Popover,
@@ -8,6 +9,7 @@ import {
 } from '@/components/ui/popover';
 import { Text } from '@/components/ui/text';
 import type { ReadingToken, TextDirection } from '@/lib/gemini';
+import { useReader, wordClosers } from '@/lib/reader';
 import { spacing } from '@/lib/theme';
 import { useStrings } from '@/localization';
 
@@ -18,23 +20,15 @@ const popoverGap = spacing.rem / 2;
 export function PassageToken({
   token,
   index,
-  active,
   direction,
-  topInset,
-  closers,
-  onOpen,
-  onClose,
 }: {
   token: ReadingToken;
   index: number;
-  active: boolean;
   direction: TextDirection;
-  topInset: number;
-  closers: Map<number, () => void>;
-  onOpen: (index: number) => void;
-  onClose: (index: number) => void;
 }) {
   const strings = useStrings();
+  const topInset = useSafeAreaInsets().top;
+  const active = useReader((state) => state.selection === index);
   const ref = useRef<TokenTrigger>(null);
   const anchorY = useRef<number | null>(null);
   const contentHeight = useRef(0);
@@ -51,11 +45,11 @@ export function PassageToken({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    closers.set(index, () => node.close());
+    wordClosers.set(index, () => node.close());
     return () => {
-      closers.delete(index);
+      wordClosers.delete(index);
     };
-  }, [closers, index]);
+  }, [index]);
 
   if (token.token.includes('\n')) {
     return <View style={{ width: '100%' }} />;
@@ -68,14 +62,14 @@ export function PassageToken({
         if (!open) {
           anchorY.current = null;
           setBelow(false);
-          onClose(index);
+          useReader.getState().closeToken(index);
           return;
         }
         ref.current?.measure((_x, _y, _width, _height, _pageX, pageY) => {
           anchorY.current = pageY;
           placePopover();
         });
-        onOpen(index);
+        useReader.getState().openWord(index);
       }}
     >
       <PopoverTrigger asChild>

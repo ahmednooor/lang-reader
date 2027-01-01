@@ -57,8 +57,8 @@ test('opens a saved passage on the home screen', async ({ page }) => {
   await savePassage(page, 'Hello world');
   expect(calls).toHaveLength(1);
 
-  await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await page.getByRole('button', { name: 'Reset', exact: true }).nth(1).click();
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await page.getByRole('button', { name: 'Clear', exact: true }).nth(1).click();
   await expect(page.getByText('Click add icon to add a passage')).toBeVisible();
 
   await page.getByRole('button', { name: 'Saved passages', exact: true }).click();

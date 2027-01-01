@@ -29,6 +29,7 @@ export const fa = {
   delete: 'حذف',
   deleteAll: 'حذف همه',
   deleteAllConfirm: 'همه متن‌های ذخیره‌شده حذف شوند؟',
+  deleteConfirm: 'این متن حذف شود؟',
   emptyCache: 'متن ذخیره‌شده‌ای نیست.',
   theme: 'پوسته',
   themeSystem: 'سیستم',

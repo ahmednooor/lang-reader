@@ -27,6 +27,7 @@ export const en = {
   delete: 'Delete',
   deleteAll: 'Delete all',
   deleteAllConfirm: 'Delete all saved passages?',
+  deleteConfirm: 'Delete this passage?',
   emptyCache: 'No saved passages.',
   theme: 'Theme',
   themeSystem: 'System',

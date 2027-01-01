@@ -29,6 +29,7 @@ export const ru = {
   delete: 'Удалить',
   deleteAll: 'Удалить все',
   deleteAllConfirm: 'Удалить все сохранённые тексты?',
+  deleteConfirm: 'Удалить этот текст?',
   emptyCache: 'Нет сохранённых текстов.',
   theme: 'Тема',
   themeSystem: 'Система',

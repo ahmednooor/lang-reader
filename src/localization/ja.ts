@@ -29,6 +29,7 @@ export const ja = {
   delete: '削除',
   deleteAll: 'すべて削除',
   deleteAllConfirm: '保存した文章をすべて削除しますか？',
+  deleteConfirm: 'この文章を削除しますか？',
   emptyCache: '保存した文章はありません。',
   theme: 'テーマ',
   themeSystem: 'システム',

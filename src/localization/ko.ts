@@ -29,6 +29,7 @@ export const ko = {
   delete: '삭제',
   deleteAll: '모두 삭제',
   deleteAllConfirm: '저장한 글을 모두 삭제할까요?',
+  deleteConfirm: '이 글을 삭제할까요?',
   emptyCache: '저장한 글이 없습니다.',
   theme: '테마',
   themeSystem: '시스템',

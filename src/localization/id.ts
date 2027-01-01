@@ -29,6 +29,7 @@ export const id = {
   delete: 'Hapus',
   deleteAll: 'Hapus semua',
   deleteAllConfirm: 'Hapus semua teks tersimpan?',
+  deleteConfirm: 'Hapus teks ini?',
   emptyCache: 'Tidak ada teks tersimpan.',
   theme: 'Tema',
   themeSystem: 'Sistem',

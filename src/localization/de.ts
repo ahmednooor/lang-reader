@@ -29,6 +29,7 @@ export const de = {
   delete: 'Löschen',
   deleteAll: 'Alle löschen',
   deleteAllConfirm: 'Alle gespeicherten Texte löschen?',
+  deleteConfirm: 'Diesen Text löschen?',
   emptyCache: 'Keine gespeicherten Texte.',
   theme: 'Darstellung',
   themeSystem: 'System',

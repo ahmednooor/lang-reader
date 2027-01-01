@@ -29,6 +29,7 @@ export const th = {
   delete: 'ลบ',
   deleteAll: 'ลบทั้งหมด',
   deleteAllConfirm: 'ลบข้อความที่บันทึกไว้ทั้งหมดหรือไม่',
+  deleteConfirm: 'ลบข้อความนี้หรือไม่',
   emptyCache: 'ไม่มีข้อความที่บันทึกไว้',
   theme: 'ธีม',
   themeSystem: 'ระบบ',

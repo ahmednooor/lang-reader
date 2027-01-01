@@ -29,6 +29,7 @@ export const fil = {
   delete: 'Burahin',
   deleteAll: 'Burahin lahat',
   deleteAllConfirm: 'Burahin ang lahat ng naka-save na teksto?',
+  deleteConfirm: 'Burahin ang tekstong ito?',
   emptyCache: 'Walang naka-save na teksto.',
   theme: 'Tema',
   themeSystem: 'Sistema',

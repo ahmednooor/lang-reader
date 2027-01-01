@@ -29,6 +29,7 @@ export const es = {
   delete: 'Eliminar',
   deleteAll: 'Eliminar todo',
   deleteAllConfirm: '¿Eliminar todos los textos guardados?',
+  deleteConfirm: '¿Eliminar este texto?',
   emptyCache: 'No hay textos guardados.',
   theme: 'Tema',
   themeSystem: 'Sistema',

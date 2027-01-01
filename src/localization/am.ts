@@ -29,6 +29,7 @@ export const am = {
   delete: 'ሰርዝ',
   deleteAll: 'ሁሉንም ሰርዝ',
   deleteAllConfirm: 'የተቀመጡ ጽሑፎች በሙሉ ይሰረዙ?',
+  deleteConfirm: 'ይህ ጽሑፍ ይሰረዝ?',
   emptyCache: 'የተቀመጠ ጽሑፍ የለም።',
   theme: 'ገጽታ',
   themeSystem: 'ስርዓት',

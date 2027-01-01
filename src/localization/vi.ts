@@ -29,6 +29,7 @@ export const vi = {
   delete: 'Xóa',
   deleteAll: 'Xóa tất cả',
   deleteAllConfirm: 'Xóa tất cả văn bản đã lưu?',
+  deleteConfirm: 'Xóa văn bản này?',
   emptyCache: 'Không có văn bản đã lưu.',
   theme: 'Giao diện',
   themeSystem: 'Hệ thống',

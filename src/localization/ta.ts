@@ -29,6 +29,7 @@ export const ta = {
   delete: 'நீக்கு',
   deleteAll: 'அனைத்தையும் நீக்கு',
   deleteAllConfirm: 'சேமித்த உரைகள் அனைத்தையும் நீக்கவா?',
+  deleteConfirm: 'இந்த உரையை நீக்கவா?',
   emptyCache: 'சேமித்த உரைகள் இல்லை.',
   theme: 'தோற்றம்',
   themeSystem: 'அமைப்பு',

@@ -29,6 +29,7 @@ export const ar = {
   delete: 'حذف',
   deleteAll: 'حذف الكل',
   deleteAllConfirm: 'هل تحذف كل النصوص المحفوظة؟',
+  deleteConfirm: 'هل تحذف هذا النص؟',
   emptyCache: 'لا توجد نصوص محفوظة.',
   theme: 'السمة',
   themeSystem: 'النظام',

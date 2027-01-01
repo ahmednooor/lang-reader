@@ -29,6 +29,7 @@ export const nb = {
   delete: 'Slett',
   deleteAll: 'Slett alle',
   deleteAllConfirm: 'Slette alle lagrede tekster?',
+  deleteConfirm: 'Slette denne teksten?',
   emptyCache: 'Ingen lagrede tekster.',
   theme: 'Tema',
   themeSystem: 'System',

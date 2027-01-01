@@ -29,6 +29,7 @@ export const sw = {
   delete: 'Futa',
   deleteAll: 'Futa yote',
   deleteAllConfirm: 'Futa maandishi yote yaliyohifadhiwa?',
+  deleteConfirm: 'Ufute maandishi haya?',
   emptyCache: 'Hakuna maandishi yaliyohifadhiwa.',
   theme: 'Mandhari',
   themeSystem: 'Mfumo',

@@ -149,20 +149,46 @@ export function SavedPassages() {
                     {entry.translation}
                   </Text>
                 </Pressable>
-                <Button
-                  size="icon"
-                  variant="secondary"
-                  accessibilityLabel={`${strings.delete} ${entry.passage}`}
-                  onPress={() => {
-                    removeCachedPassage(entry.locale, entry.passage);
-                    setEntries(listCachedPassages());
-                  }}
-                >
-                  <Trash2
-                    color={colors.secondaryForeground}
-                    size={typography.icon}
-                  />
-                </Button>
+                <Popover>
+                  <PopoverTrigger
+                    className={buttonVariants({
+                      variant: 'secondary',
+                      size: 'icon',
+                    })}
+                    accessibilityLabel={`${strings.delete} ${entry.passage}`}
+                  >
+                    <Trash2
+                      color={colors.secondaryForeground}
+                      size={typography.icon}
+                    />
+                  </PopoverTrigger>
+                  <PopoverContent side="bottom" align="end" className="w-56 gap-3">
+                    <Text>{strings.deleteConfirm}</Text>
+                    <View className="flex-row justify-end gap-2">
+                      <PopoverClose
+                        className={buttonVariants({
+                          size: 'sm',
+                          variant: 'secondary',
+                        })}
+                      >
+                        <Text className="font-sans-medium text-sm text-secondary-foreground">
+                          {strings.cancel}
+                        </Text>
+                      </PopoverClose>
+                      <PopoverClose
+                        className={buttonVariants({ size: 'sm' })}
+                        onPress={() => {
+                          removeCachedPassage(entry.locale, entry.passage);
+                          setEntries(listCachedPassages());
+                        }}
+                      >
+                        <Text className="font-sans-medium text-sm text-primary-foreground">
+                          {strings.delete}
+                        </Text>
+                      </PopoverClose>
+                    </View>
+                  </PopoverContent>
+                </Popover>
               </View>
             );
           })}

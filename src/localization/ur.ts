@@ -29,6 +29,7 @@ export const ur = {
   delete: 'حذف',
   deleteAll: 'سب حذف کریں',
   deleteAllConfirm: 'کیا تمام محفوظ عبارتیں حذف کریں؟',
+  deleteConfirm: 'کیا یہ عبارت حذف کریں؟',
   emptyCache: 'کوئی محفوظ عبارت نہیں۔',
   theme: 'تھیم',
   themeSystem: 'نظام',

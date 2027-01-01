@@ -29,6 +29,7 @@ export const ha = {
   delete: 'Share',
   deleteAll: 'Share duka',
   deleteAllConfirm: 'A share duk rubuce-rubucen da aka ajiye?',
+  deleteConfirm: 'A share wannan rubutu?',
   emptyCache: 'Babu rubutu da aka ajiye.',
   theme: 'Jigo',
   themeSystem: 'Tsarin',

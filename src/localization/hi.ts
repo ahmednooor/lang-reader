@@ -29,6 +29,7 @@ export const hi = {
   delete: 'हटाएँ',
   deleteAll: 'सभी हटाएँ',
   deleteAllConfirm: 'सभी सहेजे अनुच्छेद हटाएँ?',
+  deleteConfirm: 'यह अनुच्छेद हटाएँ?',
   emptyCache: 'कोई सहेजा अनुच्छेद नहीं।',
   theme: 'थीम',
   themeSystem: 'सिस्टम',

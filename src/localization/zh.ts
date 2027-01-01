@@ -29,6 +29,7 @@ export const zh = {
   delete: '删除',
   deleteAll: '全部删除',
   deleteAllConfirm: '删除全部已保存的文本？',
+  deleteConfirm: '删除这段文字？',
   emptyCache: '没有已保存的文本。',
   theme: '主题',
   themeSystem: '系统',

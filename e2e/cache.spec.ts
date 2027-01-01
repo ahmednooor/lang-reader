@@ -82,6 +82,12 @@ test('deletes one saved passage', async ({ page }) => {
   await expect(hello).toContainText('English reading of Hello world');
   await expect(night).toContainText('English reading of Good night');
   await page.getByRole('button', { name: 'Delete Hello world', exact: true }).click();
+  await expect(page.getByText('Delete this passage?')).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(hello).toBeVisible();
+
+  await page.getByRole('button', { name: 'Delete Hello world', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
 
   await expect(hello).toHaveCount(0);
   await expect(night).toContainText('English reading of Good night');

@@ -29,6 +29,7 @@ export const bn = {
   delete: 'মুছুন',
   deleteAll: 'সব মুছুন',
   deleteAllConfirm: 'সব সংরক্ষিত লেখা মুছবেন?',
+  deleteConfirm: 'এই লেখাটি মুছবেন?',
   emptyCache: 'কোনো সংরক্ষিত লেখা নেই।',
   theme: 'থিম',
   themeSystem: 'সিস্টেম',

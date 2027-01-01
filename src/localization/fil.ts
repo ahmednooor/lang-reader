@@ -13,10 +13,10 @@ export const fil = {
   resetConfirm: 'I-reset ang tekstong ito?',
   cancel: 'Kanselahin',
   emptyHint:
-    'I-tap ang icon ng pagdagdag para maglagay ng teksto sa wika mo. I-tap ang anumang bahagi para makita ang literal na kahulugan, ang kahulugan sa konteksto, at isang halimbawa.\n\nPara magamit ang app na ito, maglagay ng Gemini API key sa Mga setting. Kung wala ka pa, hanapin sa Google kung paano kumuha.',
+    'I-tap ang icon ng pagdagdag para maglagay ng teksto sa wikang gusto mong matutunan. I-tap ang anumang bahagi para makita ang literal na kahulugan, ang kahulugan sa konteksto, at isang halimbawa.\n\nPara magamit ang app na ito, maglagay ng Gemini API key sa Mga setting. Kung wala ka pa, hanapin sa Google kung paano kumuha.',
   passagePlaceholder: 'Mag-type o mag-paste ng teksto',
   save: 'I-save',
-  enterYourText: 'Ilagay dito ang teksto mo.',
+  enterYourText: 'Ilagay dito ang teksto sa wikang gusto mong matutunan.',
   emptyPassage: 'Maglagay muna ng teksto.',
   passageError: 'Hindi mabasa ang tekstong iyon. Subukan ulit.',
   literalMeaning: 'Literal',

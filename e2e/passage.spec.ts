@@ -5,7 +5,9 @@ import { dismissSheet, openReader } from './support';
 test('dismisses the passage sheet without saving', async ({ page }) => {
   await openReader(page);
   await page.getByRole('button', { name: 'Add text' }).click();
-  await expect(page.getByText('Enter your passage here.')).toBeVisible();
+  await expect(
+    page.getByText('Enter a passage from the language you want to learn here.'),
+  ).toBeVisible();
 
   await page.getByPlaceholder('Type or paste a passage').fill('unsaved words');
   await dismissSheet(page);

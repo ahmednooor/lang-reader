@@ -13,10 +13,10 @@ export const de = {
   resetConfirm: 'Diesen Text zurücksetzen?',
   cancel: 'Abbrechen',
   emptyHint:
-    'Tippe auf das Plus, um einen Text in deiner Sprache einzufügen. Tippe auf eine beliebige Stelle, um die wörtliche Bedeutung, die Bedeutung im Zusammenhang und ein Beispiel zu sehen.\n\nFür diese App brauchst du in den Einstellungen einen Gemini-API-Schlüssel. Wenn du keinen hast, suche bei Google, wie du einen bekommst.',
+    'Tippe auf das Plus, um einen Text in der Sprache einzufügen, die du lernen willst. Tippe auf eine beliebige Stelle, um die wörtliche Bedeutung, die Bedeutung im Zusammenhang und ein Beispiel zu sehen.\n\nFür diese App brauchst du in den Einstellungen einen Gemini-API-Schlüssel. Wenn du keinen hast, suche bei Google, wie du einen bekommst.',
   passagePlaceholder: 'Text eingeben oder einfügen',
   save: 'Speichern',
-  enterYourText: 'Gib deinen Text hier ein.',
+  enterYourText: 'Gib hier einen Text in der Sprache ein, die du lernen willst.',
   emptyPassage: 'Gib zuerst einen Text ein.',
   passageError: 'Dieser Text konnte nicht gelesen werden. Versuch es noch einmal.',
   literalMeaning: 'Wörtlich',

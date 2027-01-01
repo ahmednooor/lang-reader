@@ -13,10 +13,10 @@ export const ha = {
   resetConfirm: 'A sake saita wannan rubutu?',
   cancel: 'Soke',
   emptyHint:
-    'Taɓa alamar ƙara don shigar da rubutu a harshenka. Taɓa kowane ɓangare don ganin maʼanarsa ta zahiri, maʼanarsa a yanayi, da misali.\n\nDon amfani da wannan manhaja, sa mabuɗin API na Gemini a Saituna. Idan ba ka da shi, nemi a Google yadda ake samunsa.',
+    'Taɓa alamar ƙara don shigar da rubutu a harshen da kake son koyo. Taɓa kowane ɓangare don ganin maʼanarsa ta zahiri, maʼanarsa a yanayi, da misali.\n\nDon amfani da wannan manhaja, sa mabuɗin API na Gemini a Saituna. Idan ba ka da shi, nemi a Google yadda ake samunsa.',
   passagePlaceholder: 'Rubuta ko liƙa rubutu',
   save: 'Ajiye',
-  enterYourText: 'Shigar da rubutunka a nan.',
+  enterYourText: 'Shigar da rubutu a harshen da kake son koyo a nan.',
   emptyPassage: 'Shigar da rubutu da farko.',
   passageError: 'An kasa karanta wannan rubutu. Sake gwadawa.',
   literalMeaning: 'Zahiri',

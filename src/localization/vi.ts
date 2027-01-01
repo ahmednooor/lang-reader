@@ -13,10 +13,10 @@ export const vi = {
   resetConfirm: 'Đặt lại văn bản này?',
   cancel: 'Hủy',
   emptyHint:
-    'Nhấn biểu tượng thêm để đưa vào một đoạn văn bằng ngôn ngữ của bạn. Nhấn vào bất kỳ phần nào để xem nghĩa đen, nghĩa trong ngữ cảnh và một ví dụ.\n\nĐể dùng ứng dụng này, hãy nhập khóa API Gemini trong Cài đặt. Nếu chưa có, hãy tìm trên Google cách lấy khóa.',
+    'Nhấn biểu tượng thêm để đưa vào một đoạn văn bằng ngôn ngữ bạn muốn học. Nhấn vào bất kỳ phần nào để xem nghĩa đen, nghĩa trong ngữ cảnh và một ví dụ.\n\nĐể dùng ứng dụng này, hãy nhập khóa API Gemini trong Cài đặt. Nếu chưa có, hãy tìm trên Google cách lấy khóa.',
   passagePlaceholder: 'Nhập hoặc dán một đoạn văn',
   save: 'Lưu',
-  enterYourText: 'Nhập đoạn văn của bạn tại đây.',
+  enterYourText: 'Nhập vào đây một đoạn văn bằng ngôn ngữ bạn muốn học.',
   emptyPassage: 'Hãy nhập một đoạn văn trước.',
   passageError: 'Không đọc được đoạn văn đó. Hãy thử lại.',
   literalMeaning: 'Nghĩa đen',

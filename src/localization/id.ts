@@ -13,10 +13,10 @@ export const id = {
   resetConfirm: 'Atur ulang teks ini?',
   cancel: 'Batal',
   emptyHint:
-    'Ketuk ikon tambah untuk memasukkan teks dalam bahasa Anda. Ketuk bagian mana pun untuk melihat makna harfiah, makna sesuai konteks, dan sebuah contoh.\n\nUntuk memakai aplikasi ini, masukkan kunci API Gemini di Setelan. Jika belum punya, cari di Google cara mendapatkannya.',
+    'Ketuk ikon tambah untuk memasukkan teks dalam bahasa yang ingin Anda pelajari. Ketuk bagian mana pun untuk melihat makna harfiah, makna sesuai konteks, dan sebuah contoh.\n\nUntuk memakai aplikasi ini, masukkan kunci API Gemini di Setelan. Jika belum punya, cari di Google cara mendapatkannya.',
   passagePlaceholder: 'Ketik atau tempel teks',
   save: 'Simpan',
-  enterYourText: 'Masukkan teks Anda di sini.',
+  enterYourText: 'Masukkan di sini teks dalam bahasa yang ingin Anda pelajari.',
   emptyPassage: 'Masukkan teks terlebih dahulu.',
   passageError: 'Teks itu tidak dapat dibaca. Coba lagi.',
   literalMeaning: 'Harfiah',

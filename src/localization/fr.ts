@@ -13,10 +13,10 @@ export const fr = {
   resetConfirm: 'Réinitialiser ce texte ?',
   cancel: 'Annuler',
   emptyHint:
-    "Appuyez sur l'icône d'ajout pour saisir un texte dans votre langue. Touchez n'importe quelle partie pour voir son sens littéral, son sens en contexte et un exemple.\n\nPour utiliser cette application, indiquez une clé API Gemini dans Réglages. Si vous n'en avez pas, cherchez sur Google comment en obtenir une.",
+    "Appuyez sur l'icône d'ajout pour saisir un texte dans la langue que vous voulez apprendre. Touchez n'importe quelle partie pour voir son sens littéral, son sens en contexte et un exemple.\n\nPour utiliser cette application, indiquez une clé API Gemini dans Réglages. Si vous n'en avez pas, cherchez sur Google comment en obtenir une.",
   passagePlaceholder: 'Saisissez ou collez un texte',
   save: 'Enregistrer',
-  enterYourText: 'Saisissez votre texte ici.',
+  enterYourText: 'Saisissez ici un texte dans la langue que vous voulez apprendre.',
   emptyPassage: "Saisissez d'abord un texte.",
   passageError: 'Impossible de lire ce texte. Réessayez.',
   literalMeaning: 'Littéral',

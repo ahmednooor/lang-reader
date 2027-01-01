@@ -13,10 +13,10 @@ export const sw = {
   resetConfirm: 'Uweke upya maandishi haya?',
   cancel: 'Ghairi',
   emptyHint:
-    'Gonga aikoni ya kuongeza ili kuweka maandishi katika lugha yako. Gonga sehemu yoyote ili kuona maana halisi, maana katika muktadha, na mfano.\n\nIli kutumia programu hii, weka ufunguo wa API wa Gemini katika Mipangilio. Ikiwa huna, tafuta kwenye Google jinsi ya kuupata.',
+    'Gonga aikoni ya kuongeza ili kuweka maandishi katika lugha unayotaka kujifunza. Gonga sehemu yoyote ili kuona maana halisi, maana katika muktadha, na mfano.\n\nIli kutumia programu hii, weka ufunguo wa API wa Gemini katika Mipangilio. Ikiwa huna, tafuta kwenye Google jinsi ya kuupata.',
   passagePlaceholder: 'Andika au bandika maandishi',
   save: 'Hifadhi',
-  enterYourText: 'Weka maandishi yako hapa.',
+  enterYourText: 'Weka hapa maandishi katika lugha unayotaka kujifunza.',
   emptyPassage: 'Weka maandishi kwanza.',
   passageError: 'Haikuweza kusoma maandishi hayo. Jaribu tena.',
   literalMeaning: 'Halisi',

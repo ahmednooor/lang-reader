@@ -13,10 +13,10 @@ export const ko = {
   resetConfirm: '이 글을 재설정할까요?',
   cancel: '취소',
   emptyHint:
-    '추가 아이콘을 눌러 자기 언어의 글을 넣으세요. 어느 부분이든 누르면 글자 그대로의 뜻, 문맥 속 뜻, 예문을 볼 수 있습니다.\n\n이 앱을 쓰려면 설정에서 Gemini API 키를 입력하세요. 없으면 Google에서 받는 방법을 검색하세요.',
+    '추가 아이콘을 눌러 배우고 싶은 언어의 글을 넣으세요. 어느 부분이든 누르면 글자 그대로의 뜻, 문맥 속 뜻, 예문을 볼 수 있습니다.\n\n이 앱을 쓰려면 설정에서 Gemini API 키를 입력하세요. 없으면 Google에서 받는 방법을 검색하세요.',
   passagePlaceholder: '글을 입력하거나 붙여 넣으세요',
   save: '저장',
-  enterYourText: '여기에 글을 입력하세요.',
+  enterYourText: '배우고 싶은 언어의 글을 여기에 입력하세요.',
   emptyPassage: '먼저 글을 입력하세요.',
   passageError: '그 글을 읽지 못했습니다. 다시 시도하세요.',
   literalMeaning: '글자 그대로',

@@ -13,10 +13,10 @@ export const zh = {
   resetConfirm: '重置这段文本？',
   cancel: '取消',
   emptyHint:
-    '点击添加图标，加入你自己语言的一段文字。点按其中任何部分，即可查看字面意思、语境意思和一个例句。\n\n使用此应用需要在设置中提供 Gemini API 密钥。如果还没有，请在 Google 上搜索如何获取。',
+    '点击添加图标，加入一段你想学习的语言的文字。点按其中任何部分，即可查看字面意思、语境意思和一个例句。\n\n使用此应用需要在设置中提供 Gemini API 密钥。如果还没有，请在 Google 上搜索如何获取。',
   passagePlaceholder: '输入或粘贴一段文字',
   save: '保存',
-  enterYourText: '在此输入你的文字。',
+  enterYourText: '在此输入一段你想学习的语言的文字。',
   emptyPassage: '请先输入一段文字。',
   passageError: '无法读取这段文字。请再试一次。',
   literalMeaning: '字面',

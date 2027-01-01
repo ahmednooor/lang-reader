@@ -13,7 +13,7 @@ export const pt = {
   resetConfirm: 'Redefinir este texto?',
   cancel: 'Cancelar',
   emptyHint:
-    'Toque no ícone de adicionar para incluir um texto no idioma que você quer aprender. Toque em qualquer parte para ver o significado literal, o significado no contexto e um exemplo.\n\nPara usar este aplicativo, informe uma chave de API do Gemini em Configurações. Se não tiver uma, pesquise no Google como obtê-la.',
+    'Toque no ícone de adicionar para incluir um texto no idioma que você quer aprender. Toque em qualquer parte para ver o significado literal, o significado no contexto e um exemplo no seu idioma.\n\nPara usar este aplicativo, informe uma chave de API do Gemini em Configurações. Se não tiver uma, pesquise no Google como obtê-la.',
   passagePlaceholder: 'Digite ou cole um texto',
   save: 'Salvar',
   enterYourText: 'Digite aqui um texto no idioma que você quer aprender.',

@@ -11,7 +11,7 @@ export const en = {
   resetConfirm: 'Reset this passage?',
   cancel: 'Cancel',
   emptyHint:
-    "Click add icon to add a passage from the language you want to learn. Tap any part of it to know its literal and contextual meanings along with an example.\n\nYou will need to provide a Gemini API key in Settings to use this app. Please search on Google how to get one if you don't have one.",
+    "Click add icon to add a passage from the language you want to learn. Tap any part of it to know its literal and contextual meanings along with an example in your language.\n\nYou will need to provide a Gemini API key in Settings to use this app. Please search on Google how to get one if you don't have one.",
   passagePlaceholder: 'Type or paste a passage',
   save: 'Save',
   enterYourText: 'Enter a passage from the language you want to learn here.',

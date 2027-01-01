@@ -13,7 +13,7 @@ export const nb = {
   resetConfirm: 'Nullstille denne teksten?',
   cancel: 'Avbryt',
   emptyHint:
-    'Trykk på pluss for å legge inn en tekst på språket du vil lære. Trykk på et ord for å se ordrett betydning, betydning i sammenhengen og et eksempel.\n\nDu må legge inn en Gemini API-nøkkel i Innstillinger for å bruke appen. Søk etter hvordan du får en hvis du ikke har en.',
+    'Trykk på pluss for å legge inn en tekst på språket du vil lære. Trykk på et ord for å se ordrett betydning, betydning i sammenhengen og et eksempel på språket ditt.\n\nDu må legge inn en Gemini API-nøkkel i Innstillinger for å bruke appen. Søk etter hvordan du får en hvis du ikke har en.',
   passagePlaceholder: 'Skriv eller lim inn en tekst',
   save: 'Lagre',
   enterYourText: 'Skriv inn en tekst på språket du vil lære her.',

@@ -13,7 +13,7 @@ export const it = {
   resetConfirm: 'Reimpostare questo testo?',
   cancel: 'Annulla',
   emptyHint:
-    "Tocca l'icona di aggiunta per inserire un testo nella lingua che vuoi imparare. Tocca una parte qualsiasi per vederne il significato letterale, il significato nel contesto e un esempio.\n\nPer usare questa app inserisci una chiave API Gemini in Impostazioni. Se non ne hai una, cerca su Google come ottenerla.",
+    "Tocca l'icona di aggiunta per inserire un testo nella lingua che vuoi imparare. Tocca una parte qualsiasi per vederne il significato letterale, il significato nel contesto e un esempio nella tua lingua.\n\nPer usare questa app inserisci una chiave API Gemini in Impostazioni. Se non ne hai una, cerca su Google come ottenerla.",
   passagePlaceholder: 'Scrivi o incolla un testo',
   save: 'Salva',
   enterYourText: 'Inserisci qui un testo nella lingua che vuoi imparare.',

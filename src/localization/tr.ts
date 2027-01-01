@@ -13,7 +13,7 @@ export const tr = {
   resetConfirm: 'Bu metin sıfırlansın mı?',
   cancel: 'İptal',
   emptyHint:
-    'Öğrenmek istediğin dilden bir metin eklemek için ekle simgesine dokun. Herhangi bir yerine dokununca sözlük anlamını, bağlamdaki anlamını ve bir örneği görürsün.\n\nBu uygulamayı kullanmak için Ayarlar\'a bir Gemini API anahtarı ekle. Yoksa nasıl alınacağını Google\'da ara.',
+    'Öğrenmek istediğin dilden bir metin eklemek için ekle simgesine dokun. Herhangi bir yerine dokununca sözlük anlamını, bağlamdaki anlamını ve kendi dilinde bir örneği görürsün.\n\nBu uygulamayı kullanmak için Ayarlar\'a bir Gemini API anahtarı ekle. Yoksa nasıl alınacağını Google\'da ara.',
   passagePlaceholder: 'Bir metin yaz veya yapıştır',
   save: 'Kaydet',
   enterYourText: 'Öğrenmek istediğin dilden bir metni buraya yaz.',

@@ -10,9 +10,6 @@ export const hi = {
   apiKey: 'Gemini API कुंजी',
   apiKeyPlaceholder: 'अपनी Gemini API कुंजी चिपकाएँ (चिपकाने पर अपने आप सहेजी जाती है)',
   missingApiKey: 'सेटिंग्स में Gemini API कुंजी जोड़ें।',
-  resetCache: 'अनुवाद कैश साफ़ करें',
-  resetCacheHint:
-    'इससे सभी अनुच्छेदों का अनुवाद कैश साफ़ हो जाएगा। आपकी API कुंजी पर असर नहीं पड़ेगा।',
   resetConfirm: 'यह अनुच्छेद रीसेट करें?',
   cancel: 'रद्द करें',
   emptyHint:
@@ -27,4 +24,10 @@ export const hi = {
   example: 'हिन्दी में उदाहरण',
   targetExample: 'अनुच्छेद की भाषा में उदाहरण',
   completeTranslation: 'पूरा अनुवाद',
+  savedPassages: 'सहेजे अनुच्छेद',
+  back: 'वापस',
+  delete: 'हटाएँ',
+  deleteAll: 'सभी हटाएँ',
+  deleteAllConfirm: 'सभी सहेजे अनुच्छेद हटाएँ?',
+  emptyCache: 'कोई सहेजा अनुच्छेद नहीं।',
 } satisfies Strings;

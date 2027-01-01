@@ -10,9 +10,6 @@ export const ar = {
   apiKey: 'مفتاح Gemini API',
   apiKeyPlaceholder: 'الصق مفتاح Gemini API (يُحفظ عند اللصق)',
   missingApiKey: 'أضف مفتاح Gemini API في الإعدادات.',
-  resetCache: 'امسح ذاكرة الترجمات',
-  resetCacheHint:
-    'سيؤدي هذا إلى مسح ذاكرة الترجمات لكل النصوص. لن يتأثر مفتاح API.',
   resetConfirm: 'هل تعيد تعيين هذا النص؟',
   cancel: 'إلغاء',
   emptyHint:
@@ -27,4 +24,10 @@ export const ar = {
   example: 'مثال بالعربية',
   targetExample: 'مثال بلغة النص',
   completeTranslation: 'الترجمة الكاملة',
+  savedPassages: 'النصوص المحفوظة',
+  back: 'رجوع',
+  delete: 'حذف',
+  deleteAll: 'حذف الكل',
+  deleteAllConfirm: 'هل تحذف كل النصوص المحفوظة؟',
+  emptyCache: 'لا توجد نصوص محفوظة.',
 } satisfies Strings;

@@ -1,12 +1,15 @@
 import {
+  ArrowLeft,
   ChevronDown,
+  List,
   Pencil,
   Plus,
   RotateCcw,
   Settings,
+  Trash2,
 } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Platform, ScrollView, View } from 'react-native';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PassageSheet } from '@/components/passage-sheet';
@@ -21,7 +24,11 @@ import {
 import { Text } from '@/components/ui/text';
 import { appConfig } from '@/config/app';
 import {
+  clearPassageCache,
+  listCachedPassages,
   processPassage,
+  removeCachedPassage,
+  type CachedPassage,
   type Reading,
   type ReadingToken,
   type TextDirection,
@@ -213,6 +220,162 @@ function PassageToken({
   );
 }
 
+function CacheList({
+  onBack,
+  onOpen,
+}: {
+  onBack: () => void;
+  onOpen: (entry: CachedPassage) => void;
+}) {
+  const scheme = useScheme();
+  const colors = colorsFor(scheme);
+  const strings = useStrings();
+  const [entries, setEntries] = useState<CachedPassage[]>([]);
+
+  useEffect(() => {
+    setEntries(listCachedPassages());
+  }, []);
+
+  return (
+    <>
+      <View
+        pointerEvents="box-none"
+        style={{
+          position: 'absolute',
+          top: spacing.rem,
+          left: spacing.rem,
+          right: spacing.rem,
+          zIndex: 1,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <Button
+          size="icon"
+          variant="secondary"
+          accessibilityLabel={strings.back}
+          onPress={onBack}
+        >
+          <ArrowLeft
+            color={colors.secondaryForeground}
+            size={typography.icon}
+          />
+        </Button>
+        <Popover>
+          <PopoverTrigger
+            className={buttonVariants({ variant: 'secondary' })}
+            accessibilityLabel={strings.deleteAll}
+          >
+            <Text className="font-sans-medium text-base text-secondary-foreground">
+              {strings.deleteAll}
+            </Text>
+          </PopoverTrigger>
+          <PopoverContent side="bottom" align="end" className="w-56 gap-3">
+            <Text>{strings.deleteAllConfirm}</Text>
+            <View className="flex-row justify-end gap-2">
+              <PopoverClose
+                className={buttonVariants({
+                  size: 'sm',
+                  variant: 'secondary',
+                })}
+              >
+                <Text className="font-sans-medium text-sm text-secondary-foreground">
+                  {strings.cancel}
+                </Text>
+              </PopoverClose>
+              <PopoverClose
+                className={buttonVariants({ size: 'sm' })}
+                onPress={() => {
+                  clearPassageCache();
+                  setEntries([]);
+                }}
+              >
+                <Text className="font-sans-medium text-sm text-primary-foreground">
+                  {strings.deleteAll}
+                </Text>
+              </PopoverClose>
+            </View>
+          </PopoverContent>
+        </Popover>
+      </View>
+
+      {entries.length === 0 ? (
+        <View
+          className="flex-1 items-center justify-center"
+          style={{ paddingTop: controls.icon }}
+        >
+          <Text className="text-center text-muted-foreground">
+            {strings.emptyCache}
+          </Text>
+        </View>
+      ) : (
+        <ScrollView
+          className="flex-1"
+          contentContainerStyle={{
+            paddingTop: spacing.rem + controls.icon + spacing.rem,
+            paddingBottom: spacing.rem,
+          }}
+        >
+          {entries.map((entry) => {
+            const language = hostLocales.find(
+              (item) => item.id === entry.locale,
+            );
+            return (
+              <View
+                key={`${entry.locale}\n${entry.passage}`}
+                className="flex-row items-center gap-2 border-b border-border"
+              >
+                <Pressable
+                  role="button"
+                  accessibilityLabel={entry.passage}
+                  className="min-w-0 flex-1 py-3"
+                  onPress={() => onOpen(entry)}
+                >
+                  <Text
+                    variant="muted"
+                    className="text-muted-foreground"
+                    style={{ writingDirection: language?.rtl ? 'rtl' : 'ltr' }}
+                  >
+                    {language?.label}
+                  </Text>
+                  <Text
+                    numberOfLines={3}
+                    style={{ writingDirection: entry.direction }}
+                  >
+                    {entry.passage}
+                  </Text>
+                  <Text
+                    variant="muted"
+                    className="text-muted-foreground"
+                    numberOfLines={2}
+                  >
+                    {entry.translation}
+                  </Text>
+                </Pressable>
+                <Button
+                  size="icon"
+                  variant="secondary"
+                  accessibilityLabel={`${strings.delete} ${entry.passage}`}
+                  onPress={() => {
+                    removeCachedPassage(entry.locale, entry.passage);
+                    setEntries(listCachedPassages());
+                  }}
+                >
+                  <Trash2
+                    color={colors.secondaryForeground}
+                    size={typography.icon}
+                  />
+                </Button>
+              </View>
+            );
+          })}
+        </ScrollView>
+      )}
+    </>
+  );
+}
+
 export default function ReaderScreen() {
   const insets = useSafeAreaInsets();
   const scheme = useScheme();
@@ -230,6 +393,7 @@ export default function ReaderScreen() {
         }
       : null,
   );
+  const [cacheOpen, setCacheOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [selection, setSelection] = useState<number | null>(null);
@@ -280,166 +444,214 @@ export default function ReaderScreen() {
       ]}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
-        <View className="items-center py-4">
-          <Text className="text-center text-lg font-bold">
-            {strings.appName}
-          </Text>
-        </View>
-
-        <ScrollView
-          contentContainerClassName={
-            hasPassage ? '' : 'grow items-center justify-center'
-          }
-          contentContainerStyle={{
-            paddingBottom: controls.minHeight + spacing.rem * 2,
-          }}
-          onScrollBeginDrag={closeWord}
-        >
-          {hasPassage ? (
-            <>
-              <Text
-                style={{
-                  writingDirection: direction,
-                }}
-              >
-                {reading?.tokens?.map((token, index) => (
-                  <PassageToken
-                    key={`${index}-${token.token}`}
-                    token={token}
-                    index={index}
-                    active={selection === index}
-                    direction={direction}
-                    topInset={insets.top}
-                    closers={closers.current}
-                    onOpen={openWord}
-                    onClose={(closed) => {
-                      setSelection((current) =>
-                        current === closed ? null : current,
-                      );
-                    }}
-                  />
-                ))}
-              </Text>
-              {reading?.translation ? (
-                <View className="mt-6 gap-2 border-t border-border pt-4">
-                  <Text variant="muted">{strings.completeTranslation}</Text>
-                  <Text className="text-base leading-7">
-                    {reading.translation}
-                  </Text>
-                </View>
-              ) : null}
-            </>
-          ) : (
-            <Text className="text-center text-muted-foreground">
-              {strings.emptyHint}
-            </Text>
-          )}
-        </ScrollView>
-
-        <View
-          pointerEvents="box-none"
-          style={{
-            position: 'absolute',
-            left: spacing.rem,
-            right: spacing.rem,
-            bottom: spacing.rem,
-            zIndex: 1,
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: spacing.rem / 2,
-          }}
-        >
-          <HostLanguagePicker />
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              flexShrink: 0,
-              gap: spacing.rem / 2,
+        {cacheOpen ? (
+          <CacheList
+            onBack={() => setCacheOpen(false)}
+            onOpen={(entry) => {
+              closeWord();
+              setSheetOpen(false);
+              setSettingsOpen(false);
+              setReading({
+                passage: entry.passage,
+                language: entry.language,
+                direction: entry.direction,
+                translation: entry.translation,
+                tokens: entry.tokens,
+              });
+              setCacheOpen(false);
             }}
-          >
-            {hasPassage ? (
-              <Popover>
-                <PopoverTrigger
-                  className={buttonVariants({
-                    variant: 'secondary',
-                    size: 'icon',
-                  })}
-                  accessibilityLabel={strings.reset}
-                >
-                  <RotateCcw
-                    color={colors.secondaryForeground}
-                    size={typography.icon}
-                  />
-                </PopoverTrigger>
-                <PopoverContent side="top" align="end" className="w-56 gap-3">
-                  <Text>{strings.resetConfirm}</Text>
-                  <View className="flex-row justify-end gap-2">
-                    <PopoverClose
-                      className={buttonVariants({
-                        size: 'sm',
-                        variant: 'secondary',
-                      })}
-                    >
-                      <Text className="font-sans-medium text-sm text-secondary-foreground">
-                        {strings.cancel}
+          />
+        ) : (
+          <>
+            <View className="items-center py-4">
+              <Text className="text-center text-lg font-bold">
+                {strings.appName}
+              </Text>
+            </View>
+
+            <ScrollView
+              contentContainerClassName={
+                hasPassage ? '' : 'grow items-center justify-center'
+              }
+              contentContainerStyle={{
+                paddingBottom: controls.minHeight + spacing.rem * 2,
+              }}
+              onScrollBeginDrag={closeWord}
+              className="py-4"
+            >
+              {hasPassage ? (
+                <>
+                  <Text
+                    style={{
+                      writingDirection: direction,
+                    }}
+                  >
+                    {reading?.tokens?.map((token, index) => (
+                      <PassageToken
+                        key={`${index}-${token.token}`}
+                        token={token}
+                        index={index}
+                        active={selection === index}
+                        direction={direction}
+                        topInset={insets.top}
+                        closers={closers.current}
+                        onOpen={openWord}
+                        onClose={(closed) => {
+                          setSelection((current) =>
+                            current === closed ? null : current,
+                          );
+                        }}
+                      />
+                    ))}
+                  </Text>
+                  {reading?.translation ? (
+                    <View className="mt-6 gap-2 border-t border-border pt-4">
+                      <Text variant="muted">{strings.completeTranslation}</Text>
+                      <Text className="text-base leading-7">
+                        {reading.translation}
                       </Text>
-                    </PopoverClose>
-                    <PopoverClose
-                      className={buttonVariants({ size: 'sm' })}
-                      onPress={() => {
-                        closeWord();
-                        setSheetOpen(false);
-                        setSettingsOpen(false);
-                        setReading(null);
-                      }}
-                    >
-                      <Text className="font-sans-medium text-sm text-primary-foreground">
-                        {strings.reset}
-                      </Text>
-                    </PopoverClose>
-                  </View>
-                </PopoverContent>
-              </Popover>
-            ) : null}
+                    </View>
+                  ) : null}
+                </>
+              ) : (
+                <Text className="text-center text-muted-foreground">
+                  {strings.emptyHint}
+                </Text>
+              )}
+            </ScrollView>
+
             <Button
               size="icon"
               variant="secondary"
-              accessibilityLabel={strings.settings}
+              accessibilityLabel={strings.savedPassages}
+              style={{
+                position: 'absolute',
+                top: spacing.rem,
+                left: spacing.rem,
+                zIndex: 1,
+              }}
               onPress={() => {
                 closeWord();
                 setSheetOpen(false);
-                setSettingsOpen(true);
-              }}
-            >
-              <Settings
-                color={colors.secondaryForeground}
-                size={typography.icon}
-              />
-            </Button>
-            <Button
-              size="icon"
-              accessibilityLabel={
-                hasPassage ? strings.editText : strings.addText
-              }
-              onPress={() => {
-                closeWord();
                 setSettingsOpen(false);
-                setSheetOpen(true);
+                setCacheOpen(true);
               }}
             >
-              {hasPassage ? (
-                <Pencil
-                  color={colors.primaryForeground}
-                  size={typography.icon}
-                />
-              ) : (
-                <Plus color={colors.primaryForeground} size={typography.icon} />
-              )}
+              <List color={colors.secondaryForeground} size={typography.icon} />
             </Button>
-          </View>
-        </View>
+            <View
+              pointerEvents="box-none"
+              style={{
+                position: 'absolute',
+                left: spacing.rem,
+                right: spacing.rem,
+                bottom: spacing.rem,
+                zIndex: 1,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: spacing.rem / 2,
+              }}
+            >
+              <HostLanguagePicker />
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  flexShrink: 0,
+                  gap: spacing.rem / 2,
+                }}
+              >
+                {hasPassage ? (
+                  <Popover>
+                    <PopoverTrigger
+                      className={buttonVariants({
+                        variant: 'secondary',
+                        size: 'icon',
+                      })}
+                      accessibilityLabel={strings.reset}
+                    >
+                      <RotateCcw
+                        color={colors.secondaryForeground}
+                        size={typography.icon}
+                      />
+                    </PopoverTrigger>
+                    <PopoverContent
+                      side="top"
+                      align="end"
+                      className="w-56 gap-3"
+                    >
+                      <Text>{strings.resetConfirm}</Text>
+                      <View className="flex-row justify-end gap-2">
+                        <PopoverClose
+                          className={buttonVariants({
+                            size: 'sm',
+                            variant: 'secondary',
+                          })}
+                        >
+                          <Text className="font-sans-medium text-sm text-secondary-foreground">
+                            {strings.cancel}
+                          </Text>
+                        </PopoverClose>
+                        <PopoverClose
+                          className={buttonVariants({ size: 'sm' })}
+                          onPress={() => {
+                            closeWord();
+                            setSheetOpen(false);
+                            setSettingsOpen(false);
+                            setReading(null);
+                          }}
+                        >
+                          <Text className="font-sans-medium text-sm text-primary-foreground">
+                            {strings.reset}
+                          </Text>
+                        </PopoverClose>
+                      </View>
+                    </PopoverContent>
+                  </Popover>
+                ) : null}
+                <Button
+                  size="icon"
+                  variant="secondary"
+                  accessibilityLabel={strings.settings}
+                  onPress={() => {
+                    closeWord();
+                    setSheetOpen(false);
+                    setSettingsOpen(true);
+                  }}
+                >
+                  <Settings
+                    color={colors.secondaryForeground}
+                    size={typography.icon}
+                  />
+                </Button>
+                <Button
+                  size="icon"
+                  accessibilityLabel={
+                    hasPassage ? strings.editText : strings.addText
+                  }
+                  onPress={() => {
+                    closeWord();
+                    setSettingsOpen(false);
+                    setSheetOpen(true);
+                  }}
+                >
+                  {hasPassage ? (
+                    <Pencil
+                      color={colors.primaryForeground}
+                      size={typography.icon}
+                    />
+                  ) : (
+                    <Plus
+                      color={colors.primaryForeground}
+                      size={typography.icon}
+                    />
+                  )}
+                </Button>
+              </View>
+            </View>
+          </>
+        )}
       </View>
 
       <PassageSheet

@@ -10,9 +10,6 @@ export const ur = {
   apiKey: 'Gemini API کلید',
   apiKeyPlaceholder: 'Gemini API کلید چسپاں کریں (چسپاں کرتے ہی محفوظ ہو جاتی ہے)',
   missingApiKey: 'ترتیبات میں Gemini API کلید شامل کریں۔',
-  resetCache: 'ترجمے کی کیش صاف کریں',
-  resetCacheHint:
-    'اس سے تمام عبارتوں کی ترجمہ کیش صاف ہو جائے گی۔ API کلید متاثر نہیں ہوگی۔',
   resetConfirm: 'کیا یہ عبارت ری سیٹ کریں؟',
   cancel: 'منسوخ',
   emptyHint:
@@ -27,4 +24,10 @@ export const ur = {
   example: 'اردو میں مثال',
   targetExample: 'عبارت کی زبان میں مثال',
   completeTranslation: 'مکمل ترجمہ',
+  savedPassages: 'محفوظ عبارتیں',
+  back: 'واپس',
+  delete: 'حذف',
+  deleteAll: 'سب حذف کریں',
+  deleteAllConfirm: 'کیا تمام محفوظ عبارتیں حذف کریں؟',
+  emptyCache: 'کوئی محفوظ عبارت نہیں۔',
 } satisfies Strings;

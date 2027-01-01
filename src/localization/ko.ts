@@ -10,8 +10,6 @@ export const ko = {
   apiKey: 'Gemini API 키',
   apiKeyPlaceholder: 'Gemini API 키를 붙여 넣으세요 (붙여 넣으면 자동 저장)',
   missingApiKey: '설정에서 Gemini API 키를 추가하세요.',
-  resetCache: '번역 캐시 지우기',
-  resetCacheHint: '모든 글의 번역 캐시가 지워집니다. API 키에는 영향이 없습니다.',
   resetConfirm: '이 글을 재설정할까요?',
   cancel: '취소',
   emptyHint:
@@ -26,4 +24,10 @@ export const ko = {
   example: '한국어 예문',
   targetExample: '글의 언어로 된 예문',
   completeTranslation: '전체 번역',
+  savedPassages: '저장한 글',
+  back: '뒤로',
+  delete: '삭제',
+  deleteAll: '모두 삭제',
+  deleteAllConfirm: '저장한 글을 모두 삭제할까요?',
+  emptyCache: '저장한 글이 없습니다.',
 } satisfies Strings;

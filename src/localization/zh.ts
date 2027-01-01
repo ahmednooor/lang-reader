@@ -10,8 +10,6 @@ export const zh = {
   apiKey: 'Gemini API 密钥',
   apiKeyPlaceholder: '粘贴 Gemini API 密钥（粘贴后自动保存）',
   missingApiKey: '请在设置中添加 Gemini API 密钥。',
-  resetCache: '清除翻译缓存',
-  resetCacheHint: '这将清除所有文本的翻译缓存。不会影响你的 API 密钥。',
   resetConfirm: '重置这段文本？',
   cancel: '取消',
   emptyHint:
@@ -26,4 +24,10 @@ export const zh = {
   example: '中文例句',
   targetExample: '原文语言例句',
   completeTranslation: '完整翻译',
+  savedPassages: '已保存的文本',
+  back: '返回',
+  delete: '删除',
+  deleteAll: '全部删除',
+  deleteAllConfirm: '删除全部已保存的文本？',
+  emptyCache: '没有已保存的文本。',
 } satisfies Strings;

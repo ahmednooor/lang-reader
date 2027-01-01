@@ -10,9 +10,6 @@ export const bn = {
   apiKey: 'Gemini API কী',
   apiKeyPlaceholder: 'আপনার Gemini API কী পেস্ট করুন (পেস্ট করলেই সেভ হয়)',
   missingApiKey: 'সেটিংসে একটি Gemini API কী যোগ করুন।',
-  resetCache: 'অনুবাদ ক্যাশে মুছুন',
-  resetCacheHint:
-    'এতে সব লেখার অনুবাদ ক্যাশে মুছে যাবে। আপনার API কী অপরিবর্তিত থাকবে।',
   resetConfirm: 'এই লেখাটি রিসেট করবেন?',
   cancel: 'বাতিল',
   emptyHint:
@@ -27,4 +24,10 @@ export const bn = {
   example: 'বাংলায় উদাহরণ',
   targetExample: 'লেখার ভাষায় উদাহরণ',
   completeTranslation: 'সম্পূর্ণ অনুবাদ',
+  savedPassages: 'সংরক্ষিত লেখা',
+  back: 'ফিরে যান',
+  delete: 'মুছুন',
+  deleteAll: 'সব মুছুন',
+  deleteAllConfirm: 'সব সংরক্ষিত লেখা মুছবেন?',
+  emptyCache: 'কোনো সংরক্ষিত লেখা নেই।',
 } satisfies Strings;

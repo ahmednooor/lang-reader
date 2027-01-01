@@ -10,8 +10,6 @@ export const ja = {
   apiKey: 'Gemini API キー',
   apiKeyPlaceholder: 'Gemini API キーを貼り付け（貼り付けると保存されます）',
   missingApiKey: '設定で Gemini API キーを追加してください。',
-  resetCache: '翻訳キャッシュを消去',
-  resetCacheHint: 'すべての文章の翻訳キャッシュが消去されます。API キーには影響しません。',
   resetConfirm: 'この文章をリセットしますか？',
   cancel: 'キャンセル',
   emptyHint:
@@ -26,4 +24,10 @@ export const ja = {
   example: '日本語の例',
   targetExample: '原文の言語での例',
   completeTranslation: '全文の翻訳',
+  savedPassages: '保存した文章',
+  back: '戻る',
+  delete: '削除',
+  deleteAll: 'すべて削除',
+  deleteAllConfirm: '保存した文章をすべて削除しますか？',
+  emptyCache: '保存した文章はありません。',
 } satisfies Strings;

@@ -10,9 +10,6 @@ export const ta = {
   apiKey: 'Gemini API விசை',
   apiKeyPlaceholder: 'Gemini API விசையை ஒட்டவும் (ஒட்டினால் சேமிக்கப்படும்)',
   missingApiKey: 'அமைப்புகளில் Gemini API விசையைச் சேர்க்கவும்.',
-  resetCache: 'மொழிபெயர்ப்பு தேக்ககத்தை அழி',
-  resetCacheHint:
-    'இது எல்லா உரைகளின் மொழிபெயர்ப்பு தேக்ககத்தையும் அழிக்கும். உங்கள் API விசை மாறாது.',
   resetConfirm: 'இந்த உரையை மீட்டமைக்கவா?',
   cancel: 'வேண்டாம்',
   emptyHint:
@@ -27,4 +24,10 @@ export const ta = {
   example: 'தமிழில் எடுத்துக்காட்டு',
   targetExample: 'உரையின் மொழியில் எடுத்துக்காட்டு',
   completeTranslation: 'முழு மொழிபெயர்ப்பு',
+  savedPassages: 'சேமித்த உரைகள்',
+  back: 'பின்செல்',
+  delete: 'நீக்கு',
+  deleteAll: 'அனைத்தையும் நீக்கு',
+  deleteAllConfirm: 'சேமித்த உரைகள் அனைத்தையும் நீக்கவா?',
+  emptyCache: 'சேமித்த உரைகள் இல்லை.',
 } satisfies Strings;

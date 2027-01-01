@@ -10,9 +10,6 @@ export const ha = {
   apiKey: 'Mabuɗin API na Gemini',
   apiKeyPlaceholder: 'Liƙa mabuɗin API na Gemini (yana ajiye da zarar an liƙa)',
   missingApiKey: 'Ƙara mabuɗin API na Gemini a Saituna.',
-  resetCache: 'Share cache na fassara',
-  resetCacheHint:
-    'Wannan zai share cache na fassara na duk rubuce-rubuce. Ba zai shafi mabuɗin API ba.',
   resetConfirm: 'A sake saita wannan rubutu?',
   cancel: 'Soke',
   emptyHint:
@@ -27,4 +24,10 @@ export const ha = {
   example: 'Misali da Hausa',
   targetExample: 'Misali a harshen rubutu',
   completeTranslation: 'Cikakkiyar fassara',
+  savedPassages: 'Rubuce-rubucen da aka ajiye',
+  back: 'Koma',
+  delete: 'Share',
+  deleteAll: 'Share duka',
+  deleteAllConfirm: 'A share duk rubuce-rubucen da aka ajiye?',
+  emptyCache: 'Babu rubutu da aka ajiye.',
 } satisfies Strings;

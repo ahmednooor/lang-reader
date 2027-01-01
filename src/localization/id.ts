@@ -10,9 +10,6 @@ export const id = {
   apiKey: 'Kunci API Gemini',
   apiKeyPlaceholder: 'Tempel kunci API Gemini Anda (tersimpan saat ditempel)',
   missingApiKey: 'Tambahkan kunci API Gemini di Setelan.',
-  resetCache: 'Hapus cache terjemahan',
-  resetCacheHint:
-    'Ini menghapus cache terjemahan untuk semua teks. Kunci API Anda tidak terpengaruh.',
   resetConfirm: 'Atur ulang teks ini?',
   cancel: 'Batal',
   emptyHint:
@@ -27,4 +24,10 @@ export const id = {
   example: 'Contoh dalam bahasa Indonesia',
   targetExample: 'Contoh dalam bahasa teks',
   completeTranslation: 'Terjemahan lengkap',
+  savedPassages: 'Teks tersimpan',
+  back: 'Kembali',
+  delete: 'Hapus',
+  deleteAll: 'Hapus semua',
+  deleteAllConfirm: 'Hapus semua teks tersimpan?',
+  emptyCache: 'Tidak ada teks tersimpan.',
 } satisfies Strings;

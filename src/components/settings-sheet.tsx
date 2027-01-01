@@ -8,9 +8,8 @@ import {
   View,
 } from 'react-native';
 
-import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { clearPassageCache, geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
+import { geminiApiKey, setGeminiApiKey } from '@/lib/gemini';
 import { colorsFor, spacing, themes, useScheme } from '@/lib/theme';
 import { useStrings } from '@/localization';
 
@@ -109,17 +108,6 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
               placeholder={strings.apiKeyPlaceholder}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 font-sans text-base text-foreground placeholder:text-muted-foreground"
             />
-          </View>
-          <View className="mt-6 gap-2 border-t border-border py-6">
-            <Button
-              variant="secondary"
-              className="self-start"
-              accessibilityLabel={strings.resetCache}
-              onPress={clearPassageCache}
-            >
-              <Text>{strings.resetCache}</Text>
-            </Button>
-            <Text>{strings.resetCacheHint}</Text>
           </View>
         </View>
       </TouchableWithoutFeedback>

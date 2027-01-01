@@ -3,7 +3,12 @@ import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 import { appConfig } from '@/config/app';
-import { getHostLocale, hostLanguageName, type HostLocale } from '@/localization';
+import {
+  getHostLocale,
+  hostLanguageName,
+  hostLocales,
+  type HostLocale,
+} from '@/localization';
 
 export type ReadingToken = {
   token: string;
@@ -147,6 +152,10 @@ function loadCache() {
 
 function remember(passage: string, reading: CachedReading) {
   memory.set(passage, reading);
+  persist();
+}
+
+function persist() {
   try {
     writeStored(
       cacheName,
@@ -156,7 +165,7 @@ function remember(passage: string, reading: CachedReading) {
       }),
     );
   } catch {
-    // The in-memory entry still covers this session.
+    // The in-memory copy still covers this session.
   }
 }
 
@@ -168,6 +177,32 @@ export function clearPassageCache() {
   } catch {
     // The in-memory cache is already empty.
   }
+}
+
+export type CachedPassage = Reading & { locale: HostLocale };
+
+export function listCachedPassages(): CachedPassage[] {
+  loadCache();
+  const entries: CachedPassage[] = [];
+  for (const [key, cached] of memory) {
+    const split = key.indexOf('\n');
+    if (split <= 0) continue;
+    const locale = key.slice(0, split);
+    const known = hostLocales.find((item) => item.id === locale);
+    if (!known) continue;
+    entries.push({
+      locale: known.id,
+      passage: key.slice(split + 1),
+      ...cached,
+    });
+  }
+  return entries.reverse();
+}
+
+export function removeCachedPassage(locale: HostLocale, passage: string) {
+  loadCache();
+  memory.delete(cacheKey(passage, locale));
+  persist();
 }
 
 function cacheKey(passage: string, locale: HostLocale) {

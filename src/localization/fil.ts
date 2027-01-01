@@ -10,9 +10,6 @@ export const fil = {
   apiKey: 'Gemini API key',
   apiKeyPlaceholder: 'I-paste ang Gemini API key (awtomatikong nase-save kapag ni-paste)',
   missingApiKey: 'Magdagdag ng Gemini API key sa Mga setting.',
-  resetCache: 'Burahin ang cache ng salin',
-  resetCacheHint:
-    'Mabubura nito ang cache ng salin ng lahat ng teksto. Hindi maaapektuhan ang API key mo.',
   resetConfirm: 'I-reset ang tekstong ito?',
   cancel: 'Kanselahin',
   emptyHint:
@@ -27,4 +24,10 @@ export const fil = {
   example: 'Halimbawa sa Filipino',
   targetExample: 'Halimbawa sa wika ng teksto',
   completeTranslation: 'Buong salin',
+  savedPassages: 'Mga naka-save na teksto',
+  back: 'Bumalik',
+  delete: 'Burahin',
+  deleteAll: 'Burahin lahat',
+  deleteAllConfirm: 'Burahin ang lahat ng naka-save na teksto?',
+  emptyCache: 'Walang naka-save na teksto.',
 } satisfies Strings;

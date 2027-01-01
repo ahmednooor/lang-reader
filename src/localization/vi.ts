@@ -10,9 +10,6 @@ export const vi = {
   apiKey: 'Khóa API Gemini',
   apiKeyPlaceholder: 'Dán khóa API Gemini của bạn (tự lưu khi dán)',
   missingApiKey: 'Hãy thêm khóa API Gemini trong Cài đặt.',
-  resetCache: 'Xóa bộ nhớ đệm bản dịch',
-  resetCacheHint:
-    'Thao tác này xóa bộ nhớ đệm bản dịch của mọi văn bản. Khóa API của bạn không bị ảnh hưởng.',
   resetConfirm: 'Đặt lại văn bản này?',
   cancel: 'Hủy',
   emptyHint:
@@ -27,4 +24,10 @@ export const vi = {
   example: 'Ví dụ bằng tiếng Việt',
   targetExample: 'Ví dụ bằng ngôn ngữ của đoạn văn',
   completeTranslation: 'Bản dịch đầy đủ',
+  savedPassages: 'Văn bản đã lưu',
+  back: 'Quay lại',
+  delete: 'Xóa',
+  deleteAll: 'Xóa tất cả',
+  deleteAllConfirm: 'Xóa tất cả văn bản đã lưu?',
+  emptyCache: 'Không có văn bản đã lưu.',
 } satisfies Strings;

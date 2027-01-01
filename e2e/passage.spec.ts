@@ -30,5 +30,5 @@ test('keeps the cursor in the passage field', async ({ page }) => {
 
   await field.click();
   await expect(field).toBeFocused();
-  await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
 });

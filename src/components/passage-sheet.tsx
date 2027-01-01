@@ -137,7 +137,7 @@ export function PassageSheet({
         onPress={dismissKeyboard}
       >
         <View
-          className="w-full max-w-2xl mx-auto flex-1 gap-4 px-4"
+          className="w-full max-w-2xl mx-auto flex-1 gap-4 px-4 pb-0.5"
           style={[
             themes[scheme],
             {

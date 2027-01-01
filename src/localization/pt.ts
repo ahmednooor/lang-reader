@@ -10,9 +10,6 @@ export const pt = {
   apiKey: 'Chave de API do Gemini',
   apiKeyPlaceholder: 'Cole sua chave de API do Gemini (salva ao colar)',
   missingApiKey: 'Adicione uma chave de API do Gemini em Configurações.',
-  resetCache: 'Limpar o cache de traduções',
-  resetCacheHint:
-    'Isto limpa o cache de traduções de todos os textos. Sua chave de API não é afetada.',
   resetConfirm: 'Redefinir este texto?',
   cancel: 'Cancelar',
   emptyHint:
@@ -27,4 +24,10 @@ export const pt = {
   example: 'Exemplo em português',
   targetExample: 'Exemplo no idioma do texto',
   completeTranslation: 'Tradução completa',
+  savedPassages: 'Textos salvos',
+  back: 'Voltar',
+  delete: 'Excluir',
+  deleteAll: 'Excluir tudo',
+  deleteAllConfirm: 'Excluir todos os textos salvos?',
+  emptyCache: 'Nenhum texto salvo.',
 } satisfies Strings;

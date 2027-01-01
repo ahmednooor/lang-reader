@@ -10,9 +10,6 @@ export const de = {
   apiKey: 'Gemini-API-Schlüssel',
   apiKeyPlaceholder: 'Gemini-API-Schlüssel einfügen (wird beim Einfügen gespeichert)',
   missingApiKey: 'Füge in den Einstellungen einen Gemini-API-Schlüssel hinzu.',
-  resetCache: 'Übersetzungscache leeren',
-  resetCacheHint:
-    'Damit wird der Übersetzungscache aller Texte gelöscht. Dein API-Schlüssel bleibt erhalten.',
   resetConfirm: 'Diesen Text zurücksetzen?',
   cancel: 'Abbrechen',
   emptyHint:
@@ -27,4 +24,10 @@ export const de = {
   example: 'Beispiel auf Deutsch',
   targetExample: 'Beispiel in der Sprache des Textes',
   completeTranslation: 'Vollständige Übersetzung',
+  savedPassages: 'Gespeicherte Texte',
+  back: 'Zurück',
+  delete: 'Löschen',
+  deleteAll: 'Alle löschen',
+  deleteAllConfirm: 'Alle gespeicherten Texte löschen?',
+  emptyCache: 'Keine gespeicherten Texte.',
 } satisfies Strings;

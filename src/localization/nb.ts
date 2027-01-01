@@ -10,9 +10,6 @@ export const nb = {
   apiKey: 'Gemini API-nøkkel',
   apiKeyPlaceholder: 'Lim inn Gemini API-nøkkelen (lagres når du limer inn)',
   missingApiKey: 'Legg inn en Gemini API-nøkkel i Innstillinger.',
-  resetCache: 'Tøm oversettelsesbuffer',
-  resetCacheHint:
-    'Dette tømmer oversettelsesbufferen for alle tekster. API-nøkkelen blir ikke påvirket.',
   resetConfirm: 'Nullstille denne teksten?',
   cancel: 'Avbryt',
   emptyHint:
@@ -27,4 +24,10 @@ export const nb = {
   example: 'Eksempel på norsk',
   targetExample: 'Eksempel på tekstens språk',
   completeTranslation: 'Full oversettelse',
+  savedPassages: 'Lagrede tekster',
+  back: 'Tilbake',
+  delete: 'Slett',
+  deleteAll: 'Slett alle',
+  deleteAllConfirm: 'Slette alle lagrede tekster?',
+  emptyCache: 'Ingen lagrede tekster.',
 } satisfies Strings;

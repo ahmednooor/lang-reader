@@ -10,9 +10,6 @@ export const th = {
   apiKey: 'คีย์ API ของ Gemini',
   apiKeyPlaceholder: 'วางคีย์ API ของ Gemini (บันทึกอัตโนมัติเมื่อวาง)',
   missingApiKey: 'เพิ่มคีย์ API ของ Gemini ในการตั้งค่า',
-  resetCache: 'ล้างแคชคำแปล',
-  resetCacheHint:
-    'การทำนี้จะล้างแคชคำแปลของทุกข้อความ คีย์ API ของคุณจะไม่ได้รับผลกระทบ',
   resetConfirm: 'รีเซ็ตข้อความนี้หรือไม่',
   cancel: 'ยกเลิก',
   emptyHint:
@@ -27,4 +24,10 @@ export const th = {
   example: 'ตัวอย่างภาษาไทย',
   targetExample: 'ตัวอย่างในภาษาของข้อความ',
   completeTranslation: 'คำแปลทั้งหมด',
+  savedPassages: 'ข้อความที่บันทึกไว้',
+  back: 'กลับ',
+  delete: 'ลบ',
+  deleteAll: 'ลบทั้งหมด',
+  deleteAllConfirm: 'ลบข้อความที่บันทึกไว้ทั้งหมดหรือไม่',
+  emptyCache: 'ไม่มีข้อความที่บันทึกไว้',
 } satisfies Strings;

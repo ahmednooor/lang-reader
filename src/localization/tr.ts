@@ -10,9 +10,6 @@ export const tr = {
   apiKey: 'Gemini API anahtarı',
   apiKeyPlaceholder: 'Gemini API anahtarını yapıştır (yapıştırınca kaydedilir)',
   missingApiKey: "Ayarlar'a bir Gemini API anahtarı ekle.",
-  resetCache: 'Çeviri önbelleğini temizle',
-  resetCacheHint:
-    'Bu, tüm metinlerin çeviri önbelleğini temizler. API anahtarın etkilenmez.',
   resetConfirm: 'Bu metin sıfırlansın mı?',
   cancel: 'İptal',
   emptyHint:
@@ -27,4 +24,10 @@ export const tr = {
   example: 'Türkçe örnek',
   targetExample: 'Metnin dilinde örnek',
   completeTranslation: 'Tam çeviri',
+  savedPassages: 'Kayıtlı metinler',
+  back: 'Geri',
+  delete: 'Sil',
+  deleteAll: 'Tümünü sil',
+  deleteAllConfirm: 'Kayıtlı metinlerin tümü silinsin mi?',
+  emptyCache: 'Kayıtlı metin yok.',
 } satisfies Strings;

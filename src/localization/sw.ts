@@ -10,9 +10,6 @@ export const sw = {
   apiKey: 'Ufunguo wa API wa Gemini',
   apiKeyPlaceholder: 'Bandika ufunguo wako wa API wa Gemini (huhifadhiwa unapobandika)',
   missingApiKey: 'Ongeza ufunguo wa API wa Gemini katika Mipangilio.',
-  resetCache: 'Futa akiba ya tafsiri',
-  resetCacheHint:
-    'Hii itafuta akiba ya tafsiri ya maandishi yote. Ufunguo wako wa API hautaathirika.',
   resetConfirm: 'Uweke upya maandishi haya?',
   cancel: 'Ghairi',
   emptyHint:
@@ -27,4 +24,10 @@ export const sw = {
   example: 'Mfano kwa Kiswahili',
   targetExample: 'Mfano katika lugha ya maandishi',
   completeTranslation: 'Tafsiri kamili',
+  savedPassages: 'Maandishi yaliyohifadhiwa',
+  back: 'Rudi',
+  delete: 'Futa',
+  deleteAll: 'Futa yote',
+  deleteAllConfirm: 'Futa maandishi yote yaliyohifadhiwa?',
+  emptyCache: 'Hakuna maandishi yaliyohifadhiwa.',
 } satisfies Strings;

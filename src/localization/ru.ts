@@ -10,9 +10,6 @@ export const ru = {
   apiKey: 'Ключ API Gemini',
   apiKeyPlaceholder: 'Вставьте ключ API Gemini (сохраняется при вставке)',
   missingApiKey: 'Добавьте ключ API Gemini в настройках.',
-  resetCache: 'Очистить кэш переводов',
-  resetCacheHint:
-    'Это очистит кэш переводов для всех текстов. Ваш ключ API не изменится.',
   resetConfirm: 'Сбросить этот текст?',
   cancel: 'Отмена',
   emptyHint:
@@ -27,4 +24,10 @@ export const ru = {
   example: 'Пример на русском',
   targetExample: 'Пример на языке текста',
   completeTranslation: 'Полный перевод',
+  savedPassages: 'Сохранённые тексты',
+  back: 'Назад',
+  delete: 'Удалить',
+  deleteAll: 'Удалить все',
+  deleteAllConfirm: 'Удалить все сохранённые тексты?',
+  emptyCache: 'Нет сохранённых текстов.',
 } satisfies Strings;

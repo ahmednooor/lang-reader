@@ -10,9 +10,6 @@ export const fa = {
   apiKey: 'کلید API جمینی',
   apiKeyPlaceholder: 'کلید API جمینی را بچسبانید (با چسباندن ذخیره می‌شود)',
   missingApiKey: 'در تنظیمات یک کلید API جمینی اضافه کنید.',
-  resetCache: 'پاک کردن حافظهٔ ترجمه‌ها',
-  resetCacheHint:
-    'این کار حافظهٔ ترجمهٔ همهٔ متن‌ها را پاک می‌کند. کلید API شما دست نمی‌خورد.',
   resetConfirm: 'این متن بازنشانی شود؟',
   cancel: 'لغو',
   emptyHint:
@@ -27,4 +24,10 @@ export const fa = {
   example: 'مثال به فارسی',
   targetExample: 'مثال به زبان متن',
   completeTranslation: 'ترجمهٔ کامل',
+  savedPassages: 'متن‌های ذخیره‌شده',
+  back: 'بازگشت',
+  delete: 'حذف',
+  deleteAll: 'حذف همه',
+  deleteAllConfirm: 'همه متن‌های ذخیره‌شده حذف شوند؟',
+  emptyCache: 'متن ذخیره‌شده‌ای نیست.',
 } satisfies Strings;

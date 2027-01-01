@@ -104,7 +104,7 @@ test('keeps a separate reading per host language', async ({ page }) => {
   expect(calls).toHaveLength(2);
 
   await page.getByRole('button', { name: 'Edit text' }).click();
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('English reading of Hello world')).toBeVisible();
   expect(calls).toHaveLength(2);
 });
@@ -117,7 +117,7 @@ test('edits the current passage', async ({ page }) => {
   const field = page.getByRole('textbox');
   await expect(field).toHaveValue('Hello world');
   await field.fill('Good night');
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
 
   await expect(page.getByText('English reading of Good night')).toBeVisible();
   await expect(page.getByText('Good', { exact: true }).first()).toBeVisible();
@@ -150,12 +150,13 @@ test('clears the translation cache without the key or language', async ({ page }
   await savePassage(page, 'Hello world');
   expect(calls).toHaveLength(1);
 
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Reset translation cache' }).click();
-  await dismissSheet(page);
+  await page.getByRole('button', { name: 'Saved passages', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete all', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete all', exact: true }).nth(1).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
 
   await page.getByRole('button', { name: 'Edit text' }).click();
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('English reading of Hello world')).toBeVisible();
   expect(calls).toHaveLength(2);
 

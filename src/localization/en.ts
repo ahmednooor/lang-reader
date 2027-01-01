@@ -8,9 +8,6 @@ export const en = {
   apiKey: 'Gemini API key',
   apiKeyPlaceholder: 'Paste your Gemini API key (auto saves on paste)',
   missingApiKey: 'Add a Gemini API key in Settings.',
-  resetCache: 'Reset translation cache',
-  resetCacheHint:
-    "This will clear the translation cache for all passages. This won't affect your API key.",
   resetConfirm: 'Reset this passage?',
   cancel: 'Cancel',
   emptyHint:
@@ -25,6 +22,12 @@ export const en = {
   example: 'Example in English',
   targetExample: 'Example in the passage language',
   completeTranslation: 'Complete translation',
+  savedPassages: 'Saved passages',
+  back: 'Back',
+  delete: 'Delete',
+  deleteAll: 'Delete all',
+  deleteAllConfirm: 'Delete all saved passages?',
+  emptyCache: 'No saved passages.',
 } as const;
 
 export type Strings = { [K in keyof typeof en]: string };

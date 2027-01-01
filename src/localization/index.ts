@@ -1,7 +1,6 @@
-import { File, Paths } from 'expo-file-system';
 import { useSyncExternalStore } from 'react';
-import { Platform } from 'react-native';
 
+import { readStored, writeStored } from '@/lib/storage';
 import { am } from './am';
 import { ar } from './ar';
 import { bn } from './bn';
@@ -134,15 +133,7 @@ function isHostLocale(value: string | null | undefined): value is HostLocale {
 
 function readLocale(): HostLocale | null {
   try {
-    const raw =
-      Platform.OS === 'web'
-        ? typeof localStorage === 'undefined'
-          ? null
-          : localStorage.getItem(localeName)
-        : (() => {
-            const file = new File(Paths.document, localeName);
-            return file.exists ? file.textSync() : null;
-          })();
+    const raw = readStored(localeName);
     return isHostLocale(raw) ? raw : null;
   } catch {
     return null;
@@ -150,14 +141,7 @@ function readLocale(): HostLocale | null {
 }
 
 function writeLocale(locale: HostLocale) {
-  if (Platform.OS === 'web') {
-    if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(localeName, locale);
-    return;
-  }
-  const file = new File(Paths.document, localeName);
-  if (!file.exists) file.create();
-  file.writeSync(locale);
+  writeStored(localeName, locale);
 }
 
 export function getHostLocale(): HostLocale {

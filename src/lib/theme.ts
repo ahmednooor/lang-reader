@@ -1,10 +1,10 @@
 import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
-import { File, Paths } from 'expo-file-system';
 import { vars } from 'nativewind';
 import { useSyncExternalStore } from 'react';
 import { Appearance, Platform } from 'react-native';
 
 import { appConfig } from '@/config/app';
+import { readStored, writeStored } from '@/lib/storage';
 
 // Native borderRadius ignores rem. 0.625rem at 16px is 10px.
 const radius = '10px';
@@ -136,15 +136,7 @@ function isThemePreference(value: string | null): value is ThemePreference {
 
 function readPreference(): ThemePreference | null {
   try {
-    const raw =
-      Platform.OS === 'web'
-        ? typeof localStorage === 'undefined'
-          ? null
-          : localStorage.getItem(themeName)
-        : (() => {
-            const file = new File(Paths.document, themeName);
-            return file.exists ? file.textSync() : null;
-          })();
+    const raw = readStored(themeName);
     return isThemePreference(raw) ? raw : null;
   } catch {
     return null;
@@ -152,14 +144,7 @@ function readPreference(): ThemePreference | null {
 }
 
 function writePreference(value: ThemePreference) {
-  if (Platform.OS === 'web') {
-    if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(themeName, value);
-    return;
-  }
-  const file = new File(Paths.document, themeName);
-  if (!file.exists) file.create();
-  file.writeSync(value);
+  writeStored(themeName, value);
 }
 
 export function getThemePreference(): ThemePreference {

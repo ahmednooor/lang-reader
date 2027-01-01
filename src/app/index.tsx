@@ -34,6 +34,7 @@ import {
   typography,
   useScheme,
 } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 import {
   hostLocales,
   setHostLocale,
@@ -60,30 +61,35 @@ function HostLanguagePicker() {
       >
         <Text
           numberOfLines={1}
-          variant="muted"
-          style={{ writingDirection: locale === 'ur' ? 'rtl' : 'ltr' }}
+          className="text-muted-foreground"
+          style={{ writingDirection: current.rtl ? 'rtl' : 'ltr' }}
         >
           {current.label}
         </Text>
         <ChevronDown color={colors.secondaryForeground} size={16} />
       </PopoverTrigger>
-      <PopoverContent side="top" align="start" className="w-auto gap-1 p-2">
-        {hostLocales.map((item) => (
-          <PopoverClose
-            key={item.id}
-            className={buttonVariants({
-              variant: item.id === locale ? 'secondary' : 'ghost',
-            })}
-            onPress={() => setHostLocale(item.id)}
-          >
-            <Text
-              className="font-sans-medium text-base"
-              style={{ writingDirection: item.id === 'ur' ? 'rtl' : 'ltr' }}
+      <PopoverContent side="top" align="start" className="w-auto p-2">
+        <ScrollView
+          style={{ maxHeight: 320 }}
+          contentContainerStyle={{ gap: 4 }}
+        >
+          {hostLocales.map((item) => (
+            <PopoverClose
+              key={item.id}
+              className={cn(
+                buttonVariants({
+                  variant: item.id === locale ? 'secondary' : 'ghost',
+                }),
+                'w-full self-stretch',
+              )}
+              onPress={() => setHostLocale(item.id)}
             >
-              {item.label}
-            </Text>
-          </PopoverClose>
-        ))}
+              <Text style={{ writingDirection: item.rtl ? 'rtl' : 'ltr' }}>
+                {item.label}
+              </Text>
+            </PopoverClose>
+          ))}
+        </ScrollView>
       </PopoverContent>
     </Popover>
   );
@@ -320,7 +326,7 @@ export default function ReaderScreen() {
               ) : null}
             </>
           ) : (
-            <Text variant="muted" className="text-center">
+            <Text className="text-center text-muted-foreground">
               {strings.emptyHint}
             </Text>
           )}

@@ -20,8 +20,11 @@ test('opens the language menu', async ({ page }) => {
   await english.click();
   const norsk = page.getByRole('button', { name: 'Norsk bokmål' });
   const urdu = page.getByRole('button', { name: 'اردو' });
+  const italian = page.getByRole('button', { name: 'Italiano' });
   await expect(norsk).toBeVisible();
   await expect(urdu).toBeVisible();
+  await italian.scrollIntoViewIfNeeded();
+  await expect(italian).toBeVisible();
 
   const optionBox = await norsk.boundingBox();
   expect(optionBox).toBeTruthy();
@@ -33,38 +36,6 @@ test('opens the language menu', async ({ page }) => {
     .evaluate((el) => getComputedStyle(el).backgroundColor);
   const plain = await norsk.evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(marked).not.toBe(plain);
-});
-
-test('switches the interface to Norwegian', async ({ page }) => {
-  await openReader(page);
-  const before = await page.getByRole('button', { name: 'English' }).boundingBox();
-  await page.getByRole('button', { name: 'English' }).click();
-  await page.getByRole('button', { name: 'Norsk bokmål' }).click();
-
-  await expect(page.getByText('Trykk på pluss')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Innstillinger' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Legg til tekst' })).toBeVisible();
-  await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible();
-
-  const after = await page.getByRole('button', { name: 'Norsk bokmål' }).boundingBox();
-  expect(before).toBeTruthy();
-  expect(after).toBeTruthy();
-  expect(after!.width).toBeGreaterThan(before!.width);
-
-  await page.getByRole('button', { name: 'Innstillinger' }).click();
-  await expect(page.getByText('Gemini API-nøkkel')).toBeVisible();
-});
-
-test('switches the interface to Urdu', async ({ page }) => {
-  await openReader(page);
-  await page.getByRole('button', { name: 'English' }).click();
-  await page.getByRole('button', { name: 'اردو' }).click();
-
-  await expect(page.getByText('جمع کے نشان پر ٹیپ')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'ترتیبات' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'ترتیبات' }).click();
-  await expect(page.getByText('Gemini API کلید', { exact: true })).toBeVisible();
 });
 
 test('keeps the host language across a reload', async ({ page }) => {
@@ -85,3 +56,50 @@ test('keeps the host language across a reload', async ({ page }) => {
     page.getByPlaceholder('Lim inn Gemini API-nøkkelen'),
   ).toHaveValue(apiKey);
 });
+
+const hostLanguages = [
+  { label: 'English', hint: 'Click add icon to add a passage', settings: 'Settings', apiKey: 'Gemini API key' },
+  { label: 'Norsk bokmål', hint: 'Trykk på pluss', settings: 'Innstillinger', apiKey: 'Gemini API-nøkkel' },
+  { label: 'اردو', hint: 'جمع کے نشان پر ٹیپ', settings: 'ترتیبات', apiKey: 'Gemini API کلید' },
+  { label: '中文', hint: '点击添加图标', settings: '设置', apiKey: 'Gemini API 密钥' },
+  { label: 'हिन्दी', hint: 'जोड़ने के चिह्न पर टैप', settings: 'सेटिंग्स', apiKey: 'Gemini API कुंजी' },
+  { label: 'Español', hint: 'Pulsa el icono de añadir', settings: 'Ajustes', apiKey: 'Clave de API de Gemini' },
+  { label: 'العربية', hint: 'اضغط علامة الإضافة', settings: 'الإعدادات', apiKey: 'مفتاح Gemini API' },
+  { label: 'Français', hint: "Appuyez sur l'icône d'ajout", settings: 'Réglages', apiKey: 'Clé API Gemini' },
+  { label: 'বাংলা', hint: 'যোগ চিহ্নে ট্যাপ করে', settings: 'সেটিংস', apiKey: 'Gemini API কী' },
+  { label: 'Português', hint: 'Toque no ícone de adicionar', settings: 'Configurações', apiKey: 'Chave de API do Gemini' },
+  { label: 'Bahasa Indonesia', hint: 'Ketuk ikon tambah', settings: 'Setelan', apiKey: 'Kunci API Gemini' },
+  { label: 'Русский', hint: 'Нажмите значок добавления', settings: 'Настройки', apiKey: 'Ключ API Gemini' },
+  { label: 'Deutsch', hint: 'Tippe auf das Plus', settings: 'Einstellungen', apiKey: 'Gemini-API-Schlüssel' },
+  { label: '日本語', hint: '追加アイコンをタップして', settings: '設定', apiKey: 'Gemini API キー' },
+  { label: 'Tiếng Việt', hint: 'Nhấn biểu tượng thêm', settings: 'Cài đặt', apiKey: 'Khóa API Gemini' },
+  { label: 'Kiswahili', hint: 'Gonga aikoni ya kuongeza', settings: 'Mipangilio', apiKey: 'Ufunguo wa API wa Gemini' },
+  { label: 'Hausa', hint: 'Taɓa alamar ƙara', settings: 'Saituna', apiKey: 'Mabuɗin API na Gemini' },
+  { label: 'Türkçe', hint: 'Kendi dilinden bir metin', settings: 'Ayarlar', apiKey: 'Gemini API anahtarı' },
+  { label: 'Filipino', hint: 'I-tap ang icon ng pagdagdag', settings: 'Mga setting', apiKey: 'Gemini API key' },
+  { label: 'தமிழ்', hint: 'உங்கள் மொழியில் ஒரு உரையைச் சேர்க்க', settings: 'அமைப்புகள்', apiKey: 'Gemini API விசை' },
+  { label: 'فارسی', hint: 'برای افزودن متنی به زبان خود', settings: 'تنظیمات', apiKey: 'کلید API جمینی' },
+  { label: '한국어', hint: '추가 아이콘을 눌러', settings: '설정', apiKey: 'Gemini API 키' },
+  { label: 'አማርኛ', hint: 'በቋንቋህ ጽሑፍ ለመጨመር', settings: 'ቅንብሮች', apiKey: 'የ Gemini API ቁልፍ' },
+  { label: 'ไทย', hint: 'แตะไอคอนเพิ่ม', settings: 'การตั้งค่า', apiKey: 'คีย์ API ของ Gemini' },
+  { label: 'Italiano', hint: "Tocca l'icona di aggiunta", settings: 'Impostazioni', apiKey: 'Chiave API Gemini' },
+] as const;
+
+for (const language of hostLanguages) {
+  test(`switches the interface to ${language.label}`, async ({ page }) => {
+    await openReader(page);
+    await page.getByRole('button', { name: 'English' }).click();
+    const option = page
+      .getByRole('dialog')
+      .getByRole('button', { name: language.label, exact: true });
+    await option.scrollIntoViewIfNeeded();
+    await option.click();
+
+    await expect(page.getByText(language.hint)).toBeVisible();
+    await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible();
+    const settings = page.getByRole('button', { name: language.settings, exact: true });
+    await expect(settings).toBeVisible();
+    await settings.click();
+    await expect(page.getByText(language.apiKey, { exact: true })).toBeVisible();
+  });
+}

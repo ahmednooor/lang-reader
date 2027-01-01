@@ -75,7 +75,7 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
         onPress={dismissKeyboard}
       >
         <View
-          className="w-full max-w-2xl mx-auto flex-1 gap-4"
+          className="w-full max-w-2xl mx-auto flex-1 gap-2"
           style={[
             themes[scheme],
             {
@@ -88,10 +88,10 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
           <Text className="font-sans-semibold text-lg mb-2">
             {strings.settings}
           </Text>
-          <Text variant="muted">{strings.appName}</Text>
-          <Text variant="muted">{strings.version}</Text>
-          <View className="mt-2 gap-2">
-            <Text variant="muted">{strings.apiKey}</Text>
+          <Text>{strings.appName}</Text>
+          <Text>{strings.version}</Text>
+          <View className="mt-4 gap-2">
+            <Text>{strings.apiKey}</Text>
             <TextInput
               ref={inputRef}
               value={apiKey}
@@ -110,7 +110,7 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
               className="w-full rounded-lg border border-border bg-background px-4 py-3 font-sans text-base text-foreground placeholder:text-muted-foreground"
             />
           </View>
-          <View className="mt-6 gap-2 border-t border-b border-border py-8">
+          <View className="mt-6 gap-2 border-t border-border py-6">
             <Button
               variant="secondary"
               className="self-start"
@@ -119,7 +119,7 @@ export function SettingsSheet({ isPresented, onDismiss }: SettingsSheetProps) {
             >
               <Text>{strings.resetCache}</Text>
             </Button>
-            <Text variant="muted">{strings.resetCacheHint}</Text>
+            <Text>{strings.resetCacheHint}</Text>
           </View>
         </View>
       </TouchableWithoutFeedback>

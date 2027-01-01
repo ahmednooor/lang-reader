@@ -61,7 +61,6 @@ function HostLanguagePicker() {
       >
         <Text
           numberOfLines={1}
-          className="text-muted-foreground"
           style={{ writingDirection: current.rtl ? 'rtl' : 'ltr' }}
         >
           {current.label}
@@ -163,8 +162,8 @@ function PassageToken({
           ref={ref}
           className={
             active
-              ? 'bg-highlight text-xl leading-loose tracking-wide'
-              : 'text-xl leading-loose tracking-wide'
+              ? `bg-highlight text-2xl leading-loose tracking-wide`
+              : `text-2xl leading-loose tracking-wide`
           }
           style={{ writingDirection: direction }}
         >
@@ -184,19 +183,27 @@ function PassageToken({
       >
         <Text className="font-sans-medium">{token.token}</Text>
         <View>
-          <Text variant="muted">{strings.literalMeaning}</Text>
+          <Text variant="muted" className="text-muted-foreground">
+            {strings.literalMeaning}
+          </Text>
           <Text>{token.literalMeaning}</Text>
         </View>
         <View>
-          <Text variant="muted">{strings.contextualMeaning}</Text>
+          <Text variant="muted" className="text-muted-foreground">
+            {strings.contextualMeaning}
+          </Text>
           <Text>{token.contextualMeaning}</Text>
         </View>
         <View>
-          <Text variant="muted">{strings.example}</Text>
+          <Text variant="muted" className="text-muted-foreground">
+            {strings.example}
+          </Text>
           <Text>{token.example}</Text>
         </View>
         <View>
-          <Text variant="muted">{strings.targetExample}</Text>
+          <Text variant="muted" className="text-muted-foreground">
+            {strings.targetExample}
+          </Text>
           <Text style={{ writingDirection: direction }}>
             {token.targetExample}
           </Text>
@@ -290,12 +297,9 @@ export default function ReaderScreen() {
         >
           {hasPassage ? (
             <>
-              <View
+              <Text
                 style={{
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  alignItems: 'flex-end',
-                  direction,
+                  writingDirection: direction,
                 }}
               >
                 {reading?.tokens?.map((token, index) => (
@@ -315,7 +319,7 @@ export default function ReaderScreen() {
                     }}
                   />
                 ))}
-              </View>
+              </Text>
               {reading?.translation ? (
                 <View className="mt-6 gap-2 border-t border-border pt-4">
                   <Text variant="muted">{strings.completeTranslation}</Text>

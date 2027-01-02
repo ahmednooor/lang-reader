@@ -104,6 +104,20 @@ export function Home() {
       >
         <List color={colors.secondaryForeground} size={typography.icon} />
       </Button>
+      <Button
+        size="icon"
+        variant="secondary"
+        accessibilityLabel={strings.settings}
+        style={{
+          position: 'absolute',
+          top: spacing.rem,
+          right: spacing.rem,
+          zIndex: 1,
+        }}
+        onPress={openSettings}
+      >
+        <Settings color={colors.secondaryForeground} size={typography.icon} />
+      </Button>
       <View
         pointerEvents="box-none"
         style={{
@@ -166,17 +180,6 @@ export function Home() {
               </PopoverContent>
             </Popover>
           ) : null}
-          <Button
-            size="icon"
-            variant="secondary"
-            accessibilityLabel={strings.settings}
-            onPress={openSettings}
-          >
-            <Settings
-              color={colors.secondaryForeground}
-              size={typography.icon}
-            />
-          </Button>
           <Button
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}

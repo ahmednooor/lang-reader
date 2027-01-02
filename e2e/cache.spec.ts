@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
   await openReader(page);
 });
 
-test('places the saved passages button at the top left', async ({ page }) => {
+test('places saved passages at the top left and settings at the top right', async ({ page }) => {
   const saved = page.getByRole('button', { name: 'Saved passages', exact: true });
   const settings = page.getByRole('button', { name: 'Settings', exact: true });
   const english = page.getByRole('button', { name: 'English', exact: true });
@@ -23,8 +23,12 @@ test('places the saved passages button at the top left', async ({ page }) => {
   expect(Math.abs(savedBox!.width - settingsBox!.width)).toBeLessThan(2);
   expect(Math.abs(savedBox!.height - settingsBox!.height)).toBeLessThan(2);
   expect(Math.abs(savedBox!.x - englishBox!.x)).toBeLessThan(2);
+  expect(Math.abs(savedBox!.y - settingsBox!.y)).toBeLessThan(2);
   expect(
-    Math.abs(savedBox!.y - (viewport!.height - settingsBox!.y - settingsBox!.height)),
+    Math.abs(settingsBox!.x + settingsBox!.width - (addBox!.x + addBox!.width)),
+  ).toBeLessThan(2);
+  expect(
+    Math.abs(settingsBox!.y - (viewport!.height - addBox!.y - addBox!.height)),
   ).toBeLessThan(2);
 
   await saved.click();

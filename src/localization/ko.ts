@@ -25,7 +25,6 @@ export const ko = {
   targetExample: '글의 언어로 된 예문',
   completeTranslation: '전체 번역',
   savedPassages: '저장한 글',
-  back: '뒤로',
   delete: '삭제',
   deleteAll: '모두 삭제',
   deleteAllConfirm: '저장한 글을 모두 삭제할까요?',

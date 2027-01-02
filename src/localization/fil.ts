@@ -25,7 +25,6 @@ export const fil = {
   targetExample: 'Halimbawa sa wika ng teksto',
   completeTranslation: 'Buong salin',
   savedPassages: 'Mga naka-save na teksto',
-  back: 'Bumalik',
   delete: 'Burahin',
   deleteAll: 'Burahin lahat',
   deleteAllConfirm: 'Burahin ang lahat ng naka-save na teksto?',

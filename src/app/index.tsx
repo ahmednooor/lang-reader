@@ -7,8 +7,8 @@ import { useReader } from '@/lib/reader';
 import { colorsFor, themes, useScheme } from '@/lib/theme';
 import { useHostLocale } from '@/localization';
 import { Home } from '@/screens/home';
-import { SavedPassages } from '@/screens/saved-passages';
 import { PassageSheet } from '@/sheets/passage-sheet';
+import { SavedPassagesSheet } from '@/sheets/saved-passages-sheet';
 import { SettingsSheet } from '@/sheets/settings-sheet';
 
 export default function ReaderScreen() {
@@ -16,7 +16,6 @@ export default function ReaderScreen() {
   const scheme = useScheme();
   const colors = colorsFor(scheme);
   const locale = useHostLocale();
-  const screen = useReader((state) => state.screen);
   const reading = useReader((state) => state.reading);
   const setReading = useReader((state) => state.setReading);
   const closeWord = useReader((state) => state.closeWord);
@@ -48,10 +47,11 @@ export default function ReaderScreen() {
       ]}
     >
       <View className="w-full max-w-2xl flex-1 self-center px-4">
-        {screen === 'saved' ? <SavedPassages /> : <Home />}
+        <Home />
       </View>
 
       <PassageSheet />
+      <SavedPassagesSheet />
       <SettingsSheet />
     </View>
   );

@@ -25,7 +25,6 @@ export const bn = {
   targetExample: 'লেখার ভাষায় উদাহরণ',
   completeTranslation: 'সম্পূর্ণ অনুবাদ',
   savedPassages: 'সংরক্ষিত লেখা',
-  back: 'ফিরে যান',
   delete: 'মুছুন',
   deleteAll: 'সব মুছুন',
   deleteAllConfirm: 'সব সংরক্ষিত লেখা মুছবেন?',

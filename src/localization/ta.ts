@@ -25,7 +25,6 @@ export const ta = {
   targetExample: 'உரையின் மொழியில் எடுத்துக்காட்டு',
   completeTranslation: 'முழு மொழிபெயர்ப்பு',
   savedPassages: 'சேமித்த உரைகள்',
-  back: 'பின்செல்',
   delete: 'நீக்கு',
   deleteAll: 'அனைத்தையும் நீக்கு',
   deleteAllConfirm: 'சேமித்த உரைகள் அனைத்தையும் நீக்கவா?',

@@ -25,7 +25,6 @@ export const th = {
   targetExample: 'ตัวอย่างในภาษาของข้อความ',
   completeTranslation: 'คำแปลทั้งหมด',
   savedPassages: 'ข้อความที่บันทึกไว้',
-  back: 'กลับ',
   delete: 'ลบ',
   deleteAll: 'ลบทั้งหมด',
   deleteAllConfirm: 'ลบข้อความที่บันทึกไว้ทั้งหมดหรือไม่',

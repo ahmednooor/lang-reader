@@ -25,7 +25,6 @@ export const vi = {
   targetExample: 'Ví dụ bằng ngôn ngữ của đoạn văn',
   completeTranslation: 'Bản dịch đầy đủ',
   savedPassages: 'Văn bản đã lưu',
-  back: 'Quay lại',
   delete: 'Xóa',
   deleteAll: 'Xóa tất cả',
   deleteAllConfirm: 'Xóa tất cả văn bản đã lưu?',

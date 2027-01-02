@@ -23,7 +23,6 @@ export const en = {
   targetExample: 'Example in the passage language',
   completeTranslation: 'Complete translation',
   savedPassages: 'Saved passages',
-  back: 'Back',
   delete: 'Delete',
   deleteAll: 'Delete all',
   deleteAllConfirm: 'Delete all saved passages?',

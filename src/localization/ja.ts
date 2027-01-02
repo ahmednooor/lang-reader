@@ -25,7 +25,6 @@ export const ja = {
   targetExample: '原文の言語での例',
   completeTranslation: '全文の翻訳',
   savedPassages: '保存した文章',
-  back: '戻る',
   delete: '削除',
   deleteAll: 'すべて削除',
   deleteAllConfirm: '保存した文章をすべて削除しますか？',

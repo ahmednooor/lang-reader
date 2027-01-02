@@ -25,7 +25,6 @@ export const nb = {
   targetExample: 'Eksempel på tekstens språk',
   completeTranslation: 'Full oversettelse',
   savedPassages: 'Lagrede tekster',
-  back: 'Tilbake',
   delete: 'Slett',
   deleteAll: 'Slett alle',
   deleteAllConfirm: 'Slette alle lagrede tekster?',

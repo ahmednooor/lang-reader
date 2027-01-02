@@ -93,20 +93,6 @@ export function Home() {
       <Button
         size="icon"
         variant="secondary"
-        accessibilityLabel={strings.savedPassages}
-        style={{
-          position: 'absolute',
-          top: spacing.rem,
-          left: spacing.rem,
-          zIndex: 1,
-        }}
-        onPress={showSaved}
-      >
-        <List color={colors.secondaryForeground} size={typography.icon} />
-      </Button>
-      <Button
-        size="icon"
-        variant="secondary"
         accessibilityLabel={strings.settings}
         style={{
           position: 'absolute',
@@ -180,6 +166,14 @@ export function Home() {
               </PopoverContent>
             </Popover>
           ) : null}
+          <Button
+            size="icon"
+            variant="secondary"
+            accessibilityLabel={strings.savedPassages}
+            onPress={showSaved}
+          >
+            <List color={colors.secondaryForeground} size={typography.icon} />
+          </Button>
           <Button
             size="icon"
             accessibilityLabel={hasPassage ? strings.editText : strings.addText}

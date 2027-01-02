@@ -13,7 +13,7 @@ Readings come from Gemini. Add your own API key in Settings. It stays on the dev
 - Add or edit a passage from the buttons at the bottom.
 - Tap a word for its literal meaning, its contextual meaning, an example in your interface language, and that same example in the passage language.
 - Clear empties the screen. It does not delete saved passages.
-- Open the list at the top left to return to a saved passage, delete one, or delete all of them. Deleting all asks first.
+- Open the list beside the add button to return to a saved passage, delete one, or delete all of them. Deleting asks first.
 - In Settings, choose System, Light, or Dark. System is the default. The choice is remembered.
 
 ## Develop
@@ -23,7 +23,7 @@ npm install
 npm run web
 ```
 
-`npm start` opens the Expo dev server. `npm run ios` and `npm run android` build and run a development client. The passage and settings sheets use a native module that Expo Go does not include, so the phone and simulator builds need that development client. The browser build does not.
+`npm start` opens the Expo dev server. `npm run ios` and `npm run android` build and run a development client. The sheets use a native module that Expo Go does not include, so the phone and simulator builds need that development client. The browser build does not.
 
 ```bash
 npm run test:e2e
@@ -41,8 +41,8 @@ npm run deploy
 
 ```
 src/app/           routes
-src/screens/       home and saved passages
-src/sheets/        passage and settings sheets
+src/screens/       home
+src/sheets/        passage, saved passages, and settings sheets
 src/components/    language picker, word card, and shared controls
 src/lib/           Gemini, the passage cache, theme, and storage
 src/localization/  the 25 interface languages

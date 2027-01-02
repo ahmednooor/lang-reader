@@ -153,7 +153,7 @@ test('clears the translation cache without the key or language', async ({ page }
   await page.getByRole('button', { name: 'Saved passages', exact: true }).click();
   await page.getByRole('button', { name: 'Delete all', exact: true }).click();
   await page.getByRole('button', { name: 'Delete all', exact: true }).nth(1).click();
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await dismissSheet(page);
 
   await page.getByRole('button', { name: 'Edit text' }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();

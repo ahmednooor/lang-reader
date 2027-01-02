@@ -25,7 +25,6 @@ export const am = {
   targetExample: 'በጽሑፉ ቋንቋ ምሳሌ',
   completeTranslation: 'ሙሉ ትርጉም',
   savedPassages: 'የተቀመጡ ጽሑፎች',
-  back: 'ተመለስ',
   delete: 'ሰርዝ',
   deleteAll: 'ሁሉንም ሰርዝ',
   deleteAllConfirm: 'የተቀመጡ ጽሑፎች በሙሉ ይሰረዙ?',

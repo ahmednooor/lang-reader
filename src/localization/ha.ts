@@ -25,7 +25,6 @@ export const ha = {
   targetExample: 'Misali a harshen rubutu',
   completeTranslation: 'Cikakkiyar fassara',
   savedPassages: 'Rubuce-rubucen da aka ajiye',
-  back: 'Koma',
   delete: 'Share',
   deleteAll: 'Share duka',
   deleteAllConfirm: 'A share duk rubuce-rubucen da aka ajiye?',

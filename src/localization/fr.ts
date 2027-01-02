@@ -25,7 +25,6 @@ export const fr = {
   targetExample: 'Exemple dans la langue du texte',
   completeTranslation: 'Traduction complète',
   savedPassages: 'Textes enregistrés',
-  back: 'Retour',
   delete: 'Supprimer',
   deleteAll: 'Tout supprimer',
   deleteAllConfirm: 'Supprimer tous les textes enregistrés ?',

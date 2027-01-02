@@ -25,7 +25,6 @@ export const ur = {
   targetExample: 'عبارت کی زبان میں مثال',
   completeTranslation: 'مکمل ترجمہ',
   savedPassages: 'محفوظ عبارتیں',
-  back: 'واپس',
   delete: 'حذف',
   deleteAll: 'سب حذف کریں',
   deleteAllConfirm: 'کیا تمام محفوظ عبارتیں حذف کریں؟',

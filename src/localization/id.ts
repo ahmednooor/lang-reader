@@ -25,7 +25,6 @@ export const id = {
   targetExample: 'Contoh dalam bahasa teks',
   completeTranslation: 'Terjemahan lengkap',
   savedPassages: 'Teks tersimpan',
-  back: 'Kembali',
   delete: 'Hapus',
   deleteAll: 'Hapus semua',
   deleteAllConfirm: 'Hapus semua teks tersimpan?',

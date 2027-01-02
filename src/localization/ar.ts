@@ -25,7 +25,6 @@ export const ar = {
   targetExample: 'مثال بلغة النص',
   completeTranslation: 'الترجمة الكاملة',
   savedPassages: 'النصوص المحفوظة',
-  back: 'رجوع',
   delete: 'حذف',
   deleteAll: 'حذف الكل',
   deleteAllConfirm: 'هل تحذف كل النصوص المحفوظة؟',

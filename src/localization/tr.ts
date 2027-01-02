@@ -25,7 +25,6 @@ export const tr = {
   targetExample: 'Metnin dilinde örnek',
   completeTranslation: 'Tam çeviri',
   savedPassages: 'Kayıtlı metinler',
-  back: 'Geri',
   delete: 'Sil',
   deleteAll: 'Tümünü sil',
   deleteAllConfirm: 'Kayıtlı metinlerin tümü silinsin mi?',

@@ -25,7 +25,6 @@ export const hi = {
   targetExample: 'अनुच्छेद की भाषा में उदाहरण',
   completeTranslation: 'पूरा अनुवाद',
   savedPassages: 'सहेजे अनुच्छेद',
-  back: 'वापस',
   delete: 'हटाएँ',
   deleteAll: 'सभी हटाएँ',
   deleteAllConfirm: 'सभी सहेजे अनुच्छेद हटाएँ?',

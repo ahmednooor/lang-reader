@@ -7,13 +7,13 @@ import type { CachedPassage, Reading } from '@/lib/gemini';
 export const wordClosers = new Map<number, () => void>();
 
 type ReaderState = {
-  screen: 'home' | 'saved';
+  savedOpen: boolean;
   settingsOpen: boolean;
   passageOpen: boolean;
   reading: Reading | null;
   selection: number | null;
-  showHome: () => void;
   showSaved: () => void;
+  closeSaved: () => void;
   openSettings: () => void;
   closeSettings: () => void;
   openPassage: () => void;
@@ -46,24 +46,24 @@ export const useReader = create<ReaderState>((set, get) => {
   };
 
   return {
-    screen: 'home',
+    savedOpen: false,
     settingsOpen: false,
     passageOpen: false,
     reading: initialReading,
     selection: null,
-    showHome: () => set({ screen: 'home' }),
     showSaved: () => {
       clearSelection();
-      set({ passageOpen: false, settingsOpen: false, screen: 'saved' });
+      set({ passageOpen: false, settingsOpen: false, savedOpen: true });
     },
+    closeSaved: () => set({ savedOpen: false }),
     openSettings: () => {
       clearSelection();
-      set({ passageOpen: false, settingsOpen: true });
+      set({ passageOpen: false, savedOpen: false, settingsOpen: true });
     },
     closeSettings: () => set({ settingsOpen: false }),
     openPassage: () => {
       clearSelection();
-      set({ settingsOpen: false, passageOpen: true });
+      set({ settingsOpen: false, savedOpen: false, passageOpen: true });
     },
     closePassage: () => set({ passageOpen: false }),
     setReading: (reading) => set({ reading }),
@@ -84,7 +84,7 @@ export const useReader = create<ReaderState>((set, get) => {
       set({
         passageOpen: false,
         settingsOpen: false,
-        screen: 'home',
+        savedOpen: false,
         reading: {
           passage: entry.passage,
           language: entry.language,

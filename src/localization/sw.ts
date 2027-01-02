@@ -25,7 +25,6 @@ export const sw = {
   targetExample: 'Mfano katika lugha ya maandishi',
   completeTranslation: 'Tafsiri kamili',
   savedPassages: 'Maandishi yaliyohifadhiwa',
-  back: 'Rudi',
   delete: 'Futa',
   deleteAll: 'Futa yote',
   deleteAllConfirm: 'Futa maandishi yote yaliyohifadhiwa?',

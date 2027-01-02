@@ -25,7 +25,6 @@ export const fa = {
   targetExample: 'مثال به زبان متن',
   completeTranslation: 'ترجمهٔ کامل',
   savedPassages: 'متن‌های ذخیره‌شده',
-  back: 'بازگشت',
   delete: 'حذف',
   deleteAll: 'حذف همه',
   deleteAllConfirm: 'همه متن‌های ذخیره‌شده حذف شوند؟',

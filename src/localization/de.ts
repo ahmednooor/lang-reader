@@ -25,7 +25,6 @@ export const de = {
   targetExample: 'Beispiel in der Sprache des Textes',
   completeTranslation: 'Vollständige Übersetzung',
   savedPassages: 'Gespeicherte Texte',
-  back: 'Zurück',
   delete: 'Löschen',
   deleteAll: 'Alle löschen',
   deleteAllConfirm: 'Alle gespeicherten Texte löschen?',

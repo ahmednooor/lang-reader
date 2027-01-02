@@ -25,7 +25,6 @@ export const ru = {
   targetExample: 'Пример на языке текста',
   completeTranslation: 'Полный перевод',
   savedPassages: 'Сохранённые тексты',
-  back: 'Назад',
   delete: 'Удалить',
   deleteAll: 'Удалить все',
   deleteAllConfirm: 'Удалить все сохранённые тексты?',

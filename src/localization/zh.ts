@@ -25,7 +25,6 @@ export const zh = {
   targetExample: '原文语言例句',
   completeTranslation: '完整翻译',
   savedPassages: '已保存的文本',
-  back: '返回',
   delete: '删除',
   deleteAll: '全部删除',
   deleteAllConfirm: '删除全部已保存的文本？',

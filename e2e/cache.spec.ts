@@ -8,52 +8,44 @@ test.beforeEach(async ({ page }) => {
   await openReader(page);
 });
 
-test('places saved passages at the top left and settings at the top right', async ({ page }) => {
-  const saved = page.getByRole('button', { name: 'Saved passages', exact: true });
-  const settings = page.getByRole('button', { name: 'Settings', exact: true });
-  const english = page.getByRole('button', { name: 'English', exact: true });
-  const add = page.getByRole('button', { name: 'Add text', exact: true });
-  const savedBox = await saved.boundingBox();
-  const settingsBox = await settings.boundingBox();
-  const englishBox = await english.boundingBox();
-  const addBox = await add.boundingBox();
-  const viewport = page.viewportSize();
+test('places settings at the top right and saved passages beside the add button', async ({ page }) => {
+  const settingsBox = (await page
+    .getByRole('button', { name: 'Settings', exact: true })
+    .boundingBox())!;
+  const savedBox = (await page
+    .getByRole('button', { name: 'Saved passages', exact: true })
+    .boundingBox())!;
+  const addBox = (await page.getByRole('button', { name: 'Add text', exact: true }).boundingBox())!;
+  const viewport = page.viewportSize()!;
 
-  expect(savedBox && settingsBox && englishBox && addBox && viewport).toBeTruthy();
-  expect(Math.abs(savedBox!.width - settingsBox!.width)).toBeLessThan(2);
-  expect(Math.abs(savedBox!.height - settingsBox!.height)).toBeLessThan(2);
-  expect(Math.abs(savedBox!.x - englishBox!.x)).toBeLessThan(2);
-  expect(Math.abs(savedBox!.y - settingsBox!.y)).toBeLessThan(2);
-  expect(
-    Math.abs(settingsBox!.x + settingsBox!.width - (addBox!.x + addBox!.width)),
-  ).toBeLessThan(2);
-  expect(
-    Math.abs(settingsBox!.y - (viewport!.height - addBox!.y - addBox!.height)),
-  ).toBeLessThan(2);
-
-  await saved.click();
-  const backBox = await page.getByRole('button', { name: 'Back', exact: true }).boundingBox();
-  const deleteAllBox = await page
-    .getByRole('button', { name: 'Delete all', exact: true })
-    .boundingBox();
-  expect(backBox && deleteAllBox).toBeTruthy();
-  expect(Math.abs(backBox!.x - savedBox!.x)).toBeLessThan(2);
-  expect(Math.abs(backBox!.y - savedBox!.y)).toBeLessThan(2);
-  expect(Math.abs(backBox!.width - savedBox!.width)).toBeLessThan(2);
-  expect(Math.abs(backBox!.height - savedBox!.height)).toBeLessThan(2);
-  expect(Math.abs(deleteAllBox!.y - backBox!.y)).toBeLessThan(2);
-  expect(Math.abs(deleteAllBox!.height - backBox!.height)).toBeLessThan(2);
-  expect(Math.abs(deleteAllBox!.x + deleteAllBox!.width - (addBox!.x + addBox!.width))).toBeLessThan(
-    2,
-  );
+  expect(Math.abs(settingsBox.x + settingsBox.width - (addBox.x + addBox.width))).toBeLessThan(2);
+  expect(Math.abs(settingsBox.y - (viewport.height - addBox.y - addBox.height))).toBeLessThan(2);
+  expect(Math.abs(savedBox.y - addBox.y)).toBeLessThan(2);
+  expect(Math.abs(addBox.x - (savedBox.x + savedBox.width) - 8)).toBeLessThan(2);
 });
 
-test('returns home from an empty cache', async ({ page }) => {
+test('dismisses an empty list of saved passages', async ({ page }) => {
   await page.getByRole('button', { name: 'Saved passages', exact: true }).click();
   await expect(page.getByText('No saved passages.')).toBeVisible();
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Saved passages', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
+  await dismissSheet(page);
+  await expect(page.getByText('No saved passages.')).toHaveCount(0);
   await expect(page.getByText('Click add icon to add a passage')).toBeVisible();
+});
+
+test('scrolls a long list of saved passages', async ({ page }) => {
+  for (let index = 0; index < 8; index += 1) await savePassage(page, `Passage ${index}`);
+  await page.getByRole('button', { name: 'Saved passages', exact: true }).click();
+
+  const newest = page.getByRole('button', { name: 'Passage 7', exact: true });
+  const oldest = page.getByRole('button', { name: 'Passage 0', exact: true });
+  await expect(newest).toBeInViewport();
+  await expect(oldest).not.toBeInViewport();
+  await newest.hover();
+  await expect(async () => {
+    await page.mouse.wheel(0, 600);
+    await expect(oldest).toBeInViewport({ timeout: 500 });
+  }).toPass();
 });
 
 test('opens a saved passage on the home screen', async ({ page }) => {
@@ -69,7 +61,7 @@ test('opens a saved passage on the home screen', async ({ page }) => {
   await expect(page.getByText('English reading of Hello world')).toBeVisible();
   await page.getByRole('button', { name: 'Hello world', exact: true }).click();
 
-  await expect(page.getByRole('button', { name: 'Saved passages', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hello world', exact: true })).toHaveCount(0);
   await expect(page.getByText('Hello', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('world', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('English reading of Hello world')).toBeVisible();
@@ -85,6 +77,7 @@ test('deletes one saved passage', async ({ page }) => {
   const night = page.getByRole('button', { name: 'Good night', exact: true });
   await expect(hello).toContainText('English reading of Hello world');
   await expect(night).toContainText('English reading of Good night');
+  await expect(page.getByText(/^\d+\.$/)).toHaveText(['1.', '2.']);
   await page.getByRole('button', { name: 'Delete Hello world', exact: true }).click();
   await expect(page.getByText('Delete this passage?')).toBeVisible();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -94,9 +87,11 @@ test('deletes one saved passage', async ({ page }) => {
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
 
   await expect(hello).toHaveCount(0);
+  await expect(page.getByText(/^\d+\.$/)).toHaveText(['1.']);
   await expect(night).toContainText('English reading of Good night');
   await night.click();
 
+  await expect(night).toHaveCount(0);
   await expect(page.getByText('Good', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('night', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('English reading of Good night')).toBeVisible();
@@ -123,7 +118,7 @@ test('deletes every saved passage and keeps the key', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Hello world', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Good night', exact: true })).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await dismissSheet(page);
   await expect(page.getByRole('button', { name: 'Saved passages', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByText('Lang Reader', { exact: true }).first()).toBeVisible({
@@ -132,7 +127,7 @@ test('deletes every saved passage and keeps the key', async ({ page }) => {
   await page.getByRole('button', { name: 'Saved passages', exact: true }).click();
   await expect(page.getByText('No saved passages.')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await dismissSheet(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page.getByPlaceholder('Paste your Gemini API key')).toHaveValue(apiKey);
   await dismissSheet(page);
